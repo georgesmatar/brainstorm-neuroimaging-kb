@@ -1,0 +1,16 @@
+{
+  "chunk_id": "tutorial-headmodel-companion-001",
+  "title": "Head Model Companion > Forward Problem Mathematics",
+  "content": "Forward problem: M = G*J. M [Nsensors x Ntimepoints], G [Nsensors x Nsources] gain/leadfield matrix, J [Nsources x Ntimepoints]. G derives from quasi-static Maxwell equations: ∇·(σ∇V) = -∇·J_p. BEM discretizes nested conducting shells (brain, skull, scalp). G is computed once and reused for all inverse solutions. BEM: 3-shell for EEG, 1-shell for MEG. Each column of G = sensor pattern for a unit dipole at one source.",
+  "source_tutorial": 20,
+  "tutorial_slug": "headmodel",
+  "source_file": "docs/summaries/tutorial-20-headmodel-companion.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/HeadModel",
+  "citation": "Brainstorm Tutorial 20 — Head Model (https://neuroimage.usc.edu/brainstorm/Tutorials/HeadModel)",
+  "difficulty": "advanced",
+  "tags": ["brainstorm", "head-model", "eeg", "meg", "math"],
+  "chunk_type": "concept",
+  "cross_references": ["tutorial-22-sourceestimation", "tutorial-02-importanatomy"],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

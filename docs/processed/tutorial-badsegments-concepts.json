@@ -1,0 +1,163 @@
+{
+  "tutorial_number": 14,
+  "slug": "badsegments",
+  "title": "Tutorial 14: Additional Bad Segments",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/BadSegments",
+  "medical_disclaimer": "This content is for research and education only. No output constitutes medical advice.",
+  "extraction_quality": "full",
+  "prerequisites": [
+    "Tutorial 13: Artifacts SSP (cardiac and eye blink artifact cleaning must be done first)",
+    "Tutorial 12: Artifacts Detect",
+    "Tutorial 11: Bad Channels",
+    "Tutorial 10: Artifacts Filter"
+  ],
+  "steps": [
+    {
+      "step_number": 1,
+      "step_title": "Manual Inspection of Recordings",
+      "ten_dimensions": {
+        "what": "Visually review MEG/EEG recordings to identify and mark noisy time segments that should be excluded from analysis.",
+        "why": "Manual screening is the gold standard for quality control; no automatic method reliably identifies all artifact types, and missing bad segments can propagate errors through all downstream analyses.",
+        "input": "Continuous raw MEG/EEG recording file displayed in Brainstorm viewer.",
+        "output": "Bad segment markers (event type 'BAD') attached to the recording at noisy time windows.",
+        "key_parameters": [
+          {"name": "Display mode", "value": "columns", "notes": "All sensors displayed in columns for overview"},
+          {"name": "Time window", "value": "5-20 seconds", "notes": "Large windows recommended for efficient scanning"},
+          {"name": "Autoscale", "value": "disabled", "notes": "Keep off to maintain consistent amplitude reference across time"},
+          {"name": "Keyboard shortcuts", "value": "F3, Shift+F3, F4", "notes": "Navigation shortcuts for fast scrolling"}
+        ],
+        "common_mistakes": "Leaving autoscale enabled, which masks amplitude changes and prevents recognition of true signal irregularities; using too-small time windows that slow review without improving detection.",
+        "clinical_relevance": "In epilepsy recordings, bad segments include ictal and peri-ictal periods that may need separate analysis rather than simple rejection; careful manual review prevents accidental rejection of clinically important seizure onset activity.",
+        "mathematical_basis": "N/A — UI inspection step; relies on human visual pattern recognition of amplitude outliers and morphological anomalies.",
+        "limitations": "Time-consuming for long recordings; subject to inter-rater variability; not scalable to large datasets without automation.",
+        "related_concepts": ["automatic artifact detection", "SSP projectors", "SQUID jumps", "event markers"]
+      }
+    },
+    {
+      "step_number": 2,
+      "step_title": "Automatic Artifact Detection",
+      "ten_dimensions": {
+        "what": "Run Brainstorm's automatic detector (Artifacts > Detect other artifacts) to flag time epochs containing movement, eye, and muscle artifacts based on signal power in specific frequency bands.",
+        "why": "Supplements manual review by efficiently flagging artifact epochs; especially useful for long recordings where exhaustive manual review is impractical.",
+        "input": "Continuous MEG/EEG recording after cardiac and eye blink SSP cleaning has been applied.",
+        "output": "Two new event categories per recording — one for 1-7 Hz band artifacts (movement/eye) and one for 40-240 Hz band artifacts (muscle/sensor noise) — each containing extended event markers.",
+        "key_parameters": [
+          {"name": "Sensitivity", "value": "3", "range": "1-5", "notes": "1=very sensitive (more false positives), 5=very conservative (more misses); 3 is recommended default"},
+          {"name": "Low-frequency band", "value": "1-7 Hz", "notes": "Detects subject movement, eye movements, dental/metal artifacts; avoids 8-12 Hz alpha band to prevent false positives"},
+          {"name": "High-frequency band", "value": "40-240 Hz", "notes": "Detects muscle noise and sensor artifacts"},
+          {"name": "Time resolution", "value": "1 second", "notes": "Epochs may be slightly longer than actual artifact extent"}
+        ],
+        "common_mistakes": "Running detection before cardiac/blink SSP cleaning, causing residual cardiac/blink artifacts to generate many false positives; accepting all detected segments as bad without manual review.",
+        "clinical_relevance": "Indirect — foundational preprocessing step; in epilepsy, gamma-band (40+ Hz) activity is clinically significant (high-frequency oscillations), so the 40-240 Hz detection band requires careful manual verification to avoid rejecting true HFO events.",
+        "mathematical_basis": "Bandpass filtering of the signal into the specified frequency bands, followed by computation of signal power or amplitude envelope; epochs exceeding a threshold (parameterized by sensitivity) are flagged. [UNCERTAIN: exact threshold computation formula not specified in source]",
+        "limitations": "Process described as 'under testing'; time resolution limited to 1-second epochs; alpha band (8-12 Hz) is specifically excluded to avoid false positives from alpha oscillations; detected markers are 'suggestions, not actual reality' per tutorial authors.",
+        "related_concepts": ["band-pass filtering", "SSP projectors", "eye saccades", "SQUID jumps", "event markers", "bad segments"]
+      }
+    },
+    {
+      "step_number": 3,
+      "step_title": "Marking Detected Events as Bad Segments",
+      "ten_dimensions": {
+        "what": "Convert automatically detected artifact event groups into official bad segments by either using Events > Mark group as bad or renaming event types with the prefix 'bad_'.",
+        "why": "Brainstorm recognizes events named with 'bad_' prefix or marked via the menu as bad segments; these are then automatically excluded from all subsequent analyses including epoching and averaging.",
+        "input": "Event groups created by automatic detection (e.g., '1-7Hz', '40-240Hz').",
+        "output": "Bad segment markers integrated into the recording that will cause overlapping trials to be automatically rejected during epoching.",
+        "key_parameters": [
+          {"name": "Naming convention", "value": "bad_*", "notes": "Any event type name beginning with 'bad_' is treated as a bad segment by Brainstorm"}
+        ],
+        "common_mistakes": "Forgetting to mark or rename event groups, leaving artifact epochs unlabeled and included in subsequent analyses; not reviewing detected segments before marking as bad.",
+        "clinical_relevance": "Indirect — ensures clean data enters downstream analyses; critical for accurate connectivity and source localization results.",
+        "mathematical_basis": "N/A — UI configuration step.",
+        "limitations": "Time resolution of 1 second means slightly more data than necessary may be rejected per artifact event.",
+        "related_concepts": ["event markers", "bad trials", "epoching", "trial rejection"]
+      }
+    },
+    {
+      "step_number": 4,
+      "step_title": "Advanced Saccade SSP Projector Application",
+      "ten_dimensions": {
+        "what": "Create and apply an SSP projector specifically targeting eye saccade artifacts in the 1-7 Hz band, then re-run artifact detection to verify reduction in flagged events.",
+        "why": "When many saccade events are present, SSP projectors remove the artifact from all data rather than simply rejecting contaminated epochs, preserving more usable data.",
+        "input": "MEG recording with saccade events identified in the 1-7 Hz detection band; EOG channel recordings for verification.",
+        "output": "An SSP projector file that suppresses saccade-related signal variance; reduced number of flagged events on re-detection.",
+        "key_parameters": [
+          {"name": "Event category renamed", "value": "saccade", "notes": "Rename '1-7Hz' to 'saccade' before SSP computation"},
+          {"name": "SSP components", "value": "first component", "notes": "First component typically removes saccade artifact effectively"}
+        ],
+        "common_mistakes": "Retaining events that do not show a clear HEOG channel step (not true saccades), which pollutes the SSP projector with non-saccade signal.",
+        "clinical_relevance": "Indirect — maximizes data retention while removing saccade artifacts; relevant in epilepsy studies where trial counts may already be limited.",
+        "mathematical_basis": "Signal Space Projection (SSP): computes the principal spatial direction of the artifact covariance matrix, then projects out that direction from the data. Mathematically equivalent to a spatial filter that removes the dominant artifact component while preserving orthogonal brain signals.",
+        "limitations": "SSP may remove some brain signal along with the artifact if saccade topography overlaps with neural source topography; effectiveness depends on quality and purity of saccade events used for projector estimation.",
+        "related_concepts": ["SSP (Signal Space Projection)", "eye saccades", "EOG channel", "PCA", "spatial filtering"]
+      }
+    },
+    {
+      "step_number": 5,
+      "step_title": "Handling Elekta-Neuromag SQUID Jumps",
+      "ten_dimensions": {
+        "what": "Identify and mitigate SQUID jump artifacts — sharp baseline steps in MEG sensors caused by SQUID electronics instability — using one of three approaches: manual rejection, marking sensors as bad, or SSP projectors.",
+        "why": "SQUID jumps cause severe amplitude and frequency analysis errors; after MaxFilter/SSS processing, a single affected sensor's artifact propagates to all sensors, making post-processing correction very difficult.",
+        "input": "Raw Elekta-Neuromag MEG recordings, potentially before or after MaxFilter processing.",
+        "output": "Recording with SQUID jump epochs rejected or affected channels marked bad, preventing downstream contamination.",
+        "key_parameters": [
+          {"name": "Detection via 1-7 Hz band", "value": "usually catches SQUID jumps", "notes": "Automatic 1-7 Hz artifact detection typically identifies these events"},
+          {"name": "MaxFilter/SSS interaction", "value": "critical warning", "notes": "If SQUID jump present before MaxFilter, artifact propagates to all sensors after SSS"}
+        ],
+        "common_mistakes": "Running MaxFilter/SSS on data with unresolved SQUID jumps, causing artifact propagation to all channels; attempting SSP removal only available in MNE/MNE-Python at time of writing.",
+        "clinical_relevance": "Indirect — data quality prerequisite for all analyses; especially important for multi-modal epilepsy studies using MEG.",
+        "mathematical_basis": "SQUID jumps are non-biological step-function artifacts in sensor voltage. MaxFilter/SSS (Signal Space Separation) models the field inside and outside the sensor helmet; a jump on one sensor contaminates the internal subspace representation used to describe all sensors, spreading the artifact.",
+        "limitations": "SSP-based SQUID jump correction was not available in Brainstorm at time of writing — only in MNE/MNE-Python. [VERSION - VERIFY CURRENT RELEASE]",
+        "related_concepts": ["SQUID electronics", "MaxFilter", "SSS (Signal Space Separation)", "MNE-Python", "MEG sensor artifacts"]
+      }
+    }
+  ],
+  "concepts": [
+    {"term": "Bad segment", "definition": "A time interval in a continuous recording marked as containing unacceptable noise or artifacts, causing any overlapping epochs to be excluded from analysis.", "category": "signal"},
+    {"term": "SQUID jump", "definition": "A sharp baseline step artifact in MEG sensors caused by instability in the SQUID (Superconducting Quantum Interference Device) electronics.", "category": "signal"},
+    {"term": "SSP (Signal Space Projection)", "definition": "A spatial filtering technique that projects data onto a subspace orthogonal to identified artifact directions.", "category": "algorithm"},
+    {"term": "MaxFilter/SSS", "definition": "Elekta's proprietary signal processing algorithm (Signal Space Separation) that separates MEG signals originating inside versus outside the sensor array.", "category": "algorithm"},
+    {"term": "Eye saccade", "definition": "A rapid eye movement artifact appearing in MEG/EEG recordings, typically in the 1-7 Hz frequency band.", "category": "signal"},
+    {"term": "Sensitivity parameter", "definition": "A scale from 1 (most sensitive, more false positives) to 5 (most conservative, more misses) controlling automatic artifact detection threshold.", "category": "algorithm"}
+  ],
+  "parameters": [
+    {"name": "Sensitivity", "value": "3", "range": "1-5", "notes": "Controls detection threshold; 3 is recommended default"},
+    {"name": "Low-frequency detection band", "value": "1-7 Hz", "range": "fixed", "notes": "Targets movement, eye, and dental artifacts; alpha band deliberately excluded"},
+    {"name": "High-frequency detection band", "value": "40-240 Hz", "range": "fixed", "notes": "Targets muscle noise and sensor artifacts"},
+    {"name": "Manual marking time window", "value": "5-20 seconds display", "range": "user-defined", "notes": "Recommended display width for manual inspection"},
+    {"name": "Time resolution of detection", "value": "1 second", "range": "fixed", "notes": "Minimum epoch length for detected bad segments"}
+  ],
+  "file_formats": [".fif", ".mat"],
+  "menu_paths": [
+    "Artifacts > Detect other artifacts",
+    "Events > Mark group as bad",
+    "Events > Delete group",
+    "Artifacts > SSP: Generic",
+    "Right-click file > EOG > Display time series"
+  ],
+  "clinical_connections": [
+    "In epilepsy MEG studies, high-frequency oscillations (HFOs, 40-600 Hz) overlap with the 40-240 Hz artifact detection band; careful manual verification is required to avoid discarding true HFO events.",
+    "SQUID jump artifacts are particularly problematic in long-term MEG monitoring sessions relevant to epilepsy presurgical evaluation.",
+    "Manual bad segment marking is essential before any connectivity analysis to prevent artifact-driven false connectivity estimates."
+  ],
+  "mathematical_concepts": [
+    "Bandpass filtering for frequency-specific artifact power estimation",
+    "Signal Space Projection (SSP): projection onto artifact-orthogonal subspace",
+    "Signal Space Separation (MaxFilter/SSS): spatial decomposition of MEG field into internal and external components"
+  ],
+  "concept_connections": [
+    {"from": "bad segments", "to": "epoching", "relationship": "prerequisite"},
+    {"from": "SSP projectors (Tutorial 13)", "to": "automatic artifact detection", "relationship": "prerequisite"},
+    {"from": "SQUID jumps", "to": "MaxFilter/SSS", "relationship": "enables"},
+    {"from": "automatic detection", "to": "manual review", "relationship": "contrasts"},
+    {"from": "bad segments", "to": "connectivity analysis", "relationship": "prerequisite"}
+  ],
+  "uncertainty_flags": [
+    "[UNCERTAIN: exact threshold computation formula for automatic detection not specified in source]",
+    "[VERSION - VERIFY CURRENT RELEASE] SSP-based SQUID jump correction availability in current Brainstorm versions"
+  ],
+  "content_gaps": [
+    "[CONTENT GAP: No quantitative guidance on acceptable percentage of data to reject as bad segments]",
+    "[CONTENT GAP: No description of how bad segments interact with source-space analyses downstream]"
+  ],
+  "extracted_at": "2026-05-04T00:00:00"
+}

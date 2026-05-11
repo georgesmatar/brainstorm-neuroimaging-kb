@@ -1,0 +1,161 @@
+{
+  "tutorial_number": 21,
+  "slug": "noisecovariance",
+  "title": "Tutorial 21: Noise and data covariance matrices",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/NoiseCovariance",
+  "medical_disclaimer": "This content is for research and education only. No output constitutes medical advice.",
+  "extraction_quality": "partial",
+  "prerequisites": [
+    "Tutorial 20: Head model computation",
+    "Familiarity with EEG/MEG recording setup",
+    "Basic understanding of matrix algebra"
+  ],
+  "steps": [
+    {
+      "step_number": 1,
+      "step_title": "Compute noise covariance from recordings",
+      "ten_dimensions": {
+        "what": "Estimates the noise covariance matrix from baseline or empty-room recordings by computing NoiseCov = F * F' / Nsamples.",
+        "why": "Source estimation algorithms require a model of sensor noise to weight channels appropriately and regularize the inverse problem; without it, noisy channels corrupt source maps.",
+        "input_requirements": "Baseline segment of the recording or a dedicated noise recording; requires at least N*(N+1)/2 samples where N is the number of sensors.",
+        "output_produced": "A .mat file (noisecov_*.mat) containing the noise covariance matrix, fourth moment matrix, and sample count.",
+        "key_parameters": [
+          {"name": "Baseline correction", "value": "Block by block or Global", "notes": "Controls how DC offset is removed before covariance estimation"},
+          {"name": "Minimum samples", "value": "N*(N+1)/2", "notes": "Statistical minimum; more samples yield more stable estimates"}
+        ],
+        "common_mistakes": "Using too few samples leads to a rank-deficient covariance matrix; failing to collect noise data the same day as task data introduces non-stationarity.",
+        "clinical_relevance": "In epilepsy, interictal spikes or ictal activity in the baseline window will corrupt the noise estimate, inflating variance and degrading source localization accuracy.",
+        "mathematical_basis": "Sample covariance: NoiseCov = F * F' / Nsamples, where F is the [Nchannels x Nsamples] data matrix of the noise segment.",
+        "limitations": "[UNCERTAIN: MEG-specific and EEG-specific guidance sections were not fully extracted from source]; identity matrix fallback loses spatial noise structure.",
+        "related_concepts": ["source estimation", "inverse problem", "regularization", "whitening", "head model"]
+      }
+    },
+    {
+      "step_number": 2,
+      "step_title": "Compute data covariance",
+      "ten_dimensions": {
+        "what": "Estimates the data covariance matrix from the active signal window (evoked response or spontaneous data).",
+        "why": "Required by beamformer (LCMV) methods; describes the spatial covariance of the brain signal and is used to design spatial filters.",
+        "input_requirements": "Active signal window: minimum 500 ms for evoked responses, minimum 30 s for spontaneous data.",
+        "output_produced": "A .mat file (ndatacov_*.mat) with the same structure as the noise covariance file.",
+        "key_parameters": [
+          {"name": "Evoked window minimum", "value": "500 ms", "notes": "Minimum duration for stable data covariance from evoked responses"},
+          {"name": "Spontaneous window minimum", "value": "30 s", "notes": "Minimum duration for stable data covariance from resting-state data"}
+        ],
+        "common_mistakes": "Using a window that is too short leads to an unstable covariance estimate; for LCMV, using a noisy or artifact-contaminated window biases the spatial filter.",
+        "clinical_relevance": "In epilepsy beamformer analysis, the data covariance captures ictal or interictal signal spread, enabling seizure focus localization.",
+        "mathematical_basis": "Same formula as noise covariance but applied to the active segment; LCMV beamformer spatial filter W = (C_d^-1 * L) / (L' * C_d^-1 * L) where C_d is data covariance and L is the lead field.",
+        "limitations": "Non-stationarity of epileptic data makes data covariance estimates unstable across different recording segments.",
+        "related_concepts": ["LCMV beamformer", "spatial filter", "data covariance", "PNAI"]
+      }
+    },
+    {
+      "step_number": 3,
+      "step_title": "Select noise covariance modeling option",
+      "ten_dimensions": {
+        "what": "Chooses from four options: Compute from recordings, No noise modeling, Import from file, or Import from Matlab.",
+        "why": "Different experimental situations require different noise models; a wrong choice can either ignore noise structure entirely or import a mismatched matrix.",
+        "input_requirements": "Access to the subject's database node in Brainstorm; a noise recording or file if importing.",
+        "output_produced": "Selected noise model linked to the subject for use in subsequent source estimation.",
+        "key_parameters": [
+          {"name": "Option", "value": "Compute from recordings", "range": "Compute from recordings | No noise modeling | Import from file | Import from Matlab", "notes": "Preferred: Compute from recordings collected same day"}
+        ],
+        "common_mistakes": "Selecting 'No noise modeling' uses an identity matrix which ignores sensor-specific noise levels; recommended only as a last resort.",
+        "clinical_relevance": "Indirect — foundational preprocessing step for all source localization used in epilepsy network mapping.",
+        "mathematical_basis": "N/A — UI configuration step",
+        "limitations": "No noise modeling (identity matrix) treats all channels equally, which is inappropriate for arrays with heterogeneous sensors.",
+        "related_concepts": ["identity matrix regularization", "noise stationarity", "source estimation prerequisites"]
+      }
+    }
+  ],
+  "concepts": [
+    {
+      "term": "Noise covariance matrix",
+      "definition": "A square matrix [Nchannels x Nchannels] encoding the statistical covariance of sensor noise, used to whiten data before source estimation.",
+      "category": "statistics"
+    },
+    {
+      "term": "Data covariance matrix",
+      "definition": "A square matrix encoding the spatial covariance of the active brain signal, required by beamformer source estimation methods.",
+      "category": "statistics"
+    },
+    {
+      "term": "Whitening",
+      "definition": "Transformation of data by the inverse square root of the noise covariance to normalize noise across sensors.",
+      "category": "algorithm"
+    },
+    {
+      "term": "Fourth moment matrix",
+      "definition": "Higher-order statistical moment stored alongside the covariance matrix in Brainstorm's .mat files for advanced noise modeling.",
+      "category": "statistics"
+    },
+    {
+      "term": "Baseline correction",
+      "definition": "Removal of DC offset from each channel before covariance estimation, applied block-by-block or globally.",
+      "category": "algorithm"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "NoiseCov formula",
+      "value": "F * F' / Nsamples",
+      "range": "N/A",
+      "notes": "Sample covariance estimator applied to noise segment"
+    },
+    {
+      "name": "Minimum samples",
+      "value": "N*(N+1)/2",
+      "range": "N/A",
+      "notes": "Statistical minimum for full-rank covariance estimation where N = number of channels"
+    },
+    {
+      "name": "Evoked data covariance window",
+      "value": "500 ms minimum",
+      "range": ">=500 ms",
+      "notes": "Minimum window for stable evoked data covariance"
+    },
+    {
+      "name": "Spontaneous data covariance window",
+      "value": "30 s minimum",
+      "range": ">=30 s",
+      "notes": "Minimum window for stable resting-state data covariance"
+    }
+  ],
+  "file_formats": [
+    ".mat (noisecov_*.mat)",
+    ".mat (ndatacov_*.mat)"
+  ],
+  "menu_paths": [
+    "Right-click subject node > Noise covariance > Compute from recordings",
+    "Right-click subject node > Noise covariance > No noise modeling",
+    "Right-click subject node > Noise covariance > Import from file",
+    "Right-click subject node > Noise covariance > Import from Matlab"
+  ],
+  "clinical_connections": [
+    "Interictal spike contamination of baseline segments degrades noise covariance estimates and corrupts epileptic focus localization",
+    "Epilepsy-specific noise modeling considerations exist but source content was not fully extractable [CONTENT GAP: epilepsy-specific noise covariance section UNEXTRACTABLE from source]",
+    "Resting-state EEG considerations for noise estimation relevant to drug-resistant epilepsy connectivity studies [CONTENT GAP: resting-state EEG section UNEXTRACTABLE from source]"
+  ],
+  "mathematical_concepts": [
+    "Sample covariance matrix estimation: NoiseCov = F * F' / Nsamples",
+    "Minimum sample requirement for full-rank matrix: N*(N+1)/2 samples",
+    "Whitening transform using inverse noise covariance",
+    "LCMV beamformer data covariance usage"
+  ],
+  "concept_connections": [
+    {"from": "noise covariance", "to": "source estimation", "relationship": "prerequisite"},
+    {"from": "noise covariance", "to": "whitening", "relationship": "enables"},
+    {"from": "data covariance", "to": "LCMV beamformer", "relationship": "prerequisite"},
+    {"from": "head model", "to": "noise covariance", "relationship": "prerequisite"},
+    {"from": "noise covariance", "to": "data covariance", "relationship": "contrasts"}
+  ],
+  "external_tools": [],
+  "uncertainty_flags": [
+    "[CONTENT GAP: MEG-specific noise covariance estimation guidance UNEXTRACTABLE]",
+    "[CONTENT GAP: EEG-specific noise covariance estimation guidance UNEXTRACTABLE]",
+    "[CONTENT GAP: Epilepsy-specific noise covariance considerations UNEXTRACTABLE]",
+    "[CONTENT GAP: Resting-state EEG subsection UNEXTRACTABLE]",
+    "[CONTENT GAP: Additional documentation links UNEXTRACTABLE]"
+  ],
+  "extracted_at": "2026-05-04T00:00:00Z"
+}

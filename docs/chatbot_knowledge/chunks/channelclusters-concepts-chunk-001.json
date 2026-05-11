@@ -1,0 +1,16 @@
+{
+  "chunk_id": "channelclusters-concepts-chunk-001",
+  "title": "Channel Clusters > Creating and Displaying Sensor Clusters",
+  "content": "Add Cluster tab via [+] > Add: Cluster. Create clusters using [NEW SEL] (topography selection) or [NEW IND] (by name/index/type). Cluster function default: Mean — C(t) = (1/N) * sum x_i(t). Display via [Display cluster] button with Overlay: Cluster or Overlay: Files mode. Extract to matrix files: Process1 > Extract > Clusters time series. Sensor-level cluster analysis most applicable to EEG; MEG prefers source-space analysis.",
+  "source_tutorial": 19,
+  "tutorial_slug": "channelclusters",
+  "source_file": "docs/processed/tutorial-channelclusters-concepts.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/ChannelClusters",
+  "citation": "Brainstorm Tutorial 19 — Channel Clusters (https://neuroimage.usc.edu/brainstorm/Tutorials/ChannelClusters)",
+  "difficulty": "intermediate",
+  "tags": ["brainstorm", "eeg", "meg", "visualization"],
+  "chunk_type": "procedure",
+  "cross_references": ["tutorial-23-scouts"],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

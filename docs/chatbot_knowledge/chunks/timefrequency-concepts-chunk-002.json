@@ -1,0 +1,16 @@
+{
+  "chunk_id": "timefrequency-concepts-chunk-002",
+  "title": "Time-Frequency > Hilbert Transform and HFOs",
+  "content": "Hilbert transform for band-specific power: analytic signal z(t) = x(t) + i*H{x(t)}; instantaneous amplitude |z(t)|; power |z(t)|^2. Stop-band attenuation: 60 dB for sharp frequency boundaries. Hilbert preferred over wavelets for HFO detection: ripple band 80-250 Hz, fast ripple band 250-500 Hz. ERS/ERD normalization: (P_active - P_baseline) / P_baseline * 100. Average induced TF power = mean_trials(|TF_trial(t,f)|^2) — must compute per trial then average.",
+  "source_tutorial": 24,
+  "tutorial_slug": "timefrequency",
+  "source_file": "docs/processed/tutorial-timefrequency-concepts.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/TimeFrequency",
+  "citation": "Brainstorm Tutorial 24 — Time-Frequency (https://neuroimage.usc.edu/brainstorm/Tutorials/TimeFrequency)",
+  "difficulty": "advanced",
+  "tags": ["brainstorm", "time-frequency", "math", "epilepsy", "eeg", "seeg"],
+  "chunk_type": "concept",
+  "cross_references": [],
+  "medical_disclaimer": "Research and education only. Not medical advice.",
+  "created_at": "2026-05-09T00:00:00Z"
+}

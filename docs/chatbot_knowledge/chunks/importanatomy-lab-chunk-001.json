@@ -1,0 +1,16 @@
+{
+  "chunk_id": "importanatomy-lab-chunk-001",
+  "title": "Import Anatomy Lab > FreeSurfer Import and Fiducial Placement",
+  "content": "Lab 2 exercises: Right-click protocol > New subject. Right-click subject > Import anatomy folder > select FreeSurfer directory > set 15000 vertices. Verify surf/lh.pial and surf/rh.pial exist before import. Mark NAS/LPA/RPA fiducials in MRI Viewer (anatomically correct positions define SCS coordinate system). Run MNI normalization: right-click MRI > MNI normalization > maff8 method. Verify MNI coordinates appear and AC point is auto-placed. Fiducial error of 5mm causes ~1cm source localization error. Dataset: sample_introduction.zip.",
+  "source_tutorial": 2,
+  "tutorial_slug": "importanatomy",
+  "source_file": "docs/labs/exercises/tutorial-02-importanatomy-lab.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/ImportAnatomy",
+  "citation": "Brainstorm Tutorial 2 — Import Anatomy (https://neuroimage.usc.edu/brainstorm/Tutorials/ImportAnatomy)",
+  "difficulty": "beginner",
+  "tags": ["brainstorm", "mri", "anatomy", "coregistration"],
+  "chunk_type": "procedure",
+  "cross_references": [],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

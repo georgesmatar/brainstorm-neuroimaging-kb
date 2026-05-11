@@ -1,0 +1,16 @@
+{
+  "chunk_id": "tutorial-eventmarkers-companion-002",
+  "title": "Event Markers Companion > Timestamp Precision and Jitter",
+  "content": "Event timestamp precision: sample-level (1/f_s seconds). At 1200 Hz CTF MEG, precision = 0.83 ms. Digital triggers via parallel port are susceptible to OS scheduling jitter (2-20 ms). Jittered timestamps degrade trial-averaged ERP amplitude proportional to jitter/ERP_latency. Critical for mismatch negativity (MMN) at 100-200 ms. See Tutorial 8 (StimDelays) for analog trigger correction to sub-millisecond precision.",
+  "source_tutorial": 7,
+  "tutorial_slug": "eventmarkers",
+  "source_file": "docs/summaries/tutorial-07-eventmarkers-companion.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/EventMarkers",
+  "citation": "Brainstorm Tutorial 7 — Event Markers (https://neuroimage.usc.edu/brainstorm/Tutorials/EventMarkers)",
+  "difficulty": "beginner",
+  "tags": ["brainstorm", "eeg", "meg", "preprocessing", "average"],
+  "chunk_type": "warning",
+  "cross_references": ["tutorial-08-stimdelays"],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

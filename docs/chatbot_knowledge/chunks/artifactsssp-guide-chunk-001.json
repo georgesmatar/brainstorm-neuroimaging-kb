@@ -1,0 +1,16 @@
+{
+  "chunk_id": "artifactsssp-guide-chunk-001",
+  "title": "SSP Artifact Cleaning Guide > Computing and Verifying Projectors",
+  "content": "Tutorial 13 guide: 1) Artifacts > SSP: Heartbeats — verify component #1 shows bilateral temporal magnetocardiogram pattern. 2) Artifacts > SSP: Eye blinks — check 'Compute using existing SSP' — select components #1 (blink) and #2 (saccade) only, NOT #3 (alpha). 3) Toggle SSP on/off in recording to verify cardiac peaks disappear. 4) Save. SSP stored non-destructively in channel file — original data never modified. Critical: saving wrong projectors corrupts all subsequent analyses.",
+  "source_tutorial": 13,
+  "tutorial_slug": "artifactsssp",
+  "source_file": "docs/labs/reduced-tutorial/tutorial-13-artifactsssp-guide.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/ArtifactsSsp",
+  "citation": "Brainstorm Tutorial 13 — Artifacts SSP (https://neuroimage.usc.edu/brainstorm/Tutorials/ArtifactsSsp)",
+  "difficulty": "intermediate",
+  "tags": ["brainstorm", "eeg", "meg", "artifact", "preprocessing"],
+  "chunk_type": "procedure",
+  "cross_references": [],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

@@ -1,0 +1,16 @@
+{
+  "chunk_id": "badsegments-lab-chunk-001",
+  "title": "Bad Segments Lab > Marking Noisy Time Windows",
+  "content": "Lab 14 exercises: Manually identify noisy time windows in Brainstorm viewer using consistent amplitude scaling; mark as bad segments. Run automatic artifact detector with configurable sensitivity; interpret two detection bands: 1-7 Hz (slow movements, baseline shifts) and 40-240 Hz (muscle artifact, SQUID jumps). Convert detected event groups to official bad segments using bad_ naming convention. Verify conversion before epoching. SQUID jumps must be handled before MaxFilter/SSS — wrong order produces Maxwell filter failures. Bad segments are excluded from all subsequent epoching and averaging.",
+  "source_tutorial": 14,
+  "tutorial_slug": "badsegments",
+  "source_file": "docs/labs/exercises/tutorial-14-badsegments-lab.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/BadSegments",
+  "citation": "Brainstorm Tutorial 14 — Bad Segments (https://neuroimage.usc.edu/brainstorm/Tutorials/BadSegments)",
+  "difficulty": "intermediate",
+  "tags": ["brainstorm", "artifact", "meg", "preprocessing"],
+  "chunk_type": "procedure",
+  "cross_references": ["tutorial-15-epoching"],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

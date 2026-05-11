@@ -1,0 +1,16 @@
+{
+  "chunk_id": "glossary-chunk-002",
+  "title": "Glossary > Operator Non-Commutativity",
+  "content": "Operator non-commutativity: The property whereby applying preprocessing operators A then B produces a different result from applying B then A. Most consequential non-commutativities: bad channel marking relative to average reference, ICA relative to re-referencing, filtering relative to epoching. Mathematical basis: f_2(f_1(x)) ≠ f_1(f_2(x)) for non-linear or data-adaptive operators. Brainstorm Pipeline Editor enforces user-specified ordering but does not validate scientific correctness of that ordering.",
+  "source_tutorial": 9,
+  "tutorial_slug": "pipelineeditor",
+  "source_file": "docs/glossary/master-glossary.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/PipelineEditor",
+  "citation": "Brainstorm Master Glossary — Operator Non-Commutativity (Tutorial 9: https://neuroimage.usc.edu/brainstorm/Tutorials/PipelineEditor)",
+  "difficulty": "advanced",
+  "tags": ["brainstorm", "pipeline", "preprocessing", "math"],
+  "chunk_type": "glossary",
+  "cross_references": [],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

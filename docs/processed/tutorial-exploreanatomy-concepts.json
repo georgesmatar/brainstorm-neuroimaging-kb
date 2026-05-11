@@ -1,0 +1,466 @@
+{
+  "tutorial_number": 3,
+  "tutorial_slug": "exploreanatomy",
+  "tutorial_title": "Tutorial 3: Display the Anatomy",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/ExploreAnatomy",
+  "extracted_at": "2026-05-04T00:00:00",
+  "medical_disclaimer": "This content is for research and education only. No output constitutes medical advice.",
+  "extraction_quality": "full",
+  "prerequisites": [
+    "Tutorial 1: Create Protocol",
+    "Tutorial 2: Import Anatomy",
+    "FreeSurfer segmentation completed and imported into Brainstorm"
+  ],
+  "key_terms": [
+    {
+      "term": "MRI Viewer",
+      "definition": "Brainstorm's built-in viewer for displaying T1-weighted MRI volumes in axial, coronal, and sagittal orientations.",
+      "category": "software"
+    },
+    {
+      "term": "Maximum Intensity Projection (MIP)",
+      "definition": "A display mode showing the maximum intensity value across all slices in each viewing direction, useful for highlighting bright structures.",
+      "category": "visualization"
+    },
+    {
+      "term": "Subject Coordinate System (SCS)",
+      "definition": "A coordinate frame defined by three fiducial points (Nasion, LPA, RPA) used to align MRI and sensor data in Brainstorm.",
+      "category": "anatomy"
+    },
+    {
+      "term": "MNI Coordinate System (NCS)",
+      "definition": "A standardized brain coordinate system (Montreal Neurological Institute) enabling comparison across subjects via linear or non-linear normalization.",
+      "category": "anatomy"
+    },
+    {
+      "term": "Pial Surface",
+      "definition": "The outer boundary of the cortical gray matter, used as the cortex surface for EEG/MEG source modeling.",
+      "category": "anatomy"
+    },
+    {
+      "term": "White Matter Surface",
+      "definition": "The boundary between white and gray matter, an alternative cortex surface for source modeling.",
+      "category": "anatomy"
+    },
+    {
+      "term": "Mid Surface",
+      "definition": "A surface representing the midpoint between the white matter and pial (cortex) envelopes.",
+      "category": "anatomy"
+    },
+    {
+      "term": "ASEG",
+      "definition": "FreeSurfer's automatic subcortical segmentation volume providing labeled regions for subcortical structures.",
+      "category": "algorithm"
+    },
+    {
+      "term": "Desikan-Killiany Atlas",
+      "definition": "A widely used cortical parcellation scheme dividing the brain into 68 labeled gyral regions.",
+      "category": "anatomy"
+    },
+    {
+      "term": "Destrieux Atlas",
+      "definition": "A cortical parcellation scheme with finer granularity than Desikan-Killiany, including sulcal regions.",
+      "category": "anatomy"
+    },
+    {
+      "term": "DKT Atlas",
+      "definition": "Desikan-Killiany-Tourville atlas, a cortical parcellation scheme used in FreeSurfer.",
+      "category": "anatomy"
+    },
+    {
+      "term": "Tesselation",
+      "definition": "The process of representing a 3D surface as a mesh of triangular faces defined by vertices.",
+      "category": "algorithm"
+    },
+    {
+      "term": "SulciMap",
+      "definition": "A binary mask indicating which surface vertices lie within sulci (folded regions) of the cortex.",
+      "category": "anatomy"
+    },
+    {
+      "term": "tess2mri_interp",
+      "definition": "A sparse interpolation matrix mapping between MRI voxels and surface vertices, used to project source estimates onto the MRI volume.",
+      "category": "algorithm"
+    },
+    {
+      "term": "VertConn",
+      "definition": "A sparse adjacency matrix encoding vertex-to-vertex connectivity on a surface mesh.",
+      "category": "algorithm"
+    },
+    {
+      "term": "subjectimage_*.mat",
+      "definition": "Brainstorm's internal Matlab file format for storing MRI volumes with coordinate system transformations and metadata.",
+      "category": "format"
+    },
+    {
+      "term": "tess_*.mat",
+      "definition": "Brainstorm's internal Matlab file format for storing surface meshes with atlases, curvature, and registration data.",
+      "category": "format"
+    },
+    {
+      "term": "Neurological orientation",
+      "definition": "MRI display convention where the left side of the image corresponds to the left hemisphere of the brain.",
+      "category": "visualization"
+    },
+    {
+      "term": "Radiological orientation",
+      "definition": "MRI display convention where the left side of the image corresponds to the right hemisphere (as seen by a radiologist facing the patient).",
+      "category": "visualization"
+    },
+    {
+      "term": "Scout",
+      "definition": "A region of interest defined on a brain surface or volume, used to extract time-series or statistics from source maps.",
+      "category": "software"
+    }
+  ],
+  "menu_paths": [
+    "Right-click MRI > Display > MRI Viewer",
+    "Right-click MRI > Display > 3D orthogonal slices",
+    "Right-click MRI > MIP Anatomy",
+    "Right-click surface > Display",
+    "Right-click surface > Set as default",
+    "Right-click surface > Get coordinates",
+    "Right-click surface > MRI Registration > Check MRI/surface registration",
+    "Right-click surface > File > View file contents",
+    "Right-click surface > File > View file history",
+    "Right-click surface > File > Export to file",
+    "Right-click surface > File > Export to Matlab",
+    "Right-click surface > File > Import from Matlab",
+    "Right-click MRI > File > View file contents",
+    "Right-click volume parcellation > Anatomical atlas"
+  ],
+  "file_formats": [
+    ".mat",
+    ".nii",
+    ".mgz"
+  ],
+  "external_tools": [
+    {
+      "name": "FreeSurfer",
+      "purpose": "Cortical surface reconstruction, parcellation, and subcortical segmentation from T1 MRI"
+    },
+    {
+      "name": "SPM12",
+      "purpose": "Non-linear MNI normalization (segment algorithm) referenced in MRI file structure"
+    }
+  ],
+  "steps": [
+    {
+      "step_number": 1,
+      "step_title": "Anatomy Folder and Default Surfaces",
+      "ten_dimensions": {
+        "what": "Inspect the anatomy folder contents and configure default surface selections for downstream processing.",
+        "why": "The default cortex surface is used in all subsequent source modeling and visualization steps; selecting the wrong resolution or type will affect source localization accuracy.",
+        "data": "Surface files (pial, white, mid, head, inner skull, outer skull) and MRI volume imported from FreeSurfer.",
+        "formats": ".mat (tess_*.mat, subjectimage_*.mat)",
+        "math": "N/A — UI configuration step",
+        "failures": "Selecting high-resolution cortex as default can cause excessive computation time in source modeling; selecting white matter vs. pial changes source depth assumptions.",
+        "verify": "Default surfaces display in green in the database explorer; low-resolution cortex (e.g., Cortex_15002V) is selected by default.",
+        "epilepsy": "Indirect — the choice of cortex surface affects where seizure generators can be localized; high-res surfaces are needed for precise SEEG contact projection.",
+        "connectivity": "Indirect — parcellation atlases loaded here define the nodes used in connectivity matrices.",
+        "pipeline": "Foundational step; the selected default cortex surface is used in head model computation and source estimation throughout the pipeline."
+      },
+      "parameters": [
+        {
+          "name": "Default cortex surface",
+          "value": "Cortex_15002V (low resolution pial)",
+          "range": "Any available cortex-type surface",
+          "notes": "Low-resolution default balances accuracy and computation speed for source modeling"
+        }
+      ]
+    },
+    {
+      "step_number": 2,
+      "step_title": "MRI Viewer — 2D Slice Navigation",
+      "ten_dimensions": {
+        "what": "Open and navigate the T1 MRI in a 2D slice viewer with axial, coronal, and sagittal orientations.",
+        "why": "Verifying MRI quality and orientation is essential before proceeding to coregistration and source analysis.",
+        "data": "T1 MRI volume (subjectimage_*.mat), resampled and re-aligned by FreeSurfer.",
+        "formats": ".mat (subjectimage_*.mat), originally .nii or .mgz",
+        "math": "Voxel-to-millimeter mapping via Voxsize vector; coordinate transformations via R (3x3 rotation) and T (3x1 translation) matrices.",
+        "failures": "Incorrect neurological/radiological orientation setting may cause left-right confusion; poor MRI quality affects all downstream anatomy-dependent steps.",
+        "verify": "Three orthogonal slices display; cursor position shown in SCS and MNI coordinates; MIP mode shows maximum intensity projection.",
+        "epilepsy": "Indirect — MRI quality directly affects detection of structural abnormalities (lesions, dysplasia) that underlie epileptogenic zones.",
+        "connectivity": "Indirect — foundational preprocessing step.",
+        "pipeline": "Prerequisite for MRI-surface registration verification and atlas-based parcellation used in connectivity node definition."
+      },
+      "parameters": [
+        {
+          "name": "MIP Anatomy",
+          "value": "Off by default",
+          "range": "On/Off",
+          "notes": "Maximum Intensity Projection; shows maximum value across slices in each direction"
+        },
+        {
+          "name": "Display orientation",
+          "value": "Neurological",
+          "range": "Neurological / Radiological",
+          "notes": "Determines left-right display convention"
+        }
+      ]
+    },
+    {
+      "step_number": 3,
+      "step_title": "MRI in 3D — Orthogonal Slice Display",
+      "ten_dimensions": {
+        "what": "Display the MRI as interactive 3D orthogonal slices that can be repositioned and rotated.",
+        "why": "3D visualization enables simultaneous inspection of all three planes and their spatial relationship, facilitating understanding of anatomy.",
+        "data": "T1 MRI volume rendered as three intersecting planes in 3D space.",
+        "formats": ".mat (subjectimage_*.mat)",
+        "math": "Volume rendering using orthogonal plane intersections; slice positions defined along sagittal (x), coronal (y), axial (z) axes.",
+        "failures": "Incorrect slice positions can obscure regions of interest; resect panel misuse can lead to confusion about anatomy.",
+        "verify": "Three colored slice planes visible in 3D figure; slice positions adjustable via keyboard shortcuts [x], [y], [z] or Resect panel.",
+        "epilepsy": "Indirect — foundational visualization step.",
+        "connectivity": "Indirect — foundational preprocessing step.",
+        "pipeline": "Used for quality control of MRI import and surface registration."
+      },
+      "parameters": [
+        {
+          "name": "Resect panel",
+          "value": "Center of volume by default",
+          "range": "Any slice position",
+          "notes": "Controls the position of sagittal, coronal, and axial slice planes"
+        },
+        {
+          "name": "Transparency",
+          "value": "Default opaque",
+          "range": "0-100%",
+          "notes": "Adjusts slice transparency for overlay visualization"
+        }
+      ]
+    },
+    {
+      "step_number": 4,
+      "step_title": "Surface Display and Visualization Controls",
+      "ten_dimensions": {
+        "what": "Display cortical and other surfaces in 3D with controls for smoothing, sulci display, and resection.",
+        "why": "Visual inspection of surfaces confirms correct import from FreeSurfer and helps identify registration errors or mesh artifacts.",
+        "data": "Surface mesh files (tess_*.mat) containing vertices, faces, curvature, and atlas information.",
+        "formats": ".mat (tess_*.mat)",
+        "math": "Surface normal computation from cross-product of face edges; sulcal depth from signed curvature; smoothing via Laplacian surface inflation.",
+        "failures": "Inflating too far (high Smooth value) distorts surface geometry for display; Edge display on high-resolution meshes may cause rendering slowdowns.",
+        "verify": "Cortex renders in 3D with sulcal shading visible (darker sulci); vertex and face counts displayed at tab bottom.",
+        "epilepsy": "Indirect — surface visualization supports identification of cortical malformations relevant to epilepsy surgery planning.",
+        "connectivity": "Indirect — surface parcellations used here define connectivity analysis ROIs.",
+        "pipeline": "Required before MRI-surface registration check; surfaces used in head model computation."
+      },
+      "parameters": [
+        {
+          "name": "Smooth",
+          "value": "0 (no inflation)",
+          "range": "0-100",
+          "notes": "Display-only inflation; does not modify the surface file"
+        },
+        {
+          "name": "Sulci",
+          "value": "On (recommended)",
+          "range": "On/Off",
+          "notes": "Displays sulcal depth with darker coloring"
+        }
+      ]
+    },
+    {
+      "step_number": 5,
+      "step_title": "Get Coordinates",
+      "ten_dimensions": {
+        "what": "Click any point on the cortex surface to retrieve its coordinates in all available coordinate systems simultaneously.",
+        "why": "Essential for verifying that fiducial points are correctly placed and that MRI-surface coregistration is accurate; also used to record electrode contact positions.",
+        "data": "Cortex surface mesh; coordinate transformation matrices (SCS, MNI).",
+        "formats": ".mat (tess_*.mat, subjectimage_*.mat)",
+        "math": "Coordinate transformation: SCS_coords = R * MRI_coords + T; MNI coords via linear or non-linear deformation field.",
+        "failures": "Clicking outside valid surface vertices returns incorrect coordinates; confusion between coordinate systems can lead to misidentified anatomy.",
+        "verify": "Yellow cross appears at clicked point; coordinate values display in SCS, MNI, and voxel coordinate systems; clicking [View/MRI] opens MRI viewer at that location.",
+        "epilepsy": "Direct — used to record SEEG electrode contact positions in MNI space for atlas-based anatomical labeling and connectivity analysis.",
+        "connectivity": "Enables node coordinate extraction for connectivity matrices referenced to standard space.",
+        "pipeline": "Used in SEEG implantation planning and post-implantation contact localization pipelines."
+      },
+      "parameters": []
+    },
+    {
+      "step_number": 6,
+      "step_title": "Subcortical Regions: Volume Parcellation",
+      "ten_dimensions": {
+        "what": "Display FreeSurfer ASEG volume parcellation overlaid on the T1 MRI with labeled subcortical regions.",
+        "why": "Subcortical structures (hippocampus, amygdala, thalamus, etc.) are clinically important in epilepsy and must be identified and labeled for source modeling.",
+        "data": "ASEG volume parcellation file; T1 MRI background.",
+        "formats": ".mat (subjectimage_*.mat with Labels field)",
+        "math": "N/A — UI configuration step; label lookup from integer voxel value to structure name.",
+        "failures": "Incorrect atlas selection may mislabel regions; high transparency makes labels hard to read.",
+        "verify": "MRI viewer shows T1 with colored parcellation overlay; structure name appears in top-right corner as cursor moves.",
+        "epilepsy": "Direct — hippocampal, amygdala, and thalamic parcellations are critical for mesial temporal lobe epilepsy analysis and network characterization.",
+        "connectivity": "Enables inclusion of subcortical nodes in functional and structural connectivity analyses.",
+        "pipeline": "Subcortical parcellations used as seed regions in connectivity analyses; required for deep source modeling tutorials."
+      },
+      "parameters": [
+        {
+          "name": "Transparency",
+          "value": "Default (semi-transparent)",
+          "range": "0-100%",
+          "notes": "Controls parcellation overlay opacity on MRI background"
+        }
+      ]
+    },
+    {
+      "step_number": 7,
+      "step_title": "Subcortical Regions: Surface Tesselation",
+      "ten_dimensions": {
+        "what": "Display FreeSurfer-derived subcortical structures (hippocampus, amygdala, thalamus, etc.) as 3D surface meshes grouped by the Structures atlas.",
+        "why": "Surface representations of subcortical structures enable 3D visualization, source modeling in deep regions, and spatial relationship analysis with cortical surfaces.",
+        "data": "Subcortical surface file containing 17 labeled structures (8 bilateral + brainstem).",
+        "formats": ".mat (tess_*.mat)",
+        "math": "N/A — visualization step; structures derived from ASEG volume labels via marching cubes or similar tesselation algorithm [UNCERTAIN: exact algorithm not specified in source].",
+        "failures": "Structures atlas not selected prevents individual structure isolation; these surfaces are not used in introductory tutorials.",
+        "verify": "Clicking [Struct] button at Surface tab bottom isolates individual structures for viewing.",
+        "epilepsy": "Direct — hippocampus and amygdala surface meshes are central to mesial temporal lobe epilepsy studies; thalamic surfaces relevant to network epilepsy research.",
+        "connectivity": "Enables structural connectivity analysis between cortical and subcortical nodes using surface-based ROIs.",
+        "pipeline": "Required for deep cerebral structure source modeling (see advanced tutorials: DeepAtlas, TutVolSource)."
+      },
+      "parameters": []
+    },
+    {
+      "step_number": 8,
+      "step_title": "MRI/Surface Registration Check",
+      "ten_dimensions": {
+        "what": "Verify alignment between the T1 MRI volume and imported cortical surfaces by computing and displaying an interpolation overlay.",
+        "why": "Misalignment between MRI and surfaces invalidates source localization results; this check confirms FreeSurfer import was successful.",
+        "data": "Low-resolution cortex surface and T1 MRI volume.",
+        "formats": ".mat (tess_*.mat, subjectimage_*.mat)",
+        "math": "Surface-to-MRI interpolation computed as sparse matrix (tess2mri_interp: [Nvoxels x Nvertices]); yellow lines show surface re-interpolation in MRI volume.",
+        "failures": "Large misalignment (>1-2mm) between yellow surface lines and MRI tissue boundaries indicates registration failure; result is cached so re-running requires deletion of cached interpolation.",
+        "verify": "Yellow lines closely follow cortical gray matter boundaries in all three MRI planes; no significant offsets visible.",
+        "epilepsy": "Indirect — poor registration would mislocate source estimates relative to structural lesions relevant to epilepsy surgery.",
+        "connectivity": "Indirect — foundational preprocessing step ensuring spatial accuracy of connectivity analysis nodes.",
+        "pipeline": "Quality control gate before head model computation and source estimation."
+      },
+      "parameters": []
+    }
+  ],
+  "concepts": [
+    {
+      "name": "Coordinate System Hierarchy",
+      "description": "Brainstorm uses three nested coordinate systems: MRI voxel space, SCS (fiducial-based), and MNI (standard space). Each requires transformation matrices to convert between them.",
+      "category": "anatomy"
+    },
+    {
+      "name": "Surface Resolution Trade-off",
+      "description": "High-resolution surfaces (e.g., 336k vertices) preserve anatomical detail but are computationally expensive; low-resolution surfaces (e.g., 15k vertices) are used as defaults for source modeling efficiency.",
+      "category": "algorithm"
+    },
+    {
+      "name": "Atlas-based Parcellation",
+      "description": "Dividing the brain surface or volume into labeled regions using anatomical atlases (Desikan-Killiany, Destrieux, DKT, ASEG) for region-of-interest analysis.",
+      "category": "anatomy"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "Default cortex surface resolution",
+      "value": "Cortex_15002V",
+      "range": "Any imported surface",
+      "notes": "Low-resolution pial surface selected by default for computational efficiency"
+    },
+    {
+      "name": "MIP Anatomy",
+      "value": "Off",
+      "range": "On/Off",
+      "notes": "Maximum Intensity Projection display mode"
+    },
+    {
+      "name": "Surface Smooth (inflation)",
+      "value": "0",
+      "range": "0-100",
+      "notes": "Display-only; does not modify surface file data"
+    }
+  ],
+  "file_formats": [
+    ".mat",
+    ".nii",
+    ".mgz"
+  ],
+  "menu_paths": [
+    "Right-click MRI > Display > MRI Viewer",
+    "Right-click MRI > Display > 3D orthogonal slices",
+    "Right-click MRI > MIP Anatomy",
+    "Right-click surface > Display",
+    "Right-click surface > Set as default",
+    "Right-click surface > Get coordinates",
+    "Right-click surface > MRI Registration > Check MRI/surface registration",
+    "Right-click surface > File > View file contents",
+    "Right-click surface > File > View file history",
+    "Right-click surface > File > Export to file",
+    "Right-click surface > File > Export to Matlab",
+    "Right-click surface > File > Import from Matlab",
+    "Right-click MRI > File > View file contents",
+    "Right-click volume parcellation > Anatomical atlas"
+  ],
+  "clinical_connections": [
+    "Hippocampal and amygdala surface meshes are directly relevant to mesial temporal lobe epilepsy characterization.",
+    "Precise cortical surface visualization supports identification of focal cortical dysplasia and other malformations of cortical development.",
+    "MNI coordinate system enables group-level comparison of seizure generator localizations across patients.",
+    "SEEG electrode contact localization uses the Get Coordinates function to map contacts to anatomical labels."
+  ],
+  "mathematical_concepts": [
+    {
+      "name": "Rigid body transformation",
+      "formula": "SCS_coords = R * MRI_coords + T",
+      "description": "Linear mapping between MRI voxel space and Subject Coordinate System using rotation matrix R (3x3) and translation vector T (3x1)."
+    },
+    {
+      "name": "Non-linear MNI normalization",
+      "formula": "MNI_coords = f(MRI_coords) via deformation field y",
+      "description": "Non-linear mapping to MNI space stored as forward (y) and inverse (iy) 3D deformation fields computed by SPM12 Segment algorithm."
+    },
+    {
+      "name": "Surface-to-volume interpolation",
+      "formula": "tess2mri_interp: sparse [Nvoxels x Nvertices] matrix",
+      "description": "Sparse interpolation matrix enabling projection of surface data (source estimates) onto MRI voxel space and vice versa."
+    }
+  ],
+  "concept_connections": [
+    {
+      "from": "FreeSurfer segmentation",
+      "to": "Brainstorm anatomy import",
+      "relationship": "prerequisite"
+    },
+    {
+      "from": "SCS coordinate system",
+      "to": "MNI coordinate system",
+      "relationship": "enables"
+    },
+    {
+      "from": "Default cortex surface",
+      "to": "Head model computation",
+      "relationship": "prerequisite"
+    },
+    {
+      "from": "ASEG parcellation",
+      "to": "Subcortical surface tesselation",
+      "relationship": "enables"
+    },
+    {
+      "from": "MRI/surface registration",
+      "to": "Source estimation accuracy",
+      "relationship": "enables"
+    },
+    {
+      "from": "Desikan-Killiany atlas",
+      "to": "Destrieux atlas",
+      "relationship": "contrasts"
+    },
+    {
+      "from": "Pial surface",
+      "to": "White matter surface",
+      "relationship": "contrasts"
+    },
+    {
+      "from": "Surface parcellation",
+      "to": "Connectivity node definition",
+      "relationship": "enables"
+    }
+  ],
+  "uncertainty_flags": [],
+  "content_gaps": [
+    "[CONTENT GAP: Exact algorithm used for subcortical structure tesselation from ASEG labels not specified in source]",
+    "[CONTENT GAP: No explicit guidance on acceptable MRI/surface misalignment threshold beyond visual inspection]"
+  ]
+}

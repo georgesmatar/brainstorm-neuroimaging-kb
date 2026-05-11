@@ -1,0 +1,16 @@
+{
+  "chunk_id": "tutorial-createprotocol-companion-002",
+  "title": "Create Protocol Companion > Protocol Architecture Decisions",
+  "content": "Protocol-level settings propagate irreversibly. Default anatomy: individual MRI required for SEEG (template ICBM152 introduces ~10-20 mm source error). Channel file policy: per-run required for MEG (head movement); per-subject acceptable for stable EEG. Global channel file invalid for SEEG — every patient has unique implantation. Changing settings after subject creation does not retroactively update existing subjects.",
+  "source_tutorial": 1,
+  "tutorial_slug": "createprotocol",
+  "source_file": "docs/summaries/tutorial-01-createprotocol-companion.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/CreateProtocol",
+  "citation": "Brainstorm Tutorial 1 — Create a New Protocol (https://neuroimage.usc.edu/brainstorm/Tutorials/CreateProtocol)",
+  "difficulty": "beginner",
+  "tags": ["brainstorm", "seeg", "anatomy", "coregistration", "pipeline"],
+  "chunk_type": "warning",
+  "cross_references": ["tutorial-20-headmodel", "tutorial-04-channelfile"],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

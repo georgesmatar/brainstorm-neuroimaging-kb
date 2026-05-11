@@ -1,0 +1,16 @@
+{
+  "chunk_id": "glossary-chunk-006",
+  "title": "Glossary > SEEG Bipolar Reference",
+  "content": "SEEG bipolar reference: A re-referencing scheme for stereoelectroencephalography where the potential difference between adjacent contacts on the same electrode shaft is computed: x_bip = x_a - x_{a+1}. Eliminates common-mode noise, localizes signal to inter-contact tissue, and is standard for SEEG interpretation and connectivity analysis. Both contacts of a bipolar pair must be excluded if either is bad. Applied in Brainstorm via Re-reference > SEEG bipolar in Pipeline Editor; bad contact marking must precede this step in pipeline order.",
+  "source_tutorial": 9,
+  "tutorial_slug": "pipelineeditor",
+  "source_file": "docs/glossary/master-glossary.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/PipelineEditor",
+  "citation": "Brainstorm Master Glossary — SEEG Bipolar Reference (Tutorial 9: https://neuroimage.usc.edu/brainstorm/Tutorials/PipelineEditor)",
+  "difficulty": "intermediate",
+  "tags": ["brainstorm", "seeg", "preprocessing", "math", "connectivity"],
+  "chunk_type": "glossary",
+  "cross_references": [],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

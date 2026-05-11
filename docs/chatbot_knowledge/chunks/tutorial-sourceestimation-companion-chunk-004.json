@@ -1,0 +1,16 @@
+{
+  "chunk_id": "tutorial-sourceestimation-companion-004",
+  "title": "Source Estimation Companion > Ill-Posed Inverse Problem Constraint",
+  "content": "Forward model: d=L*w+n. L is 306x15000 for 306-channel MEG with 15000 source vertices (surface, constrained orientation). Underdetermined: infinite solutions satisfy d=L*w exactly. Regularization priors: MNE (minimum L2 norm), LORETA (minimum Laplacian), MCE (minimum L1 norm/sparse). Prior choice encodes neurophysiological assumption about source spatial distribution. Wrong prior can produce artifactual source patterns unrelated to actual neural activity.",
+  "source_tutorial": 22,
+  "tutorial_slug": "sourceestimation",
+  "source_file": "docs/summaries/tutorial-22-sourceestimation-companion.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/SourceEstimation",
+  "citation": "Brainstorm Tutorial 22 — Source Estimation (https://neuroimage.usc.edu/brainstorm/Tutorials/SourceEstimation)",
+  "difficulty": "advanced",
+  "tags": ["brainstorm", "source-localization", "math", "head-model"],
+  "chunk_type": "warning",
+  "cross_references": ["tutorial-20-headmodel", "tutorial-21-noisecovariance"],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

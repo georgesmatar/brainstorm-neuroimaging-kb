@@ -1,0 +1,16 @@
+{
+  "chunk_id": "scripting-lab-chunk-001",
+  "title": "Scripting Lab > Writing and Validating MATLAB Batch Scripts",
+  "content": "Lab 28 exercises: Generate valid MATLAB .m script from Brainstorm GUI pipeline — identify bst_process function calls. Write three-section script: header with bst_report('Start', sFiles) BEFORE first bst_process call, body with bst_process chain, footer with bst_report('Save') and bst_report('Export') producing HTML report. Implement subject loop with try-catch, output file tagging (Comment field), QC assertions (isempty check, trial count threshold). Use bst_get('Subject', 'name') to query by name. Three common errors: wrong startup mode, missing bst_report('Start'), double-quoted strings instead of single-quoted.",
+  "source_tutorial": 28,
+  "tutorial_slug": "scripting",
+  "source_file": "docs/labs/exercises/tutorial-28-scripting-lab.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/Scripting",
+  "citation": "Brainstorm Tutorial 28 — Scripting (https://neuroimage.usc.edu/brainstorm/Tutorials/Scripting)",
+  "difficulty": "advanced",
+  "tags": ["brainstorm", "matlab", "scripting", "pipeline"],
+  "chunk_type": "procedure",
+  "cross_references": ["tutorial-27-workflows"],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

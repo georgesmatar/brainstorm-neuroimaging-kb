@@ -1,0 +1,16 @@
+{
+  "chunk_id": "tutorial-averaging-companion-001",
+  "title": "Averaging Companion > ERP SNR and Trial Count",
+  "content": "ERP[t] = (1/N)*sum x_i[t], where x_i[t]=s[t]+n_i[t]. SNR_avg = SNR_single * sqrt(N). SE[t] = std(x_i[t])/sqrt(N). Standard error decreases as 1/sqrt(N). Weighted averaging: w_i proportional to 1/var(n_i). For epilepsy spike-triggered averaging: averaging N=100+ SEEG traces time-locked to detected interictal spike peaks extracts stereotyped waveform from background. Assumes stationary signal across trials.",
+  "source_tutorial": 16,
+  "tutorial_slug": "averaging",
+  "source_file": "docs/summaries/tutorial-16-averaging-companion.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/Averaging",
+  "citation": "Brainstorm Tutorial 16 — Average Response (https://neuroimage.usc.edu/brainstorm/Tutorials/Averaging)",
+  "difficulty": "intermediate",
+  "tags": ["brainstorm", "average", "eeg", "meg", "math"],
+  "chunk_type": "concept",
+  "cross_references": ["tutorial-15-epoching", "tutorial-22-sourceestimation"],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

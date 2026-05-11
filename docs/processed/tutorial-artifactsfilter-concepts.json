@@ -1,0 +1,436 @@
+{
+  "tutorial_number": 10,
+  "slug": "artifactsfilter",
+  "title": "Power spectrum and frequency filters",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/ArtifactsFilter",
+  "medical_disclaimer": "This content is for research and education only. No output constitutes medical advice.",
+  "extraction_quality": "full",
+  "prerequisites": [
+    "Tutorial 9: PipelineEditor",
+    "Tutorial 5: ReviewRaw",
+    "Basic understanding of Fourier analysis and frequency domain",
+    "MEG/EEG data loaded in Brainstorm protocol"
+  ],
+  "steps": [
+    {
+      "step_number": 1,
+      "step_title": "Evaluate noise level using Power Spectrum Density (Welch)",
+      "ten_dimensions": {
+        "what": "Run the Frequency > Power spectrum density (Welch) process on all three datasets to estimate signal power across frequencies.",
+        "why": "Identifying dominant noise frequencies (power line harmonics, alpha rhythms) is required before deciding which filters to apply; skipping this step leads to blind filtering.",
+        "input_requirements": "Three 'link to raw file' nodes (or folders) selected in Process1; continuous MEG/EEG recordings.",
+        "output_produced": "One PSD file per input recording (or one averaged PSD if save average selected), stored in the Brainstorm database as timefreq_psd_*.mat files.",
+        "key_parameters": [
+          {
+            "name": "Time window",
+            "value": "All file",
+            "range": "Any time range within the file",
+            "notes": "Portion of file used for spectrum estimation; shorter windows reduce memory requirements"
+          },
+          {
+            "name": "Window length (estimator)",
+            "value": "4 seconds",
+            "range": "Any positive duration",
+            "notes": "Controls frequency resolution; longer = better resolution but fewer averaged windows"
+          },
+          {
+            "name": "Overlap",
+            "value": "50%",
+            "range": "0–99%",
+            "notes": "Overlap between consecutive Welch windows"
+          },
+          {
+            "name": "Units",
+            "value": "Physical: U^2/Hz",
+            "range": "Physical | Normalized | Before Nov 2020",
+            "notes": "Scaling of Y axis; physical units recommended in most cases"
+          },
+          {
+            "name": "Sensor types or names",
+            "value": "MEG",
+            "range": "Any channel type or name list",
+            "notes": "Channels on which PSD is computed"
+          },
+          {
+            "name": "Output",
+            "value": "Save individual PSD value",
+            "range": "Save individual | Save average",
+            "notes": "Whether to save one file per input or one averaged file"
+          }
+        ],
+        "common_mistakes": "Out of memory errors when processing full-length files; fix by setting a shorter time window (e.g., [0, 100s]). Running PSD only on experimental data and not on noise recordings.",
+        "clinical_relevance": "PSD analysis reveals frequency-specific artifacts (power line noise, muscle activity) that must be removed before connectivity or source analysis in epilepsy pipelines.",
+        "mathematical_basis": "Welch's method: segment the signal into overlapping windows of length N, apply a Hamming window, compute FFT for each segment, and average power across segments. Frequency resolution = sampling_freq / 2^nextpow2(estimator_length * sampling_freq). For 4s window at 600Hz: resolution = 600 / 2^nextpow2(2400) ≈ 0.1465 Hz.",
+        "limitations": "Memory-limited for long files at high sampling rates. PSD estimation quality degrades with fewer averaged windows (shorter files or longer window lengths). Welch estimate is biased near edges of the spectrum.",
+        "related_concepts": ["FFT", "Hamming window", "Frequency resolution", "Power spectral density", "Notch filter", "timefreq_psd_*.mat"]
+      },
+      "parameters": [
+        {
+          "name": "Time window",
+          "value": "All file",
+          "range": "[t_start, t_end] in seconds",
+          "notes": "Reduce to [0, 100s] if out-of-memory errors occur"
+        },
+        {
+          "name": "Window length",
+          "value": "4 seconds",
+          "range": "Positive duration",
+          "notes": "Longer = higher frequency resolution, fewer windows averaged"
+        },
+        {
+          "name": "Overlap",
+          "value": "50%",
+          "range": "0–99%",
+          "notes": "Standard Welch overlap"
+        },
+        {
+          "name": "Units",
+          "value": "Physical: U^2/Hz",
+          "range": "Physical | Normalized | Before Nov 2020",
+          "notes": "Use physical units unless replicating older results"
+        },
+        {
+          "name": "Sensor types",
+          "value": "MEG",
+          "range": "Channel type string",
+          "notes": "Apply to all relevant channels including noise recordings"
+        },
+        {
+          "name": "Frequency definition",
+          "value": "Matlab's FFT default",
+          "range": "FFT default | Frequency bands",
+          "notes": "Use FFT default for full spectrum display"
+        }
+      ]
+    },
+    {
+      "step_number": 2,
+      "step_title": "Interpret the PSD: identify artifact frequencies",
+      "ten_dimensions": {
+        "what": "Display PSD files in the spectrum viewer and identify peaks corresponding to physiological rhythms and technical noise.",
+        "why": "Visual inspection of the PSD determines which artifacts are present and whether filtering is necessary; misidentification leads to unnecessary or incorrect filtering.",
+        "input_requirements": "PSD output files from step 1.",
+        "output_produced": "Visual identification of artifact frequencies (e.g., 60/120/180 Hz powerline peaks, 10 Hz alpha) and noise floor characterization.",
+        "key_parameters": [
+          {
+            "name": "Display measure",
+            "value": "Power (default) or dB",
+            "range": "Power | dB | Magnitude",
+            "notes": "Selectable via Display Tab > Measure"
+          },
+          {
+            "name": "X axis scale",
+            "value": "Linear (default) or Log",
+            "range": "Linear | Log",
+            "notes": "Log scale better for higher sampling frequency data"
+          }
+        ],
+        "common_mistakes": "Confusing physiological alpha peaks (~10 Hz) with artifact peaks; missing harmonic structure of power line noise (60/120/180 Hz in North America; 50/100/150 Hz in Europe).",
+        "clinical_relevance": "Spectral peaks outside expected physiological bands (especially broadband high-frequency power) may indicate muscle artifacts — a major confound in epilepsy EEG analysis where high-frequency oscillations are clinically meaningful.",
+        "mathematical_basis": "Power spectrum is displayed on the Y axis in U²/Hz. Log-scale display linearizes the 1/f background of neural signals. Frequency resolution ≈ 0.1465 Hz for the given parameters.",
+        "limitations": "Different MEG sensor types (e.g., Elekta magnetometers vs. gradiometers) have very different amplitude scales and produce different-looking PSDs; direct comparison across sensor types is invalid.",
+        "related_concepts": ["Alpha rhythm", "Power line artifact", "Muscle artifact", "1/f noise", "2D sensor cap topography"]
+      },
+      "parameters": []
+    },
+    {
+      "step_number": 3,
+      "step_title": "Apply a notch filter to remove power line harmonics",
+      "ten_dimensions": {
+        "what": "Run Pre-process > Notch filter on all three datasets to remove 60, 120, and 180 Hz power line contamination.",
+        "why": "Power line noise at 60 Hz and harmonics is a persistent sinusoidal artifact that contaminates frequency-specific analyses; targeted notch filtering removes it without affecting adjacent frequencies.",
+        "input_requirements": "All three continuous datasets (experimental and noise recordings) in Process1; prior PSD confirming presence of powerline peaks.",
+        "output_produced": "Three new filtered dataset files with 'notch' tags, saved in Brainstorm .bst binary format. Transient event markers ('transient_notch') added to recordings.",
+        "key_parameters": [
+          {
+            "name": "Process entire file at once",
+            "value": "NO",
+            "range": "YES | NO",
+            "notes": "Processing in blocks reduces memory usage"
+          },
+          {
+            "name": "Sensor types",
+            "value": "MEG",
+            "range": "Channel type string",
+            "notes": "Apply same filter to noise recordings as to subject data"
+          },
+          {
+            "name": "Frequencies to remove",
+            "value": "60, 120, 180 Hz",
+            "range": "Any list of frequencies in Hz",
+            "notes": "60 Hz fundamental and its harmonics; use 50 Hz in Europe"
+          },
+          {
+            "name": "3-dB notch bandwidth",
+            "value": "2 Hz",
+            "range": "Positive value in Hz",
+            "notes": "Smaller bandwidth = sharper filter; may cause instability if too small"
+          }
+        ],
+        "common_mistakes": "Applying notch filter only to subject data and not to noise recordings. Applying notch at frequencies above the low-pass cutoff (redundant). Using too narrow a bandwidth causing filter instability.",
+        "clinical_relevance": "Power line artifact removal is standard preprocessing for all MEG/EEG analyses. In epilepsy, high-frequency oscillation (HFO) detection at >80 Hz requires clean spectra; unremoved 60/120 Hz peaks can mask or mimic HFOs.",
+        "mathematical_basis": "2nd order IIR notch filter with zero-phase lag implemented using Matlab's filtfilt (forward-backward filtering eliminates phase delay). Reference: Mitra & Kuo, Digital Signal Processing, McGraw-Hill 2006. Edge effects computed from 99% energy of estimated impulse response.",
+        "limitations": "Notch filter is not needed in ERP studies where trial averaging cancels non-phase-locked noise. Not appropriate if a subsequent low-pass filter will already remove these frequencies. Edge effects (transient_notch events) mark unreliable segments at start of each recording.",
+        "related_concepts": ["IIR filter", "zero-phase filtering", "filtfilt", "edge effects", "transient events", "band-stop filter", "sinusoid removal"]
+      },
+      "parameters": [
+        {
+          "name": "Frequencies to remove",
+          "value": "60, 120, 180 Hz",
+          "range": "Comma-separated list",
+          "notes": "North American power line fundamental and harmonics"
+        },
+        {
+          "name": "3-dB notch bandwidth",
+          "value": "2 Hz",
+          "range": "> 0 Hz",
+          "notes": "Smaller = sharper but potentially unstable"
+        },
+        {
+          "name": "Process entire file at once",
+          "value": "NO",
+          "range": "YES | NO",
+          "notes": "NO reduces memory requirements"
+        }
+      ]
+    },
+    {
+      "step_number": 4,
+      "step_title": "Evaluate the filter effect by re-running PSD on filtered data",
+      "ten_dimensions": {
+        "what": "Re-run the PSD process on the notch-filtered datasets and compare the resulting spectra to the pre-filter spectra, particularly around 60 Hz.",
+        "why": "Verification confirms that notch filtering succeeded and that no unexpected spectral distortion was introduced.",
+        "input_requirements": "Filtered dataset files (tagged 'notch') in Process1.",
+        "output_produced": "New PSD files for filtered data, visually comparable to pre-filter PSDs.",
+        "key_parameters": [],
+        "common_mistakes": "Not verifying filter effect; not examining edge effects in the time domain (reference sensor BR2 shows prominent 60 Hz oscillations).",
+        "clinical_relevance": "Indirect — quality verification of filter application is a required step in any validated preprocessing pipeline for clinical neuroimaging research.",
+        "mathematical_basis": "Visual comparison of spectral peaks before and after filtering; edge effect duration approximately 500 ms for 60 Hz notch filter in this dataset.",
+        "limitations": "PSD comparison only reveals spectral effects; time-domain edge effects require separate inspection in the raw viewer.",
+        "related_concepts": ["PSD comparison", "Edge effects", "transient_notch events", "Filter evaluation"]
+      },
+      "parameters": []
+    },
+    {
+      "step_number": 5,
+      "step_title": "Delete original unfiltered files",
+      "ten_dimensions": {
+        "what": "Delete the original unfiltered dataset folders from the Brainstorm database to clean up the project.",
+        "why": "Removing original files prevents confusion between filtered and unfiltered data in subsequent processing steps.",
+        "input_requirements": "Original unfiltered dataset folders in the database explorer.",
+        "output_produced": "Cleaned database containing only the notch-filtered datasets. Original raw .ds files on disk are NOT deleted.",
+        "key_parameters": [],
+        "common_mistakes": "Confusing deletion of the Brainstorm database folder (removes .bst file only) with deletion of original raw data files (.ds folders, which are not affected).",
+        "clinical_relevance": "Indirect — database hygiene prevents accidental use of uncorrected data in downstream analyses.",
+        "mathematical_basis": "N/A — UI configuration step",
+        "limitations": "Filtered .bst files are permanently lost if their corresponding database folders are deleted; original raw files in .ds format are preserved.",
+        "related_concepts": ["File management", "Raw data preservation", ".bst format", ".ds format"]
+      },
+      "parameters": []
+    }
+  ],
+  "concepts": [
+    {
+      "term": "Power Spectral Density (PSD)",
+      "definition": "A frequency-domain representation of signal power per unit frequency, estimated using Welch's method in Brainstorm.",
+      "category": "signal"
+    },
+    {
+      "term": "Welch's method",
+      "definition": "A PSD estimation technique that averages FFT power across multiple overlapping windowed segments of a time series to reduce variance.",
+      "category": "algorithm"
+    },
+    {
+      "term": "Hamming window",
+      "definition": "A tapering function applied to each segment before FFT computation to reduce spectral leakage from signal discontinuities at segment boundaries.",
+      "category": "algorithm"
+    },
+    {
+      "term": "Frequency resolution",
+      "definition": "The distance between adjacent frequency bins in a PSD, determined by sampling_freq / 2^nextpow2(estimator_length * sampling_freq).",
+      "category": "signal"
+    },
+    {
+      "term": "Notch filter",
+      "definition": "A filter that removes a narrow band of frequencies centered on a target frequency while preserving all other frequencies.",
+      "category": "algorithm"
+    },
+    {
+      "term": "Band-pass filter",
+      "definition": "A filter that passes frequencies within a defined range (between low and high cutoff) and attenuates all others.",
+      "category": "algorithm"
+    },
+    {
+      "term": "High-pass filter",
+      "definition": "A filter that passes frequencies above a cutoff frequency, removing DC offset and slow drifts.",
+      "category": "algorithm"
+    },
+    {
+      "term": "Low-pass filter",
+      "definition": "A filter that passes frequencies below a cutoff frequency, removing high-frequency noise.",
+      "category": "algorithm"
+    },
+    {
+      "term": "FIR filter",
+      "definition": "Finite Impulse Response filter; an even-order linear phase filter based on a Kaiser window design used for band-pass filtering in Brainstorm.",
+      "category": "algorithm"
+    },
+    {
+      "term": "IIR filter",
+      "definition": "Infinite Impulse Response filter; used for notch (2nd order) and band-stop (4th order Butterworth) filtering in Brainstorm.",
+      "category": "algorithm"
+    },
+    {
+      "term": "Zero-phase filtering",
+      "definition": "Filtering implemented by running the filter forward and backward (filtfilt), eliminating all phase delay so the filtered output is perfectly time-aligned with the input.",
+      "category": "algorithm"
+    },
+    {
+      "term": "Edge effect (transient)",
+      "definition": "An unreliable signal segment at the start and end of a filtered time series caused by the filter's impulse response extending beyond available data.",
+      "category": "signal"
+    },
+    {
+      "term": "Band-stop filter",
+      "definition": "A 4th order Butterworth IIR filter that removes a wider frequency band than a notch filter; useful when power line peaks are spread across multiple bins.",
+      "category": "algorithm"
+    },
+    {
+      "term": "Sinusoid removal",
+      "definition": "A time-domain process that identifies sinusoidal components and subtracts them from the signal; works best on short (epoch-length) segments.",
+      "category": "algorithm"
+    },
+    {
+      "term": "timefreq_psd_*.mat",
+      "definition": "Brainstorm file format for PSD and time-frequency results, structured as TF [Nsignals x Ntime x Nfreq] with associated metadata fields.",
+      "category": "format"
+    },
+    {
+      "term": "Kaiser window",
+      "definition": "A window function used in Brainstorm's FIR filter design (via Matlab's kaiserord and fir1 functions) to control passband ripple and stopband attenuation.",
+      "category": "algorithm"
+    },
+    {
+      "term": "Alpha rhythm",
+      "definition": "A prominent ~10 Hz neural oscillation typically visible in occipital MEG/EEG sensors during relaxed wakefulness.",
+      "category": "signal"
+    },
+    {
+      "term": "Power line artifact",
+      "definition": "Sinusoidal electrical contamination at 50 Hz (Europe) or 60 Hz (North America) and harmonics, originating from AC power infrastructure.",
+      "category": "signal"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "PSD window length",
+      "value": "4 seconds",
+      "range": "Any positive duration",
+      "notes": "Controls frequency resolution: longer = finer resolution"
+    },
+    {
+      "name": "PSD overlap",
+      "value": "50%",
+      "range": "0–99%",
+      "notes": "Overlap between consecutive Welch windows"
+    },
+    {
+      "name": "Notch frequencies",
+      "value": "60, 120, 180 Hz",
+      "range": "Any Hz list",
+      "notes": "60 Hz system; use 50/100/150 Hz for European recordings"
+    },
+    {
+      "name": "Notch bandwidth (3-dB)",
+      "value": "2 Hz",
+      "range": "Positive value",
+      "notes": "Smaller = sharper but potentially unstable"
+    },
+    {
+      "name": "Stopband attenuation (band-pass)",
+      "value": "60 dB",
+      "range": "Higher = better performance but longer transient",
+      "notes": "Default value for FIR filter design"
+    },
+    {
+      "name": "Transition width (high-pass <= 5 Hz)",
+      "value": "50% of lower passband edge",
+      "range": "Auto-calculated",
+      "notes": "Widened transition for low-frequency high-pass to reduce edge effects"
+    },
+    {
+      "name": "Transition width (general)",
+      "value": "15% of passband edges",
+      "range": "Auto-calculated",
+      "notes": "Default transition width for band-pass FIR filter design"
+    }
+  ],
+  "file_formats": [
+    ".bst",
+    ".mat",
+    ".ds",
+    "timefreq_psd_*.mat"
+  ],
+  "menu_paths": [
+    "Frequency > Power spectrum density (Welch)",
+    "Pre-process > Notch filter",
+    "Pre-process > Band-pass filter",
+    "Display Tab > Measure > Power",
+    "Display Tab > Frequency > Log scale",
+    "Right-click PSD file > Power spectrum",
+    "Right-click spectrum figure > 2D Sensor cap",
+    "Right-click figure > Channels > Display sensors",
+    "Right-click Process1 > Clear list",
+    "Right-click file > File > Show in file explorer",
+    "Right-click file > File > View file contents",
+    "Right-click file > File > Export to Matlab"
+  ],
+  "clinical_connections": [
+    "Power line artifact removal is prerequisite for high-frequency oscillation (HFO) detection studies in epilepsy.",
+    "Broadband high-frequency power excess in occipital channels may indicate muscle artifact — requires differentiation from genuine neural HFOs in epilepsy research.",
+    "Noise recording (empty room) PSD provides instrumental noise floor estimate required for noise covariance matrix computation in source estimation.",
+    "Filter choice must account for the frequency band of interest in epilepsy: interictal spikes (0.5–70 Hz), ripples (80–250 Hz), fast ripples (250–500 Hz) — low-pass cutoffs must not suppress pathological oscillations."
+  ],
+  "mathematical_concepts": [
+    {
+      "concept": "Welch PSD estimation",
+      "formula": "P(f) = (1/K) * sum_k |FFT(w * x_k)|^2 / (fs * sum(w^2))",
+      "description": "Average of windowed periodograms across K overlapping segments; w = Hamming window; x_k = k-th segment; fs = sampling frequency"
+    },
+    {
+      "concept": "Frequency resolution",
+      "formula": "delta_f = fs / 2^nextpow2(N_estimator)",
+      "description": "For 4s window at 600Hz: delta_f = 600 / 2^nextpow2(2400) = 600/4096 ≈ 0.1465 Hz"
+    },
+    {
+      "concept": "FIR filter order and edge effects",
+      "formula": "M = N/2 samples to discard at each end",
+      "description": "Half the filter order N determines the full transient window; 99% energy window is shorter and used for event markers"
+    },
+    {
+      "concept": "Zero-phase FIR filtering",
+      "formula": "Delay compensation by shifting output backward by M = N/2 samples",
+      "description": "Linear phase filter applied with delay compensation; forward-backward filtering not used for FIR (only for IIR notch/band-stop)"
+    }
+  ],
+  "concept_connections": [
+    {"from": "Welch's method", "to": "FFT", "relationship": "is_a_type_of"},
+    {"from": "Hamming window", "to": "Spectral leakage reduction", "relationship": "enables"},
+    {"from": "Notch filter", "to": "Power line artifact", "relationship": "contrasts"},
+    {"from": "FIR filter", "to": "Zero-phase filtering", "relationship": "enables"},
+    {"from": "IIR notch filter", "to": "filtfilt", "relationship": "is_a_type_of"},
+    {"from": "Edge effects", "to": "Continuous file filtering", "relationship": "prerequisite"},
+    {"from": "PSD evaluation", "to": "Notch filter application", "relationship": "prerequisite"},
+    {"from": "Notch filter", "to": "Band-stop filter", "relationship": "contrasts"},
+    {"from": "High-pass filter", "to": "DC offset removal", "relationship": "enables"},
+    {"from": "Low-pass filter", "to": "Muscle artifact suppression", "relationship": "enables"}
+  ],
+  "uncertainty_flags": [
+    "[UNCERTAIN: exact Brainstorm version in which notch filter was updated to 2019 implementation not specified]"
+  ],
+  "content_gaps": [
+    "Tutorial does not specify whether sinusoid removal is available for continuous raw files or only imported epochs.",
+    "Exact behavior of 'Use old filter implementation' checkbox not described beyond 'reproduces older scaling'."
+  ],
+  "extracted_at": "2026-05-04T00:00:00Z"
+}

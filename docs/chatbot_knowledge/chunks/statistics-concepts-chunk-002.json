@@ -1,0 +1,16 @@
+{
+  "chunk_id": "statistics-concepts-chunk-002",
+  "title": "Statistics > Nonparametric Permutation Tests",
+  "content": "Permutation test: build null distribution by randomly shuffling condition labels; p-value = proportion of permuted statistics exceeding observed. Valid without distributional assumptions — essential for non-normal data (HFO power is chi-squared distributed). Cluster-based correction (FieldTrip): groups neighboring significant spatiotemporal points; tests cluster extent. Limitation: provides less specificity — confirms difference exists but not exactly where/when. Preferred for interictal spike analysis where amplitude distributions are highly skewed.",
+  "source_tutorial": 26,
+  "tutorial_slug": "statistics",
+  "source_file": "docs/processed/tutorial-statistics-concepts.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/Statistics",
+  "citation": "Brainstorm Tutorial 26 — Statistics (https://neuroimage.usc.edu/brainstorm/Tutorials/Statistics)",
+  "difficulty": "advanced",
+  "tags": ["brainstorm", "statistics", "math", "epilepsy"],
+  "chunk_type": "concept",
+  "cross_references": [],
+  "medical_disclaimer": "Research and education only. Not medical advice.",
+  "created_at": "2026-05-09T00:00:00Z"
+}

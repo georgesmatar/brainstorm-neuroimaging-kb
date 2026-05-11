@@ -1,0 +1,200 @@
+{
+  "tutorial_number": 18,
+  "slug": "colormaps",
+  "title": "Tutorial 18: Colormaps",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/Colormaps",
+  "medical_disclaimer": "This content is for research and education only. No output constitutes medical advice.",
+  "extraction_quality": "full",
+  "prerequisites": [
+    "Tutorial 16: Averaging (averaged data to visualize on sensor arrays)",
+    "Tutorial 17: Explore Recordings",
+    "Tutorial 3: Explore Anatomy (surface visualization context)"
+  ],
+  "steps": [
+    {
+      "step_number": 1,
+      "step_title": "Accessing Colormap Menus",
+      "ten_dimensions": {
+        "what": "Access colormap settings through the main Colormaps menu or by right-clicking on a specific figure to open the colormap popup for that data type.",
+        "why": "Brainstorm maintains separate colormaps for different data types (EEG, MEG, sources, anatomy, statistics); accessing through the figure popup ensures changes apply to all figures of the same type.",
+        "input": "Any open Brainstorm figure (MEG recordings, source maps, anatomy, etc.).",
+        "output": "Colormap settings panel; changes apply to all open figures of the same type and are saved to user preferences.",
+        "key_parameters": [
+          {"name": "Data type colormaps", "value": "anatomy, EEG, MEG, sources, stat, time, time-frequency", "notes": "Each data type has its own independent colormap setting"}
+        ],
+        "common_mistakes": "Accessing colormap through the main Colormaps menu when intending to change only one data type; changes via the main menu may affect multiple types.",
+        "clinical_relevance": "Indirect — appropriate colormap selection is essential for correctly communicating neural activity patterns; misleading colormaps can suggest false localization of epileptic sources.",
+        "mathematical_basis": "N/A — UI configuration step.",
+        "limitations": "Colormap changes are global per data type — cannot have different colormaps for two MEG figures simultaneously.",
+        "related_concepts": ["data visualization", "figure types", "user preferences"]
+      }
+    },
+    {
+      "step_number": 2,
+      "step_title": "Configuring Standard Color Arrays",
+      "ten_dimensions": {
+        "what": "Select a named colormap (bone, gray, jet, rwb, viridis, etc.) and adjust brightness and contrast interactively via the color bar or numerical sliders.",
+        "why": "Different colormaps have different perceptual properties; the choice affects how well observers can distinguish signal magnitudes and detect spatial patterns in neuroimaging data.",
+        "input": "Currently active figure with its associated colormap.",
+        "output": "Updated color rendering of the figure with the chosen colormap name and brightness/contrast adjustments.",
+        "key_parameters": [
+          {"name": "Colormap name", "value": "bone, gray, jet, rwb, viridis, magma, Turbo", "notes": "Standard options; selecting a name updates all similar-type figures"},
+          {"name": "Brightness", "value": "0", "range": "-80 to +80", "notes": "Moves center of color array up or down; more useful for single-tint colormaps"},
+          {"name": "Contrast", "value": "0", "range": "-80 to +80", "notes": "Changes distance between first and last colors"},
+          {"name": "Interactive colorbar", "value": "click-and-drag", "notes": "Up/down = brightness; left/right = contrast"}
+        ],
+        "common_mistakes": "Using 'jet' colormap for quantitative comparisons — jet is not perceptually uniform, creating false perceptual boundaries and hiding detail in mid-range values.",
+        "clinical_relevance": "Indirect — in epilepsy source imaging, non-perceptually-uniform colormaps (jet) can create apparent 'hotspots' that are artifacts of the colormap rather than true high-amplitude regions.",
+        "mathematical_basis": "A colormap is an [Nx3] matrix; each row is an [R, G, B] triple on a 0-1 scale. Brightness adjustment shifts the lookup position; contrast adjustment scales the range of positions used.",
+        "limitations": "Brightness and contrast adjustments are more meaningful for single-tint colormaps (gray) than multi-hue colormaps (jet, rbw, hsv).",
+        "related_concepts": ["perceptual uniformity", "color mapping", "visualization artifacts", "rainbow colormap problems"]
+      }
+    },
+    {
+      "step_number": 3,
+      "step_title": "Creating Custom Color Arrays",
+      "ten_dimensions": {
+        "what": "Create a new named colormap by specifying key colors and the number of interpolated steps, using MATLAB's color interpolation between key control points.",
+        "why": "Custom colormaps allow researchers to use institution-standard or publication-standard color schemes, or to create colormaps optimized for specific data properties (e.g., diverging colormaps for signed data).",
+        "input": "Open 2D sensor cap view; colormap popup menu.",
+        "output": "A new named colormap saved in user preferences.",
+        "key_parameters": [
+          {"name": "Colormap name", "value": "user-defined string", "notes": "Name entered at creation"},
+          {"name": "Color count", "value": "user-defined integer", "notes": "Number of discrete colors in the lookup table"},
+          {"name": "Key colors", "value": "control points", "notes": "MATLAB interpolates RGB values between key color positions"}
+        ],
+        "common_mistakes": "Creating too few key colors, resulting in harsh color transitions; not testing the custom colormap on actual data before using it for publication figures.",
+        "clinical_relevance": "Indirect — custom colormaps may be needed to match clinical report standards for presenting epilepsy source localization results.",
+        "mathematical_basis": "MATLAB linear interpolation between RGB control points: color[i] = interp1(key_positions, key_colors, i/N, 'linear') for each RGB channel independently.",
+        "limitations": "Linear RGB interpolation does not guarantee perceptual uniformity; use viscm tool for perceptually uniform custom colormaps.",
+        "related_concepts": ["color interpolation", "lookup table", "viscm", "perceptual uniformity"]
+      }
+    },
+    {
+      "step_number": 4,
+      "step_title": "Color Mapping: Minimum/Maximum Bounds",
+      "ten_dimensions": {
+        "what": "Configure how data amplitude values are mapped to colormap colors by selecting the method for determining minimum and maximum bounds (Global, Local, or Custom) and the range symmetry option ([-max,max] or [min,max]).",
+        "why": "The mapping between data values and colors fundamentally determines what information is visible; Global mapping enables cross-time comparison while Local mapping maximizes sensitivity at each time point.",
+        "input": "Active figure with data amplitude values to be displayed.",
+        "output": "Updated figure display with colors accurately representing data values according to the chosen mapping scheme.",
+        "key_parameters": [
+          {"name": "Maximum method: Global", "value": "extrema of entire file", "notes": "Consistent mapping across all time points; at t=0ms pre-response, topography may appear nearly white (low values)"},
+          {"name": "Maximum method: Local", "value": "min/max of current frame", "notes": "Easier to read; can be misleading about effect magnitude; recommended for exploratory viewing"},
+          {"name": "Maximum method: Custom", "value": "user-defined bounds", "notes": "Non-symmetrical bounds allowed; range option ignored when Custom is selected"},
+          {"name": "Range: [-max, max]", "value": "symmetrical", "notes": "Color center (white/neutral) at zero; example: [-220, +220] fT"},
+          {"name": "Range: [min, max]", "value": "asymmetrical", "notes": "Uses actual min and max; useful for non-zero-centered data; white at non-zero position"},
+          {"name": "Absolute values", "value": "boolean", "notes": "Display absolute value; constrains mapping to positive values only; 'not very useful for recordings'"}
+        ],
+        "common_mistakes": "Using Local maximum for comparing amplitudes across time points or conditions — Local makes every frame look equally colorful regardless of actual amplitude; keeping Local enabled when assessing relative magnitudes.",
+        "clinical_relevance": "In epilepsy source imaging, Global mapping ensures that the epileptic discharge peak truly appears as the highest-amplitude event relative to background; Local mapping may make background activity appear equally prominent as ictal activity.",
+        "mathematical_basis": "Color = colormap[round((value - minimum) / (maximum - minimum) * (N-1)) + 1] where N is the number of colormap steps. For [-max, max] range: minimum = -max(|data|), maximum = max(|data|).",
+        "limitations": "Local maximum can be misleading and is explicitly noted as such in the tutorial: 'it is not because you see flashy colors that you necessarily have strong effects.'",
+        "related_concepts": ["dynamic range", "normalization", "topographic maps", "color scale", "amplitude comparison"]
+      }
+    },
+    {
+      "step_number": 5,
+      "step_title": "Colormap Management: Saving, Resetting, Display Options",
+      "ten_dimensions": {
+        "what": "Manage colormap persistence (auto-save to preferences, reset to defaults via double-click or menu), and control display options (show/hide colorbar, permanent colormap window).",
+        "why": "Persistent colormap settings prevent having to reconfigure for each session; reset capability allows recovery from inadvertent changes; hiding the colorbar is useful for multi-panel publication figures.",
+        "input": "Any active Brainstorm figure with colormap settings.",
+        "output": "Saved user preferences; colorbar visibility; optional dedicated colormap management window.",
+        "key_parameters": [
+          {"name": "Reset", "value": "double-click colorbar OR Restore defaults menu", "notes": "Returns to Brainstorm default colormap settings"},
+          {"name": "Display colorbar", "value": "boolean toggle", "notes": "Hide for contact sheets and movie exports"},
+          {"name": "Permanent menu", "value": "boolean toggle", "notes": "Opens dedicated window for faster repeated access"}
+        ],
+        "common_mistakes": "Not knowing how to reset after inadvertent changes; double-clicking the colorbar is the fastest reset method.",
+        "clinical_relevance": "Indirect — consistent colormap settings across figures in clinical research reports are enforced through saved preferences.",
+        "mathematical_basis": "N/A — UI configuration step.",
+        "limitations": "User preferences are local to the workstation; shared workstations require re-configuration.",
+        "related_concepts": ["user preferences", "figure export", "publication figures"]
+      }
+    },
+    {
+      "step_number": 6,
+      "step_title": "Perceptually Uniform Colormaps: viridis, magma, Turbo",
+      "ten_dimensions": {
+        "what": "Use new default colormaps (viridis, viridis2, magma, Turbo) designed with linear lightness and hue changes to avoid perceptual artifacts present in older colormaps like jet.",
+        "why": "Non-perceptually-uniform colormaps (jet, rainbow) create false visual boundaries and conceal data features; perceptually uniform colormaps ensure that equal data differences appear as equal visual differences.",
+        "input": "Any figure requiring colormap assignment.",
+        "output": "Visualization using perceptually uniform color encoding.",
+        "key_parameters": [
+          {"name": "viridis", "value": "perceptually uniform sequential", "notes": "Blue-green-yellow; designed with viscm tool"},
+          {"name": "viridis2", "value": "variant of viridis", "notes": "Alternative perceptually uniform sequential colormap"},
+          {"name": "magma", "value": "perceptually uniform sequential", "notes": "Black-purple-orange-white"},
+          {"name": "Turbo", "value": "rainbow alternative", "notes": "Google's improved rainbow colormap providing perceptually linear results; alternative to jet"}
+        ],
+        "common_mistakes": "Continuing to use jet for publications when perceptually uniform alternatives (viridis, Turbo) are available; jet can hide details and create false features.",
+        "clinical_relevance": "Indirect — perceptually uniform colormaps ensure that small amplitude differences in epileptic source maps are not concealed or exaggerated by the choice of colormap.",
+        "mathematical_basis": "Perceptual uniformity is achieved by designing colormaps with linear lightness (L*) progression in CIELAB color space. The viscm tool optimizes colormaps to minimize perceptual non-linearities. [UNCERTAIN: exact optimization criterion used for Brainstorm's specific implementations]",
+        "limitations": "Perceptually uniform colormaps may be less intuitive for some audiences familiar with rainbow/jet colormaps; viridis is colorblind-friendly but Turbo is not fully colorblind safe.",
+        "related_concepts": ["perceptual uniformity", "CIELAB color space", "viscm", "jet colormap problems", "colorblind accessibility"]
+      }
+    }
+  ],
+  "concepts": [
+    {"term": "Colormap", "definition": "An [Nx3] matrix where each row is an [R, G, B] color triple (0-1 scale), used to map scalar data values to display colors.", "category": "visualization"},
+    {"term": "Global maximum", "definition": "A color mapping mode where the colormap bounds are set to the minimum and maximum values across the entire data file, enabling consistent cross-time comparison.", "category": "visualization"},
+    {"term": "Local maximum", "definition": "A color mapping mode where colormap bounds are set to the current time frame's min and max, maximizing visual contrast at each instant but preventing amplitude comparisons across time.", "category": "visualization"},
+    {"term": "GFP (Global Field Power)", "definition": "The standard deviation of all sensor values at each time point; a reference-independent measure of evoked response strength.", "category": "statistics"},
+    {"term": "Perceptual uniformity", "definition": "A property of colormaps where equal data value differences produce equal perceived color differences, preventing false visual features.", "category": "visualization"},
+    {"term": "viridis", "definition": "A perceptually uniform sequential colormap (blue-green-yellow) designed using the viscm tool to have linear lightness progression.", "category": "visualization"},
+    {"term": "Turbo", "definition": "Google's improved rainbow colormap designed as a perceptually linear alternative to the jet/rainbow colormap.", "category": "visualization"},
+    {"term": "Brightness", "definition": "A colormap adjustment that shifts the center of the color array up or down, changing the mapping of mid-range values.", "category": "visualization"},
+    {"term": "Contrast", "definition": "A colormap adjustment that changes the distance between the first and last colors in the array, affecting the range of distinguishable values.", "category": "visualization"},
+    {"term": "Absolute values display", "definition": "A colormap option that maps the absolute value of data to colors, constraining the display to positive values only.", "category": "visualization"},
+    {"term": "viscm", "definition": "A Python tool for designing and evaluating perceptually uniform colormaps by analyzing lightness and hue progression.", "category": "software"}
+  ],
+  "parameters": [
+    {"name": "Brightness", "value": "0", "range": "-80 to +80", "notes": "Positive values brighten; negative values darken"},
+    {"name": "Contrast", "value": "0", "range": "-80 to +80", "notes": "Positive values increase contrast"},
+    {"name": "Maximum method", "value": "Local (recommended for exploration)", "range": "Global / Local / Custom", "notes": "Local easier to read but misleading for magnitude comparison"},
+    {"name": "Range option", "value": "[-max, max]", "range": "[-max,max] / [min,max]", "notes": "Ignored when Maximum method is Custom"},
+    {"name": "Color count (custom)", "value": "user-defined", "range": "any positive integer", "notes": "Number of discrete colors in lookup table"}
+  ],
+  "file_formats": [],
+  "menu_paths": [
+    "Colormaps > [data type] (main window menu)",
+    "Right-click figure > Colormap: MEG recordings",
+    "Right-click figure > Colormap: MEG recordings > Colormap > New",
+    "Right-click figure > Colormap: MEG recordings > Colormap > Delete",
+    "Extra > Show GFP",
+    "Colormap popup > Restore defaults",
+    "Colormap popup > Display colorbar",
+    "Colormap popup > Permanent menu"
+  ],
+  "external_tools": [
+    {"name": "viscm", "purpose": "Design and evaluate perceptually uniform colormaps; used to create viridis-family colormaps", "url": "https://github.com/matplotlib/viscm"}
+  ],
+  "clinical_connections": [
+    "Non-perceptually-uniform colormaps (jet) create false visual hotspots in epilepsy source maps that may mislead localization decisions in research contexts.",
+    "Global maximum mapping is essential when comparing ictal vs. interictal source amplitude, as Local mapping would make both appear equally prominent.",
+    "Consistent colormap settings across patient and control group figures are required for valid visual comparison in research publications."
+  ],
+  "mathematical_concepts": [
+    "Colormap data structure: [Nx3] matrix with RGB values in [0,1] range",
+    "Color lookup: color_index = round((value - min) / (max - min) * (N-1)) + 1",
+    "Perceptual uniformity: linear L* (lightness) progression in CIELAB color space",
+    "MATLAB RGB interpolation between key color control points"
+  ],
+  "concept_connections": [
+    {"from": "colormaps", "to": "source estimation visualization (Tutorial 22)", "relationship": "enables"},
+    {"from": "colormaps", "to": "time-frequency visualization (Tutorial 24)", "relationship": "enables"},
+    {"from": "Global maximum", "to": "Local maximum", "relationship": "contrasts"},
+    {"from": "jet colormap", "to": "viridis/Turbo", "relationship": "contrasts"},
+    {"from": "perceptual uniformity", "to": "viridis", "relationship": "is_a_type_of"},
+    {"from": "perceptual uniformity", "to": "Turbo", "relationship": "is_a_type_of"}
+  ],
+  "uncertainty_flags": [
+    "[UNCERTAIN: exact optimization criterion used for Brainstorm's specific viridis/magma implementations — viscm tool is referenced but implementation details not in source]",
+    "[UNCERTAIN: whether Turbo colormap is fully colorblind-safe — source does not address colorblind accessibility]"
+  ],
+  "content_gaps": [
+    "[CONTENT GAP: No guidance on which colormaps are recommended for specific neuroimaging data types (sources vs. time-frequency vs. statistics)]",
+    "[CONTENT GAP: No discussion of colorblind accessibility for the standard colormap options]"
+  ],
+  "extracted_at": "2026-05-04T00:00:00"
+}

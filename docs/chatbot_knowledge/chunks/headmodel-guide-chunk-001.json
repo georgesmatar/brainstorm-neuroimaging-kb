@@ -1,0 +1,16 @@
+{
+  "chunk_id": "headmodel-guide-chunk-001",
+  "title": "Head Model Guide > Computing the Forward Model",
+  "content": "Tutorial 20 guide: Right-click channel file > Compute head model. Forward problem: M = G x J where G is the gain matrix [Nsensors x Nsources]. MEG method: Overlapping spheres (seconds to compute). EEG/sEEG/ECoG method: OpenMEEG BEM (minutes). Source space: Cortex (15,000 vertices, ~5-7mm spacing), Volume (deep generators), Mixed. After computation, verify with Check Spheres: sphere centers must be inside head, consistent radii. Compute separate head model per MEG run (head position changes between runs). Set default via right-click > Set as default head model (green = active).",
+  "source_tutorial": 20,
+  "tutorial_slug": "headmodel",
+  "source_file": "docs/labs/reduced-tutorial/tutorial-20-headmodel-guide.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/HeadModel",
+  "citation": "Brainstorm Tutorial 20 — Head Modeling (https://neuroimage.usc.edu/brainstorm/Tutorials/HeadModel)",
+  "difficulty": "advanced",
+  "tags": ["brainstorm", "head-model", "source-localization", "eeg", "meg", "seeg"],
+  "chunk_type": "procedure",
+  "cross_references": ["tutorial-21-noisecovariance", "tutorial-22-sourceestimation"],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

@@ -1,0 +1,16 @@
+{
+  "chunk_id": "tutorial-badchannels-companion-002",
+  "title": "Bad Channels Companion > SEEG Contact vs. Pathological Activity",
+  "content": "In SEEG, a contact with high-amplitude activity may be broken hardware OR recording genuine interictal spikes or HFOs. Spectral thresholds cannot distinguish these: both produce elevated broadband power. Domain expertise required. A falsely flagged 'bad' contact recording the seizure onset zone removes critical localization data permanently. Review suspicious contacts in multiple display contexts before flagging. Research and education only. Not medical advice.",
+  "source_tutorial": 11,
+  "tutorial_slug": "badchannels",
+  "source_file": "docs/summaries/tutorial-11-badchannels-companion.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/BadChannels",
+  "citation": "Brainstorm Tutorial 11 — Bad Channels (https://neuroimage.usc.edu/brainstorm/Tutorials/BadChannels)",
+  "difficulty": "intermediate",
+  "tags": ["brainstorm", "seeg", "epilepsy", "artifact", "seizure"],
+  "chunk_type": "clinical",
+  "cross_references": ["tutorial-05-reviewraw"],
+  "medical_disclaimer": "Research and education only. Not medical advice.",
+  "created_at": "2026-05-09T00:00:00Z"
+}

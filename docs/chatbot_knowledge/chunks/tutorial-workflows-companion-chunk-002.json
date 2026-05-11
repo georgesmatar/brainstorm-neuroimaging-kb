@@ -1,0 +1,16 @@
+{
+  "chunk_id": "tutorial-workflows-companion-002",
+  "title": "Workflows Companion > Four-Axis Pipeline Decision Framework",
+  "content": "Pipeline decisions determined by four axes: (1) Dimensionality: sensor vs. source vs. TF — determines normalization and test type. (2) Design: single-subject vs. within-group vs. between-group — determines random effects structure. (3) Modality: EEG requires BEM+conductivity; MEG uses sphere or BEM. (4) Orientation: constrained (fixed normal to cortex) enables signed difference; unconstrained requires power or flattening. Wrong combination at any axis invalidates all downstream inferences.",
+  "source_tutorial": 27,
+  "tutorial_slug": "workflows",
+  "source_file": "docs/summaries/tutorial-27-workflows-companion.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/Workflows",
+  "citation": "Brainstorm Tutorial 27 — Workflows (https://neuroimage.usc.edu/brainstorm/Tutorials/Workflows)",
+  "difficulty": "advanced",
+  "tags": ["brainstorm", "pipeline", "statistics", "source-localization", "eeg"],
+  "chunk_type": "concept",
+  "cross_references": ["tutorial-20-headmodel", "tutorial-22-sourceestimation"],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

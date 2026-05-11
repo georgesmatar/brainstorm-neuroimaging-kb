@@ -1,0 +1,16 @@
+{
+  "chunk_id": "reviewraw-concepts-chunk-002",
+  "title": "Review Raw > Display and Amplitude Controls",
+  "content": "Toggle Butterfly (all traces overlaid) vs Column (traces stacked) display modes. Select channel subsets via Montage drop-down (Shift+A for all). Adjust amplitude with gain buttons or CTRL+O for explicit resolution (time-per-pixel, amplitude-per-pixel). Standard clinical EEG: 30 mm/s and 7 uV/mm. Visualization filters (Filter tab) apply transiently for display only; leaving them on after exploration causes persistent filtering. HFO detection requires gamma-band visualization filters.",
+  "source_tutorial": 5,
+  "tutorial_slug": "reviewraw",
+  "source_file": "docs/processed/tutorial-reviewraw-concepts.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/ReviewRaw",
+  "citation": "Brainstorm Tutorial 5 — Review Raw (https://neuroimage.usc.edu/brainstorm/Tutorials/ReviewRaw)",
+  "difficulty": "beginner",
+  "tags": ["brainstorm", "eeg", "meg", "visualization", "epilepsy"],
+  "chunk_type": "procedure",
+  "cross_references": [],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

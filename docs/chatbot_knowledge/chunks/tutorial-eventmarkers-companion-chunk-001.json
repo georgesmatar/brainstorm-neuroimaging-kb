@@ -1,0 +1,16 @@
+{
+  "chunk_id": "tutorial-eventmarkers-companion-001",
+  "title": "Event Markers Companion > Event Types and Annotation Architecture",
+  "content": "Four event types in Brainstorm: (1) simple — single timestamp; (2) extended — [onset, offset] interval; (3) channel-specific — electrode-level annotation; (4) BAD — artifact exclusion segments. Events stored non-destructively alongside raw file. HED (Hierarchical Event Descriptors) enables semantic tagging. Epilepsy vocabulary maps directly: seizure onset (extended), interictal discharge (simple, channel-specific), HFO (simple or extended), artifact (BAD).",
+  "source_tutorial": 7,
+  "tutorial_slug": "eventmarkers",
+  "source_file": "docs/summaries/tutorial-07-eventmarkers-companion.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/EventMarkers",
+  "citation": "Brainstorm Tutorial 7 — Event Markers (https://neuroimage.usc.edu/brainstorm/Tutorials/EventMarkers)",
+  "difficulty": "beginner",
+  "tags": ["brainstorm", "eeg", "seeg", "epilepsy", "preprocessing"],
+  "chunk_type": "concept",
+  "cross_references": ["tutorial-15-epoching", "tutorial-14-badsegments"],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

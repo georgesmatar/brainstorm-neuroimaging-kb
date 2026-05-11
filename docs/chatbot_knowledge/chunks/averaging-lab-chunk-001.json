@@ -1,0 +1,16 @@
+{
+  "chunk_id": "averaging-lab-chunk-001",
+  "title": "Averaging Lab > Computing ERP Averages and Component Identification",
+  "content": "Lab 16 exercises: Compute separate averaged ERP files for each condition/run combination (4 output files: standard/deviant x run1/run2). Group by: trial group (folder). Identify ERP components: N100 ~95ms, P200, MMN ~230ms (deviant only), P300 ~300ms (deviant only). Produce balanced average with equal trial counts for valid amplitude comparison. Compute average with standard error bands — band width indicates response reliability. Toggle GFP (Extra > Show GFP). Display standard and deviant simultaneously with matched scale ([=]). Weighted average for cross-session (Leff-weighted).",
+  "source_tutorial": 16,
+  "tutorial_slug": "averaging",
+  "source_file": "docs/labs/exercises/tutorial-16-averaging-lab.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/Averaging",
+  "citation": "Brainstorm Tutorial 16 — Averaging (https://neuroimage.usc.edu/brainstorm/Tutorials/Averaging)",
+  "difficulty": "intermediate",
+  "tags": ["brainstorm", "average", "eeg", "meg"],
+  "chunk_type": "procedure",
+  "cross_references": [],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

@@ -1,0 +1,348 @@
+{
+  "tutorial_number": 22,
+  "slug": "sourceestimation",
+  "title": "Tutorial 22: Source estimation",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/SourceEstimation",
+  "medical_disclaimer": "This content is for research and education only. No output constitutes medical advice.",
+  "extraction_quality": "partial",
+  "prerequisites": [
+    "Tutorial 20: Head model computation",
+    "Tutorial 21: Noise and data covariance matrices",
+    "Tutorial 16: Averaging",
+    "Tutorial 15: Epoching"
+  ],
+  "steps": [
+    {
+      "step_number": 1,
+      "step_title": "Choose source estimation approach",
+      "ten_dimensions": {
+        "what": "Selects one of three source estimation algorithms: minimum-norm imaging, LCMV beamformer, or dipole modeling.",
+        "why": "Each algorithm makes different assumptions about source distribution; choosing the wrong one for the data type or research question yields misleading results.",
+        "input_requirements": "Head model, noise covariance matrix, and averaged or single-trial EEG/MEG recordings.",
+        "output_produced": "Configuration for the inverse operator; no file written until computation is run.",
+        "key_parameters": [
+          {"name": "Method", "value": "Minimum norm imaging", "range": "Minimum norm | LCMV beamformer | Dipole modeling", "notes": "MN is default and most general; LCMV requires data covariance"},
+          {"name": "Measure", "value": "Current density map", "range": "Current density map | dSPM | sLORETA", "notes": "dSPM and sLORETA produce normalized/unitless z-score equivalents"},
+          {"name": "Orientation", "value": "Constrained: Normal to cortex", "range": "Constrained | Loose (0.1-0.6) | Unconstrained", "notes": "Constrained is fastest and most common for surface models"}
+        ],
+        "common_mistakes": "Using LCMV without providing a data covariance matrix; applying dipole modeling when multiple simultaneous sources are active.",
+        "clinical_relevance": "In epilepsy, choice of algorithm affects ability to localize the seizure onset zone; beamforming can resolve deep sources relevant to limbic epilepsy.",
+        "mathematical_basis": "MN minimizes ||w||^2 subject to L*w = d; dSPM normalizes by noise covariance; sLORETA applies a spatial smoothness normalization. LCMV: W = (C_d^-1 * L) / (L' * C_d^-1 * L).",
+        "limitations": "MN has depth bias toward superficial sources; LCMV has suppression artifacts for correlated sources; dipole modeling cannot handle distributed generators.",
+        "related_concepts": ["forward model", "inverse problem", "regularization", "depth bias", "L2-norm"]
+      },
+      "parameters": []
+    },
+    {
+      "step_number": 2,
+      "step_title": "Compute sources for an averaged response",
+      "ten_dimensions": {
+        "what": "Runs the selected inverse algorithm on the averaged ERP/ERF file to produce a source map across the cortical surface.",
+        "why": "Averaged responses have higher SNR than single trials, making them suitable for characterizing the spatial pattern of evoked neural activity.",
+        "input_requirements": "Averaged ERP/ERF file, head model, noise covariance, and chosen algorithm/measure/orientation parameters.",
+        "output_produced": "Source file (.mat) containing either ImagingKernel [Nsources x Nchannels] or full ImageGridAmp [Nsources x Ntime] depending on output mode.",
+        "key_parameters": [
+          {"name": "Output mode", "value": "Kernel only", "range": "Kernel only | Full results", "notes": "Kernel only is preferred: saves only the linear inverse operator, multiplication done on-the-fly"}
+        ],
+        "common_mistakes": "Selecting 'Full results' for large datasets wastes disk space (~45 MB per file for 600 ms recordings at 15,000 sources).",
+        "clinical_relevance": "Localization of averaged auditory, visual, or somatosensory evoked responses provides baseline source maps for comparison with epileptic activity.",
+        "mathematical_basis": "For MN: source_amplitude = ImagingKernel * recordings_data, where ImagingKernel = (L' * C_n^-1 * L + lambda * I)^-1 * L' * C_n^-1.",
+        "limitations": "Averaging assumes consistent source geometry across trials; violates assumption when seizure propagation alters source configuration.",
+        "related_concepts": ["imaging kernel", "linear inverse operator", "ERP", "ERF"]
+      },
+      "parameters": []
+    },
+    {
+      "step_number": 3,
+      "step_title": "Display source maps on cortex surface",
+      "ten_dimensions": {
+        "what": "Visualizes source amplitude values projected onto the 3D cortical surface mesh with adjustable threshold, smoothing, and transparency.",
+        "why": "Spatial visualization of source maps allows identification of active brain regions and evaluation of reconstruction quality.",
+        "input_requirements": "Computed source file and the corresponding cortical surface mesh.",
+        "output_produced": "Interactive 3D visualization with color-coded amplitude overlaid on cortex.",
+        "key_parameters": [
+          {"name": "Amplitude threshold", "value": "Percentage of maximum", "notes": "Hides low-amplitude sources below threshold; avoids interpretation of noise patches"},
+          {"name": "Min size", "value": "User-defined cluster size", "notes": "Removes small isolated clusters that likely represent noise"},
+          {"name": "Smooth", "value": "Kernel size in voxels", "notes": "Increases spatial smoothness of displayed map"},
+          {"name": "Transparency", "value": "0-100%", "notes": "Adjusts opacity for overlay visualization"}
+        ],
+        "common_mistakes": "Interpreting disconnected colored patches as distinct brain activations without post-processing; the ~5-10 mm absolute spatial resolution of MEG limits localization precision.",
+        "clinical_relevance": "Surface maps directly visualize candidate epileptogenic zones; comparison with SEEG electrode positions supports surgical planning (research context).",
+        "mathematical_basis": "N/A — UI configuration step; underlying source values computed in step 2.",
+        "limitations": "Absolute spatial resolution ~5-10 mm for MEG, worse for EEG; relative resolution between conditions can reach 1 mm or less.",
+        "related_concepts": ["cortical surface mesh", "amplitude threshold", "spatial smoothing", "MRI viewer"]
+      },
+      "parameters": []
+    },
+    {
+      "step_number": 4,
+      "step_title": "Standardize source maps with baseline normalization",
+      "ten_dimensions": {
+        "what": "Applies Z-score or other baseline normalization to source maps to produce standardized activity measures comparable across subjects and conditions.",
+        "why": "Raw current density values are not directly comparable across subjects or runs; normalization enables group-level analysis and statistical inference.",
+        "input_requirements": "Source files and a defined baseline interval (e.g., [-100, -1.7] ms).",
+        "output_produced": "New source files with Z-score or percent change values replacing raw current density amplitudes.",
+        "key_parameters": [
+          {"name": "Baseline interval", "value": "[-100, -1.7] ms", "notes": "Define a pre-stimulus window free of evoked activity"},
+          {"name": "Normalization type", "value": "Z-score", "range": "Z-score | Percent change | ERS/ERD", "notes": "Z-score most common for group analysis"},
+          {"name": "Use absolute values", "value": "false", "notes": "Uncheck to preserve sign information in constrained maps"}
+        ],
+        "common_mistakes": "Averaging Z-score maps across trials — instead, average current density maps first, then normalize; for dSPM, averaged maps have variance 1/N not 1.",
+        "clinical_relevance": "Z-scored source maps enable comparison of interictal spike propagation patterns across patients in epilepsy cohort studies.",
+        "mathematical_basis": "Z-score = (x - mean_baseline) / std_baseline; for averaged dSPM maps, variance = 1/N and std = 1/sqrt(N) where N is number of trials.",
+        "limitations": "Baseline normalization assumes a stable pre-stimulus baseline free of pathological activity; violated in continuous seizure conditions.",
+        "related_concepts": ["Z-score", "dSPM", "baseline", "group analysis", "ERS/ERD"]
+      },
+      "parameters": []
+    },
+    {
+      "step_number": 5,
+      "step_title": "Compute sources for single trials and average in source space",
+      "ten_dimensions": {
+        "what": "Applies the shared imaging kernel to each single trial separately, then averages the resulting source time series in source space.",
+        "why": "Averaging in source space after applying the kernel is mathematically equivalent to applying the kernel to the sensor-space average, but allows trial-by-trial source analysis.",
+        "input_requirements": "Single-trial EEG/MEG files and the pre-computed imaging kernel.",
+        "output_produced": "Per-trial source files and an averaged source file in source space.",
+        "key_parameters": [
+          {"name": "Average type", "value": "By trial group (subject average)", "notes": "Groups trials by condition for averaging"},
+          {"name": "Average function", "value": "Arithmetic average", "notes": "Standard mean across trials"},
+          {"name": "Weighted average", "value": "true", "notes": "Weights by number of valid trials"}
+        ],
+        "common_mistakes": "Computing TF or connectivity on averaged source maps instead of single trials loses induced (non-phase-locked) components.",
+        "clinical_relevance": "Single-trial source analysis is essential for connectivity estimation in epilepsy; inter-trial variability reflects pathological dynamics.",
+        "mathematical_basis": "Source(t) = ImagingKernel * Data(t) applied trial-by-trial; weighted average: mean_source = sum(w_i * source_i) / sum(w_i).",
+        "limitations": "[CONTENT GAP: Detailed single-trial computation steps UNEXTRACTABLE from source]",
+        "related_concepts": ["imaging kernel", "single-trial analysis", "source space averaging", "induced activity"]
+      },
+      "parameters": []
+    },
+    {
+      "step_number": 6,
+      "step_title": "Evaluate source model quality",
+      "ten_dimensions": {
+        "what": "Simulates scalp recordings from the estimated source maps and computes residuals to quantify reconstruction accuracy.",
+        "why": "Model evaluation validates that the inverse solution can reproduce the observed data; large residuals indicate model mismatch or poor source reconstruction.",
+        "input_requirements": "Computed source file and the original EEG/MEG recordings.",
+        "output_produced": "Simulated recordings and residual error measure.",
+        "key_parameters": [],
+        "common_mistakes": "Ignoring model evaluation when testing a new head model or source configuration; residuals provide objective quality metric.",
+        "clinical_relevance": "Evaluating model fit is important in epilepsy source analysis where pathological generators may violate standard head model assumptions.",
+        "mathematical_basis": "Residual = recordings - (L * source_estimates); error measure typically RMS or relative power of residuals.",
+        "limitations": "A good fit to averaged data does not guarantee accurate single-trial source localization.",
+        "related_concepts": ["forward model", "residuals", "goodness of fit", "model validation"]
+      },
+      "parameters": []
+    },
+    {
+      "step_number": 7,
+      "step_title": "Configure advanced minimum norm options",
+      "ten_dimensions": {
+        "what": "Sets regularization strategy, SNR parameter, and output mode for the minimum norm inverse operator.",
+        "why": "Regularization stabilizes the ill-posed inverse problem; the SNR parameter controls the balance between data fit and source smoothness.",
+        "input_requirements": "Noise covariance matrix and user-specified SNR or regularization parameter.",
+        "output_produced": "Modified imaging kernel with chosen regularization applied.",
+        "key_parameters": [
+          {"name": "Regularization method", "value": "Regularize noise covariance (L2 norm)", "range": "L2 norm | Median eigenvalue | Diagonal | None | Ledoit-Wolf", "notes": "L2 default 0.1; Ledoit-Wolf under testing"},
+          {"name": "Regularization value", "value": "0.1", "notes": "Default L2 regularization fraction"},
+          {"name": "SNR (amplitude)", "value": "3", "notes": "Default; average SNR power = 9. MNE default."},
+          {"name": "Output mode", "value": "Kernel only", "range": "Kernel only | Full results", "notes": "Full results ~45 MB for 600 ms at 15,000 sources"}
+        ],
+        "common_mistakes": "Using 'No covariance regularization' with a rank-deficient noise matrix causes numerical instability; Ledoit-Wolf is labeled under testing and should be used cautiously.",
+        "clinical_relevance": "Regularization choice affects depth sensitivity — important for localizing deep epileptic foci such as hippocampal sources.",
+        "mathematical_basis": "Whitened eigenspectrum elements are in SNR units; default SNR amplitude=3 means SNR power=9. Regularized inverse: (L'*C_n^-1*L + lambda*I)^-1.",
+        "limitations": "Optimal regularization parameter is data-dependent; the default SNR=3 may not be appropriate for all recording conditions.",
+        "related_concepts": ["Tikhonov regularization", "Ledoit-Wolf shrinkage", "SNR", "eigenspectrum", "whitening"]
+      },
+      "parameters": []
+    },
+    {
+      "step_number": 8,
+      "step_title": "Configure and run LCMV beamformer",
+      "ten_dimensions": {
+        "what": "Computes linearly constrained minimum variance spatial filters using the data covariance matrix to estimate source power.",
+        "why": "Beamformers are particularly suited to oscillatory and resting-state data where multiple source locations are interrogated independently.",
+        "input_requirements": "Data covariance matrix, noise covariance matrix (identity acceptable if unavailable), head model.",
+        "output_produced": "PNAI (Pseudo Neural Activity Index) source map — unitless z-score equivalents.",
+        "key_parameters": [
+          {"name": "Measure", "value": "PNAI", "notes": "Pseudo Neural Activity Index, z-score equivalent"},
+          {"name": "Orientation", "value": "Unconstrained (recommended)", "notes": "Recommended for LCMV to avoid orientation bias"},
+          {"name": "Data covariance regularization", "value": "Median eigenvalue (recommended)", "notes": "Stabilizes small eigenvalues of data covariance"},
+          {"name": "Pre-whitening with noise covariance", "value": "Not yet implemented", "notes": "[UNCERTAIN: May change in future versions]"}
+        ],
+        "common_mistakes": "Using constrained orientation for LCMV ignores tangential source components; not providing data covariance falls back to less optimal behavior.",
+        "clinical_relevance": "LCMV beamforming is used for localizing gamma-band activity associated with seizure onset zones in epilepsy surgery planning research.",
+        "mathematical_basis": "LCMV filter: W = C_d^-1 * L * (L' * C_d^-1 * L)^-1; NAI = W' * C_d * W / (W' * C_n * W); pre-whitening with noise covariance not yet implemented.",
+        "limitations": "LCMV is biased toward suppressing correlated sources (two simultaneously active sources at different locations); pre-whitening limitation noted in current version.",
+        "related_concepts": ["LCMV", "NAI", "PNAI", "spatial filter", "data covariance", "beamformer"]
+      },
+      "parameters": []
+    }
+  ],
+  "concepts": [
+    {
+      "term": "Minimum norm imaging (MN)",
+      "definition": "Source estimation method that finds the current distribution with minimum total power (L2 norm) consistent with the observed sensor data.",
+      "category": "algorithm"
+    },
+    {
+      "term": "dSPM",
+      "definition": "Dynamical Statistical Parametric Mapping: minimum norm estimate normalized by the noise covariance, producing z-score source maps (Dale et al., 2000).",
+      "category": "algorithm"
+    },
+    {
+      "term": "sLORETA",
+      "definition": "Standardized Low Resolution brain Electromagnetic Tomography: source estimate with spatial smoothness normalization, output in A-m units (Pascual-Marqui, 2002).",
+      "category": "algorithm"
+    },
+    {
+      "term": "LCMV beamformer",
+      "definition": "Linearly Constrained Minimum Variance spatial filter that suppresses activity from all locations except the target, using the data covariance matrix.",
+      "category": "algorithm"
+    },
+    {
+      "term": "Imaging kernel",
+      "definition": "The linear inverse operator [Nsources x Nchannels] that transforms sensor data into source amplitudes; stored separately to enable on-the-fly computation.",
+      "category": "algorithm"
+    },
+    {
+      "term": "Constrained orientation",
+      "definition": "Source dipole orientation fixed to be normal to the cortical surface, reducing the inverse problem dimensionality by a factor of 3.",
+      "category": "algorithm"
+    },
+    {
+      "term": "Loose orientation",
+      "definition": "Source model that includes tangential dipole components with reduced weighting (values 0.1-0.6) relative to the normal component.",
+      "category": "algorithm"
+    },
+    {
+      "term": "Unconstrained orientation",
+      "definition": "Three orthogonal dipoles per source location; norm of vectorial sum S = sqrt(Sx^2 + Sy^2 + Sz^2) is displayed.",
+      "category": "algorithm"
+    },
+    {
+      "term": "Current density map",
+      "definition": "Source estimation output in pA-m units representing the L2-minimum norm estimate of brain current.",
+      "category": "signal"
+    },
+    {
+      "term": "PNAI",
+      "definition": "Pseudo Neural Activity Index: LCMV beamformer output measure, unitless z-score equivalent of the Neural Activity Index.",
+      "category": "statistics"
+    },
+    {
+      "term": "Sign flip",
+      "definition": "Correction applied when averaging sources across a region containing vertices with opposing normal directions, to prevent cancellation.",
+      "category": "algorithm"
+    },
+    {
+      "term": "MIP (Maximum Intensity Projection)",
+      "definition": "Display mode for source maps overlaid on MRI showing the maximum value along a projection axis.",
+      "category": "visualization"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "Constrained kernel size",
+      "value": "[Nvertices x Nchannels]",
+      "notes": "Memory footprint of imaging kernel for constrained surface model"
+    },
+    {
+      "name": "Unconstrained/loose kernel size",
+      "value": "[3*Nvertices x Nchannels]",
+      "notes": "Three times larger due to three dipole components per vertex"
+    },
+    {
+      "name": "Full results size",
+      "value": "~45 MB",
+      "notes": "Approximate size for 15,000 sources x 361 time samples (600 ms) [APPROX]"
+    },
+    {
+      "name": "MEG absolute spatial resolution",
+      "value": "5-10 mm",
+      "notes": "Worse for EEG; relative resolution between conditions can reach 1 mm"
+    },
+    {
+      "name": "Baseline interval (standardization)",
+      "value": "[-100, -1.7] ms",
+      "notes": "Pre-stimulus window for Z-score normalization"
+    },
+    {
+      "name": "L2 regularization default",
+      "value": "0.1",
+      "notes": "Default fraction for L2 norm noise covariance regularization"
+    },
+    {
+      "name": "Default SNR (amplitude)",
+      "value": "3",
+      "notes": "Corresponds to SNR power = 9; consistent with MNE default"
+    },
+    {
+      "name": "Loose orientation range",
+      "value": "0.1-0.6",
+      "notes": "Recommended range for loose dipole orientation weighting"
+    }
+  ],
+  "file_formats": [
+    ".mat (source results: ImagingKernel or ImageGridAmp)",
+    ".mat (surface cortex file with embedded scouts)",
+    ".mat (noisecov_*.mat)",
+    ".mat (ndatacov_*.mat)"
+  ],
+  "menu_paths": [
+    "Right-click average response > Compute sources [2018]",
+    "Right-click source file > Cortical activations > Display on cortex",
+    "Right-click source file > Cortical activations > Display on MRI (MRI Viewer)",
+    "Right-click source file > Cortical activations > Display on MRI (3D)",
+    "Right-click source file > Model evaluation > Simulate recordings",
+    "Right-click source file > File > View file contents",
+    "Right-click source file > File > View file history",
+    "Snapshot > Time contact sheet: Figure",
+    "Snapshot > Movie (time): All figures",
+    "Process menu > Sources > Spatial smoothing",
+    "Process menu > Sources > Scale averaged dSPM",
+    "Process menu > Sources > Downsample to atlas",
+    "Process menu > Standardize > Baseline normalization",
+    "Process menu > Pre-process > Band-pass filter",
+    "Process menu > Average > Average files"
+  ],
+  "clinical_connections": [
+    "Minimum norm source estimation localizes interictal spike generators for presurgical epilepsy evaluation (research context only)",
+    "LCMV beamforming identifies gamma-band seizure onset zones",
+    "Z-scored source maps enable inter-patient comparison of epileptic network topographies",
+    "Source model evaluation via residuals validates head model quality for individual epilepsy patients",
+    "Depth bias of minimum norm may underestimate deep sources (hippocampus, insula) — clinically relevant for temporal lobe epilepsy"
+  ],
+  "mathematical_concepts": [
+    "L2 minimum norm: argmin ||w||^2 subject to Lw = d",
+    "dSPM normalization: source_zscore = source / sqrt(diag(ImagingKernel * NoiseCov * ImagingKernel'))",
+    "sLORETA spatial normalization (Pascual-Marqui 2002)",
+    "LCMV beamformer: W = C_d^-1 * L * (L' * C_d^-1 * L)^-1",
+    "Unconstrained source norm: S = sqrt(Sx^2 + Sy^2 + Sz^2)",
+    "Averaged dSPM variance: 1/N where N is number of trials",
+    "Tikhonov regularization: lambda * I added to whitened data matrix",
+    "SNR power = (SNR amplitude)^2; default amplitude SNR=3, power SNR=9"
+  ],
+  "concept_connections": [
+    {"from": "head model", "to": "source estimation", "relationship": "prerequisite"},
+    {"from": "noise covariance", "to": "source estimation", "relationship": "prerequisite"},
+    {"from": "source estimation", "to": "scouts", "relationship": "enables"},
+    {"from": "source estimation", "to": "time-frequency analysis", "relationship": "enables"},
+    {"from": "imaging kernel", "to": "single-trial source analysis", "relationship": "enables"},
+    {"from": "dSPM", "to": "sLORETA", "relationship": "contrasts"},
+    {"from": "minimum norm", "to": "LCMV beamformer", "relationship": "contrasts"},
+    {"from": "constrained orientation", "to": "unconstrained orientation", "relationship": "contrasts"},
+    {"from": "source estimation", "to": "connectivity analysis", "relationship": "enables"}
+  ],
+  "external_tools": [
+    {"name": "MNE-Python", "purpose": "Reference implementation for minimum norm estimation; Brainstorm defaults (SNR=3) align with MNE defaults"},
+    {"name": "FieldTrip", "purpose": "Alternative dipole fitting implementation referenced in additional documentation"}
+  ],
+  "uncertainty_flags": [
+    "[CONTENT GAP: Background section paragraphs UNEXTRACTABLE]",
+    "[CONTENT GAP: Single-trial source computation detailed steps UNEXTRACTABLE]",
+    "[CONTENT GAP: Beginner note full text UNEXTRACTABLE]",
+    "[UNCERTAIN: Ledoit-Wolf shrinkage labeled under testing — may change in future versions]",
+    "[UNCERTAIN: LCMV pre-whitening limitation may be resolved in newer Brainstorm versions]"
+  ],
+  "extracted_at": "2026-05-04T00:00:00Z"
+}

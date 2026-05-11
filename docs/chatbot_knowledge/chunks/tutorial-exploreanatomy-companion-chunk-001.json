@@ -1,0 +1,16 @@
+{
+  "chunk_id": "tutorial-exploreanatomy-companion-001",
+  "title": "Explore Anatomy Companion > Surface-to-MRI Interpolation",
+  "content": "Brainstorm maps source amplitude on the cortical surface mesh back to MRI voxel space using a barycentric interpolation operator built from surface vertex coordinates and MRI voxel grid. This operator is computed once and reused. Incorrect surface-MRI registration produces spatially wrong source maps. SCS transformation: SCS_coords = R * MRI_coords + T (6 DOF rigid body, no scaling or shearing).",
+  "source_tutorial": 3,
+  "tutorial_slug": "exploreanatomy",
+  "source_file": "docs/summaries/tutorial-03-exploreanatomy-companion.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/ExploreAnatomy",
+  "citation": "Brainstorm Tutorial 3 — Display the Anatomy (https://neuroimage.usc.edu/brainstorm/Tutorials/ExploreAnatomy)",
+  "difficulty": "beginner",
+  "tags": ["brainstorm", "mri", "anatomy", "source-localization", "math"],
+  "chunk_type": "concept",
+  "cross_references": ["tutorial-02-importanatomy", "tutorial-22-sourceestimation"],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

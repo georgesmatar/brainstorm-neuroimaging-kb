@@ -1,0 +1,16 @@
+{
+  "chunk_id": "artifactsfilter-concepts-chunk-001",
+  "title": "Artifacts Filter > Power Spectral Density Analysis",
+  "content": "Run Frequency > Power spectrum density (Welch) on continuous MEG/EEG to identify artifact frequencies before filtering. Parameters: window length 4s, overlap 50%, units Physical U^2/Hz. Frequency resolution = fs / 2^nextpow2(N_window); at 4s and 600 Hz = 0.1465 Hz. Typical findings: alpha peaks at 10 and 20 Hz, powerline at 60/120/180 Hz. PSD reveals HFO-masking artifacts critical in epilepsy.",
+  "source_tutorial": 10,
+  "tutorial_slug": "artifactsfilter",
+  "source_file": "docs/processed/tutorial-artifactsfilter-concepts.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/ArtifactsFilter",
+  "citation": "Brainstorm Tutorial 10 — Artifacts Filter (https://neuroimage.usc.edu/brainstorm/Tutorials/ArtifactsFilter)",
+  "difficulty": "intermediate",
+  "tags": ["brainstorm", "eeg", "meg", "filter", "preprocessing", "math"],
+  "chunk_type": "procedure",
+  "cross_references": ["tutorial-21-noisecovariance"],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

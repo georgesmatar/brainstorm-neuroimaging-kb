@@ -1,0 +1,16 @@
+{
+  "chunk_id": "channelfile-concepts-chunk-002",
+  "title": "Channel File > ICP Head Shape Refinement",
+  "content": "Improve fiducial registration by fitting ~150 digitized head points to MRI head surface using ICP (Iterative Closest Point): minimize ||R*p + T - q||^2, iterating point correspondences. Fiducial-only registration has ~1 cm error; head shape fitting using 150 constraints significantly improves accuracy. Soft tissue points (nose, ears) bias fit; defaced MRI requires removing points below nasion. Result stored in channel file TransfMeg field.",
+  "source_tutorial": 4,
+  "tutorial_slug": "channelfile",
+  "source_file": "docs/processed/tutorial-channelfile-concepts.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/ChannelFile",
+  "citation": "Brainstorm Tutorial 4 — Channel File (https://neuroimage.usc.edu/brainstorm/Tutorials/ChannelFile)",
+  "difficulty": "beginner",
+  "tags": ["brainstorm", "meg", "coregistration", "math"],
+  "chunk_type": "concept",
+  "cross_references": [],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

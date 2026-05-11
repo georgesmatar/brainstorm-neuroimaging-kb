@@ -1,0 +1,16 @@
+{
+  "chunk_id": "glossary-chunk-001",
+  "title": "Glossary > Batch Reproducibility",
+  "content": "Batch reproducibility: The property of a preprocessing pipeline that guarantees identical parameter values are applied to every subject and session. Requires a saved pipeline file, a documented file naming convention, and a post-run audit mechanism. Essential for group-level neuroimaging and multi-centre epilepsy cohort research. Achieved in Brainstorm through Pipeline Editor .mat save/load, file tagging, and report viewer; generated .m scripts enable HPC-scale batch execution. Ensures the mapping y = F(x) is identical for all x in the dataset.",
+  "source_tutorial": 9,
+  "tutorial_slug": "pipelineeditor",
+  "source_file": "docs/glossary/master-glossary.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/PipelineEditor",
+  "citation": "Brainstorm Master Glossary — Batch Reproducibility (Tutorial 9: https://neuroimage.usc.edu/brainstorm/Tutorials/PipelineEditor)",
+  "difficulty": "intermediate",
+  "tags": ["brainstorm", "pipeline", "scripting"],
+  "chunk_type": "glossary",
+  "cross_references": [],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

@@ -1,0 +1,16 @@
+{
+  "chunk_id": "tutorial-sourceestimation-companion-003",
+  "title": "Source Estimation Companion > LCMV Beamformer Formula",
+  "content": "LCMV beamformer: spatial filter W_i for source i minimizes output power while passing unit-gain from source i. W_i = (C_d^{-1}*L_i) / (L_i^T*C_d^{-1}*L_i). Output: s_i(t) = W_i^T*d(t). C_d = data covariance (active window). LCMV provides unit-gain constraint: no source can be suppressed as a side effect. Pseudobeamformer Neural Activity Index (PNAI) = ratio of active to noise-only beamformer power. Sensitive to correlated sources.",
+  "source_tutorial": 22,
+  "tutorial_slug": "sourceestimation",
+  "source_file": "docs/summaries/tutorial-22-sourceestimation-companion.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/SourceEstimation",
+  "citation": "Brainstorm Tutorial 22 — Source Estimation (https://neuroimage.usc.edu/brainstorm/Tutorials/SourceEstimation)",
+  "difficulty": "advanced",
+  "tags": ["brainstorm", "source-localization", "math", "meg", "eeg"],
+  "chunk_type": "concept",
+  "cross_references": ["tutorial-21-noisecovariance"],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

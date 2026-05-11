@@ -1,0 +1,16 @@
+{
+  "chunk_id": "colormaps-lab-chunk-001",
+  "title": "Colormaps Lab > Configuring Data Visualization Colormaps",
+  "content": "Lab 18 exercises: Open colormap panel via right-click figure method (applies to that data type only) vs main Colormaps menu (broader scope). Demonstrate visual difference between Global and Local amplitude mapping on same figure at low-amplitude time point — Global shows pale baseline, Local shows misleadingly saturated baseline. Select appropriate colormap: diverging (rwb) for signed EEG/MEG data, sequential (viridis/magma) for power maps, never jet for quantitative figures. Identify jet artifacts by comparing same figure with jet vs viridis — false boundaries appear with jet.",
+  "source_tutorial": 18,
+  "tutorial_slug": "colormaps",
+  "source_file": "docs/labs/exercises/tutorial-18-colormaps-lab.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/Colormaps",
+  "citation": "Brainstorm Tutorial 18 — Colormaps (https://neuroimage.usc.edu/brainstorm/Tutorials/Colormaps)",
+  "difficulty": "advanced",
+  "tags": ["brainstorm", "visualization", "eeg", "meg"],
+  "chunk_type": "procedure",
+  "cross_references": [],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

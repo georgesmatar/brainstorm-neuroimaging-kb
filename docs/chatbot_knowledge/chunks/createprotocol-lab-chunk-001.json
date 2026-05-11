@@ -1,0 +1,16 @@
+{
+  "chunk_id": "createprotocol-lab-chunk-001",
+  "title": "Create Protocol Lab > Setting Up Brainstorm Directories",
+  "content": "Lab 1 exercises: Create brainstorm3 (program) and brainstorm_db (database) directories with no spaces or special characters in paths. Do not nest one inside the other. Launch Brainstorm, complete first-run setup dialogs. Create protocol named TutorialIntroduction: set anatomy type (individual or template), channel file policy (per-run or per-subject). Locate temporary folder in preferences. To share/move protocol: use File > Export protocol (not manual file copy) to preserve internal file references. Protocol-level choices propagate to ALL downstream operations.",
+  "source_tutorial": 1,
+  "tutorial_slug": "createprotocol",
+  "source_file": "docs/labs/exercises/tutorial-01-createprotocol-lab.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/CreateProtocol",
+  "citation": "Brainstorm Tutorial 1 — Create Protocol (https://neuroimage.usc.edu/brainstorm/Tutorials/CreateProtocol)",
+  "difficulty": "beginner",
+  "tags": ["brainstorm", "pipeline"],
+  "chunk_type": "procedure",
+  "cross_references": [],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

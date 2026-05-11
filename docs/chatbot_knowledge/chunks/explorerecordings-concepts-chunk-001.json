@@ -1,0 +1,16 @@
+{
+  "chunk_id": "explorerecordings-concepts-chunk-001",
+  "title": "Explore Recordings > Sensor Topography and Export",
+  "content": "Display sensor amplitude as spatial color map: right-click file > MEG > 3D sensor cap / 2D sensor cap / 2D disc. 2D disc introduces geometric distortion. Magnetic interpolation re-interpolates MEG fields onto high-resolution virtual surface using inverse+forward problem — smoother maps for identifying field extrema linked to epileptogenic sources. Click-drag to select time window; export via right-click > Snapshot > Export to database/file/Matlab.",
+  "source_tutorial": 17,
+  "tutorial_slug": "explorerecordings",
+  "source_file": "docs/processed/tutorial-explorerecordings-concepts.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/ExploreRecordings",
+  "citation": "Brainstorm Tutorial 17 — Explore Recordings (https://neuroimage.usc.edu/brainstorm/Tutorials/ExploreRecordings)",
+  "difficulty": "intermediate",
+  "tags": ["brainstorm", "eeg", "meg", "visualization"],
+  "chunk_type": "procedure",
+  "cross_references": [],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

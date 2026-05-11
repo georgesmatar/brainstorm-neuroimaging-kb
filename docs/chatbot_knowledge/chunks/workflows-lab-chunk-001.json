@@ -1,0 +1,16 @@
+{
+  "chunk_id": "workflows-lab-chunk-001",
+  "title": "Workflows Lab > Analysis Pipeline Planning and Validation",
+  "content": "Lab 27 exercises: Write complete analysis plan before touching data: specify data dimension (sensor/source/TF), design type (within/between subject), statistical hypothesis (A=B or Power test), correction method. Apply constrained source pipeline: Z-score per subject → rectify → equal-weight group average → Chi2(Nsubj) or F(N1,N2). Apply unconstrained source pipeline: flatten sqrt(Ax^2+Ay^2+Az^2) → Chi2(3*Nsubj). TF pipeline: magnitude not power, ERD/ERS normalization, no rectification. Identify pipeline choices that silently produce invalid results (wrong degrees of freedom, unrectified group average).",
+  "source_tutorial": 27,
+  "tutorial_slug": "workflows",
+  "source_file": "docs/labs/exercises/tutorial-27-workflows-lab.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/Workflows",
+  "citation": "Brainstorm Tutorial 27 — Workflows (https://neuroimage.usc.edu/brainstorm/Tutorials/Workflows)",
+  "difficulty": "advanced",
+  "tags": ["brainstorm", "statistics", "pipeline", "source-localization", "math"],
+  "chunk_type": "procedure",
+  "cross_references": ["tutorial-26-statistics", "tutorial-28-scripting"],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

@@ -1,0 +1,16 @@
+{
+  "chunk_id": "tutorial-pipelineeditor-companion-001",
+  "title": "Pipeline Editor Companion > Operator Non-Commutativity",
+  "content": "Pipeline = function composition: y = f_n(f_{n-1}(...f_1(x)...)). Generally non-commutative: f_2(f_1(x)) != f_1(f_2(x)). Example: re-referencing then filtering != filtering then re-referencing — different spectral properties of reference artifact in each case. For SEEG: bipolar montage before bandpass filter vs. after produces different edge artifacts. Pipeline order must be specified and fixed for reproducibility.",
+  "source_tutorial": 9,
+  "tutorial_slug": "pipelineeditor",
+  "source_file": "docs/summaries/tutorial-09-pipelineeditor-companion.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/PipelineEditor",
+  "citation": "Brainstorm Tutorial 9 — Pipeline Editor (https://neuroimage.usc.edu/brainstorm/Tutorials/PipelineEditor)",
+  "difficulty": "beginner",
+  "tags": ["brainstorm", "pipeline", "preprocessing", "seeg", "math"],
+  "chunk_type": "warning",
+  "cross_references": ["tutorial-10-artifactsfilter", "tutorial-13-artifactsssp"],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

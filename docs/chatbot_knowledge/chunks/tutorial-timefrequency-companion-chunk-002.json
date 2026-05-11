@@ -1,0 +1,16 @@
+{
+  "chunk_id": "tutorial-timefrequency-companion-002",
+  "title": "Time-Frequency Companion > Morlet Wavelet Convolution Formula",
+  "content": "Complex Morlet wavelet: psi(t,f_0) = A*exp(-t^2/(2*sigma_t^2))*exp(2*pi*i*f_0*t), sigma_t=m/(2*pi*f_0). TF power: W(t,f) = |x(t) * psi*(t,f)|^2 where * is convolution. Edge effects: unreliable for 3*sigma_t from epoch edges — remove from analysis. Evoked (phase-locked): computed from averaged epochs. Induced (non-phase-locked): computed from single-epoch power then averaged — preserved by subtraction of evoked before TF.",
+  "source_tutorial": 24,
+  "tutorial_slug": "timefrequency",
+  "source_file": "docs/summaries/tutorial-24-timefrequency-companion.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/TimeFrequency",
+  "citation": "Brainstorm Tutorial 24 — Time-Frequency (https://neuroimage.usc.edu/brainstorm/Tutorials/TimeFrequency)",
+  "difficulty": "advanced",
+  "tags": ["brainstorm", "time-frequency", "math", "eeg", "meg"],
+  "chunk_type": "concept",
+  "cross_references": ["tutorial-15-epoching", "tutorial-16-averaging"],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

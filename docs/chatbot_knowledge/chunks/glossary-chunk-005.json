@@ -1,0 +1,16 @@
+{
+  "chunk_id": "glossary-chunk-005",
+  "title": "Glossary > Edge Effect (Filter Transient)",
+  "content": "Edge effect (filter transient): The unreliable signal segment at the start and end of a filtered data segment, caused by the filter's impulse response extending beyond available data boundaries. Duration approximately inversely proportional to lowest cutoff frequency: T_settle ≈ 1/f_cutoff for IIR high-pass; FIR of order M has contamination extending M/2 samples from boundary. Avoided by filtering continuous data before epoching. Wrong order (filter after epoching) restarts filter transient at every epoch boundary, corrupting all epochs at their edges.",
+  "source_tutorial": 9,
+  "tutorial_slug": "pipelineeditor",
+  "source_file": "docs/glossary/master-glossary.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/PipelineEditor",
+  "citation": "Brainstorm Master Glossary — Edge Effect (Tutorial 9: https://neuroimage.usc.edu/brainstorm/Tutorials/PipelineEditor)",
+  "difficulty": "intermediate",
+  "tags": ["brainstorm", "filter", "preprocessing", "math"],
+  "chunk_type": "glossary",
+  "cross_references": [],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

@@ -1,0 +1,16 @@
+{
+  "chunk_id": "sourceestimation-lab-chunk-001",
+  "title": "Source Estimation Lab > Computing and Verifying Source Maps",
+  "content": "Lab 22 exercises: Compute minimum norm imaging kernel (dSPM, constrained) for averaged response — output must contain ImagingKernel (not ImageGridAmp, which is full results). Display time-varying source amplitude as color overlay on 3D cortical surface; produce time contact-sheet screenshot. Apply Z-score baseline normalization; verify pre-stimulus baseline returns values near zero. Compare minimum norm vs LCMV beamformer maps (beamformer requires data covariance from Tutorial 21). Evaluate source model goodness of fit using simulated recordings; quantify residual at evoked response peak.",
+  "source_tutorial": 22,
+  "tutorial_slug": "sourceestimation",
+  "source_file": "docs/labs/exercises/tutorial-22-sourceestimation-lab.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/SourceEstimation",
+  "citation": "Brainstorm Tutorial 22 — Source Estimation (https://neuroimage.usc.edu/brainstorm/Tutorials/SourceEstimation)",
+  "difficulty": "advanced",
+  "tags": ["brainstorm", "source-localization", "meg", "math", "eeg"],
+  "chunk_type": "procedure",
+  "cross_references": ["tutorial-20-headmodel", "tutorial-21-noisecovariance", "tutorial-23-scouts"],
+  "medical_disclaimer": "Research and education only. Not medical advice.",
+  "created_at": "2026-05-09T00:00:00Z"
+}

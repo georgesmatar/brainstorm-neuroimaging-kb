@@ -1,0 +1,16 @@
+{
+  "chunk_id": "scripting-guide-chunk-001",
+  "title": "Scripting Guide > Automating Brainstorm Analysis in MATLAB",
+  "content": "Tutorial 28 guide: Start modes: brainstorm (GUI), brainstorm nogui (local batch), brainstorm server (HPC headless, requires compiled Brainstorm + MATLAB Runtime). Generate script template: build pipeline in Process1/Process2 GUI → Generate .m script. Script structure: Header (bst_report('Start', sFiles) BEFORE first bst_process call), Body (bst_process('CallProcess', process_name, inputs, [], options)), Footer (bst_report('Save', sFiles); bst_report('Export', ReportFile, path)). Use single-quoted character vectors for all arguments — never double-quoted strings. Never call clear all while Brainstorm runs.",
+  "source_tutorial": 28,
+  "tutorial_slug": "scripting",
+  "source_file": "docs/labs/reduced-tutorial/tutorial-28-scripting-guide.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/Scripting",
+  "citation": "Brainstorm Tutorial 28 — Scripting (https://neuroimage.usc.edu/brainstorm/Tutorials/Scripting)",
+  "difficulty": "advanced",
+  "tags": ["brainstorm", "matlab", "scripting", "pipeline", "python"],
+  "chunk_type": "procedure",
+  "cross_references": ["tutorial-27-workflows"],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

@@ -1,0 +1,16 @@
+{
+  "chunk_id": "scouts-concepts-chunk-001",
+  "title": "Scouts > Creating and Growing Cortical ROIs",
+  "content": "Create scout: click seed vertex on 3D cortical surface in Scout tab. Grow by adding neighboring vertices using geodesic distance. Target size: 20 vertices. Scout functions: Mean (mean of signals), PCA (first eigenvector of covariance), Power (mean(signal^2)), RMS (sqrt(mean(signal^2))), Max, All. PCA-based extraction captures dominant mode of activity in epileptic foci, avoiding cancellation from sign inconsistency. Scouts reduce dimensionality from ~15,000 vertices to tractable ROIs.",
+  "source_tutorial": 23,
+  "tutorial_slug": "scouts",
+  "source_file": "docs/processed/tutorial-scouts-concepts.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/Scouts",
+  "citation": "Brainstorm Tutorial 23 — Scouts (https://neuroimage.usc.edu/brainstorm/Tutorials/Scouts)",
+  "difficulty": "advanced",
+  "tags": ["brainstorm", "source-localization", "anatomy", "epilepsy", "math"],
+  "chunk_type": "procedure",
+  "cross_references": ["tutorial-22-sourceestimation"],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

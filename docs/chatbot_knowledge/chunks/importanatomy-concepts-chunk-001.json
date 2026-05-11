@@ -1,0 +1,16 @@
+{
+  "chunk_id": "importanatomy-concepts-chunk-001",
+  "title": "Import Anatomy > FreeSurfer Import",
+  "content": "Import FreeSurfer segmentation output folder into Brainstorm: right-click subject folder > Import anatomy folder. Set cortex surface vertices to 15000 and format to 'FreeSurfer + Volume atlases'. Surface downsampling uses mesh decimation from ~336,000 to 15,000 vertices preserving topology. Cortical surface quality directly affects SEEG/MEG source localization accuracy for seizure onset zone mapping.",
+  "source_tutorial": 2,
+  "tutorial_slug": "importanatomy",
+  "source_file": "docs/processed/tutorial-importanatomy-concepts.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/ImportAnatomy",
+  "citation": "Brainstorm Tutorial 2 — Import Anatomy (https://neuroimage.usc.edu/brainstorm/Tutorials/ImportAnatomy)",
+  "difficulty": "beginner",
+  "tags": ["brainstorm", "mri", "anatomy", "seeg", "source-localization"],
+  "chunk_type": "procedure",
+  "cross_references": ["tutorial-20-headmodel", "tutorial-22-sourceestimation"],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

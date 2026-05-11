@@ -1,0 +1,16 @@
+{
+  "chunk_id": "tutorial-timefrequency-companion-001",
+  "title": "Time-Frequency Companion > Heisenberg-Gabor Uncertainty Principle",
+  "content": "Time-frequency uncertainty: Delta_t * Delta_f >= 1/(4*pi). Consequence: better time resolution (narrow window) = worse frequency resolution, and vice versa. Morlet wavelets provide a compromise: at frequency f_0 with m cycles, Delta_t = m/(2*pi*f_0), Delta_f = f_0/m. Increasing m improves frequency resolution at cost of temporal resolution. Typical m=5-7. Short-time Fourier (STFT) has fixed time-frequency resolution; wavelets have frequency-adaptive resolution.",
+  "source_tutorial": 24,
+  "tutorial_slug": "timefrequency",
+  "source_file": "docs/summaries/tutorial-24-timefrequency-companion.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/TimeFrequency",
+  "citation": "Brainstorm Tutorial 24 — Time-Frequency (https://neuroimage.usc.edu/brainstorm/Tutorials/TimeFrequency)",
+  "difficulty": "advanced",
+  "tags": ["brainstorm", "time-frequency", "math", "eeg", "meg"],
+  "chunk_type": "concept",
+  "cross_references": ["tutorial-10-artifactsfilter"],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

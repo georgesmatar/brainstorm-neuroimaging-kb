@@ -1,0 +1,16 @@
+{
+  "chunk_id": "tutorial-multiplewindows-companion-001",
+  "title": "Multiple Windows Companion > Tiled Layout Algorithm",
+  "content": "Tiled layout: columns=ceil(sqrt(n)), rows=ceil(n/columns), w_i=floor(W/columns), h_j=floor(H/rows). Minimizes max aspect-ratio distortion for n open figures. Scientific relevance: shared amplitude axis across windows prevents perceptual normalization of amplitude differences. For SEEG seizure onset visualization, multiple windows with locked time axis and distinct montages enable simultaneous review of deep and superficial contacts.",
+  "source_tutorial": 6,
+  "tutorial_slug": "multiplewindows",
+  "source_file": "docs/summaries/tutorial-06-multiplewindows-companion.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/MultipleWindows",
+  "citation": "Brainstorm Tutorial 6 — Multiple Windows (https://neuroimage.usc.edu/brainstorm/Tutorials/MultipleWindows)",
+  "difficulty": "beginner",
+  "tags": ["brainstorm", "visualization", "seeg", "eeg", "meg"],
+  "chunk_type": "concept",
+  "cross_references": ["tutorial-05-reviewraw"],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

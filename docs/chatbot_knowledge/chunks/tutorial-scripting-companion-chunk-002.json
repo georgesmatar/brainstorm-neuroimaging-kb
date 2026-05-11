@@ -1,0 +1,16 @@
+{
+  "chunk_id": "tutorial-scripting-companion-002",
+  "title": "Scripting Companion > bst_process API and Cohort Loops",
+  "content": "Core API: bst_get() — database query; bst_process('CallProcess', process_name, sFiles, [], param_pairs) — run process; bst_report('Start'/'Save'/'Open') — audit trail. Subject loop pattern: for iSubj=1:Nsubjects, sFiles=bst_get('FilesForSubject',...); bst_process(...); end. HTML report generated automatically per run. For epilepsy cohort: wrap in try/catch for per-subject error handling without aborting batch.",
+  "source_tutorial": 28,
+  "tutorial_slug": "scripting",
+  "source_file": "docs/summaries/tutorial-28-scripting-companion.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/Scripting",
+  "citation": "Brainstorm Tutorial 28 — Scripting (https://neuroimage.usc.edu/brainstorm/Tutorials/Scripting)",
+  "difficulty": "advanced",
+  "tags": ["brainstorm", "scripting", "matlab", "pipeline", "epilepsy"],
+  "chunk_type": "procedure",
+  "cross_references": ["tutorial-27-workflows"],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

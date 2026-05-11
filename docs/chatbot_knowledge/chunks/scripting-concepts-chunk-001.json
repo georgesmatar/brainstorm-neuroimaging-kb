@@ -1,0 +1,16 @@
+{
+  "chunk_id": "scripting-concepts-chunk-001",
+  "title": "Scripting > bst_process and Script Structure",
+  "content": "Core scripting API: bst_process('CallProcess', process_name, input_A, input_B, options). Script structure: Header (bst_report('Start', sFiles)), Body (bst_process calls), Footer (bst_report('Save') and Export). Generate templates via Process1/Process2 > Generate .m script. CRITICAL: Always use character vectors ('text') not string arrays. NEVER call clear/clear all/clear functions while Brainstorm is running — destroys internal state.",
+  "source_tutorial": 28,
+  "tutorial_slug": "scripting",
+  "source_file": "docs/processed/tutorial-scripting-concepts.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/Scripting",
+  "citation": "Brainstorm Tutorial 28 — Scripting (https://neuroimage.usc.edu/brainstorm/Tutorials/Scripting)",
+  "difficulty": "advanced",
+  "tags": ["brainstorm", "scripting", "matlab", "python", "pipeline"],
+  "chunk_type": "procedure",
+  "cross_references": ["tutorial-09-pipelineeditor"],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

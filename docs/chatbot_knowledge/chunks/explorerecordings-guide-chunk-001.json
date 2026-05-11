@@ -1,0 +1,16 @@
+{
+  "chunk_id": "explorerecordings-guide-chunk-001",
+  "title": "Explore Recordings Guide > Visualization Tools",
+  "content": "Tutorial 17 guide: Display sensor topography via right-click > MEG > 3D sensor cap. Add contour lines via right-click > Contour lines. Use 2D Layout for waveform-plus-topography view. Select time window by click-drag; export via right-click > Snapshot > Export to database/file/Matlab. Save figures: Ctrl+I (image), Ctrl+J (open as image). Create movies: right-click > Snapshot > Contact sheet and movies. Edit plot properties via MATLAB Edit plot toolbar.",
+  "source_tutorial": 17,
+  "tutorial_slug": "explorerecordings",
+  "source_file": "docs/labs/reduced-tutorial/tutorial-17-explorerecordings-guide.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/ExploreRecordings",
+  "citation": "Brainstorm Tutorial 17 — Explore Recordings (https://neuroimage.usc.edu/brainstorm/Tutorials/ExploreRecordings)",
+  "difficulty": "intermediate",
+  "tags": ["brainstorm", "eeg", "meg", "visualization"],
+  "chunk_type": "procedure",
+  "cross_references": [],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

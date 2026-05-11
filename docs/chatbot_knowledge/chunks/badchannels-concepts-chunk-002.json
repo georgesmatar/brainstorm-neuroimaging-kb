@@ -1,0 +1,16 @@
+{
+  "chunk_id": "badchannels-concepts-chunk-002",
+  "title": "Bad Channels > Propagation to Epochs and Averaging",
+  "content": "Bad channel lists transfer to imported epochs. During averaging: avg(ch) = sum(x_k | ChannelFlag_k(ch) = 1) / count(k | ChannelFlag_k(ch) = 1). Effective N differs per channel. An entire trial is NOT excluded when one channel is bad — only that channel is excluded from that trial's average. For raw continuous files: must update both mat.ChannelFlag AND mat.F.channelflag when scripting.",
+  "source_tutorial": 11,
+  "tutorial_slug": "badchannels",
+  "source_file": "docs/processed/tutorial-badchannels-concepts.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/BadChannels",
+  "citation": "Brainstorm Tutorial 11 — Bad Channels (https://neuroimage.usc.edu/brainstorm/Tutorials/BadChannels)",
+  "difficulty": "intermediate",
+  "tags": ["brainstorm", "eeg", "meg", "average", "math"],
+  "chunk_type": "concept",
+  "cross_references": ["tutorial-16-averaging"],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

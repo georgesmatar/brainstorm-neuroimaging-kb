@@ -1,0 +1,16 @@
+{
+  "chunk_id": "sourceestimation-guide-chunk-001",
+  "title": "Source Estimation Guide > Why Source Estimation Matters",
+  "content": "Scalp EEG/MEG is a spatial mixture of thousands of brain generators blurred by skull and head geometry. Source estimation converts sensor waveforms into a spatial map of brain current — the electromagnetic inverse problem. In pre-surgical epilepsy evaluation, this step generates a non-invasive spatial hypothesis about the seizure onset zone that can guide SEEG electrode placement in Phase II evaluation. It is the bridge between scalp recordings and brain-space analysis.",
+  "source_tutorial": 22,
+  "tutorial_slug": "sourceestimation",
+  "source_file": "docs/labs/reduced-tutorial/tutorial-22-sourceestimation-guide.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/SourceEstimation",
+  "citation": "Brainstorm Tutorial 22 — Source Estimation (https://neuroimage.usc.edu/brainstorm/Tutorials/SourceEstimation)",
+  "difficulty": "advanced",
+  "tags": ["brainstorm", "source-localization", "meg", "eeg", "epilepsy", "seeg"],
+  "chunk_type": "clinical",
+  "cross_references": ["tutorial-20-headmodel", "tutorial-21-noisecovariance"],
+  "medical_disclaimer": "Research and education only. Not medical advice.",
+  "created_at": "2026-05-09T00:00:00Z"
+}

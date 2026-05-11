@@ -1,0 +1,16 @@
+{
+  "chunk_id": "difference-lab-chunk-001",
+  "title": "Difference Lab > Condition Comparison Pipelines",
+  "content": "Lab 25 exercises: Choose correct difference measure for each data type (A-B for sensors, |A|-|B| or A-B for constrained sources, Norm(X-Y)/Norm(X)-Norm(Y) for unconstrained). Execute three-stage Process2 pipeline: source difference → band-pass filter → Z-score output. Identify a time point where A-B and |A|-|B| produce opposite results (signal zero-crossings). Compute difference of means from unequal trial lists using uniform file sampling; verify trial counts before and after. TF power difference: sign ambiguity absent because power is always non-negative.",
+  "source_tutorial": 25,
+  "tutorial_slug": "difference",
+  "source_file": "docs/labs/exercises/tutorial-25-difference-lab.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/Difference",
+  "citation": "Brainstorm Tutorial 25 — Difference (https://neuroimage.usc.edu/brainstorm/Tutorials/Difference)",
+  "difficulty": "advanced",
+  "tags": ["brainstorm", "statistics", "source-localization", "math"],
+  "chunk_type": "procedure",
+  "cross_references": ["tutorial-26-statistics"],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

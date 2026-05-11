@@ -1,0 +1,16 @@
+{
+  "chunk_id": "tutorial-statistics-companion-002",
+  "title": "Statistics Companion > Student t-Test Formula",
+  "content": "Two-sample independent t-test: t = (mean_A - mean_B) / sqrt(s_A^2/n_A + s_B^2/n_B). Assumes: normality of distributions, independence of observations. Raw EEG voltage: approximately normal — t-test valid. TF power: chi-squared distributed (positively skewed) — t-test invalid without log or sqrt transform. Source current density: approximately normal after MNE — t-test valid. dSPM: approximately normal by construction. Rectified/absolute source: skewed — permutation preferred.",
+  "source_tutorial": 26,
+  "tutorial_slug": "statistics",
+  "source_file": "docs/summaries/tutorial-26-statistics-companion.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/Statistics",
+  "citation": "Brainstorm Tutorial 26 — Statistics (https://neuroimage.usc.edu/brainstorm/Tutorials/Statistics)",
+  "difficulty": "advanced",
+  "tags": ["brainstorm", "statistics", "math", "source-localization", "time-frequency"],
+  "chunk_type": "concept",
+  "cross_references": ["tutorial-22-sourceestimation", "tutorial-24-timefrequency"],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

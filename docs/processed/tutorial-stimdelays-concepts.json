@@ -1,0 +1,466 @@
+{
+  "tutorial_number": 8,
+  "tutorial_slug": "stimdelays",
+  "tutorial_title": "Tutorial 8: Stimulation Delays",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/StimDelays",
+  "extracted_at": "2026-05-04T00:00:00",
+  "medical_disclaimer": "This content is for research and education only. No output constitutes medical advice.",
+  "extraction_quality": "full",
+  "prerequisites": [
+    "Tutorial 1: Create Protocol",
+    "Tutorial 2: Import Anatomy",
+    "Tutorial 3: Display the Anatomy",
+    "Tutorial 4: Channel File",
+    "Tutorial 5: Review Raw",
+    "Tutorial 6: Multiple Windows",
+    "Tutorial 7: Event Markers",
+    "Raw files AEF#01 and AEF#02 linked to database with event markers"
+  ],
+  "key_terms": [
+    {
+      "term": "Stimulation delay",
+      "definition": "The time lag between the moment a stimulation computer records a trigger and when the stimulus actually reaches the subject's sensory system.",
+      "category": "signal"
+    },
+    {
+      "term": "Jitter",
+      "definition": "Trial-to-trial variability in stimulation delay that degrades ERP signal quality by smearing the time-locked response.",
+      "category": "signal"
+    },
+    {
+      "term": "Analog trigger detection",
+      "definition": "The process of detecting trigger events directly from a continuous analog signal (e.g., audio channel) rather than a digital stim channel.",
+      "category": "algorithm"
+    },
+    {
+      "term": "Amplitude threshold",
+      "definition": "A detection criterion expressed as a multiple of the signal's standard deviation, above which a new trigger is marked.",
+      "category": "algorithm"
+    },
+    {
+      "term": "Rising edge",
+      "definition": "The positive-going transition in an analog signal indicating stimulus onset (e.g., beginning of a sound or light flash).",
+      "category": "signal"
+    },
+    {
+      "term": "Falling edge",
+      "definition": "The negative-going transition in an analog signal indicating stimulus offset (end of a sound or light flash).",
+      "category": "signal"
+    },
+    {
+      "term": "Anti-aliasing filter delay",
+      "definition": "A constant delay (4 samples in CTF systems) introduced by the anti-aliasing low-pass filter applied to analog channels but not digital channels.",
+      "category": "signal"
+    },
+    {
+      "term": "Digital channel",
+      "definition": "A recording channel carrying integer-valued trigger or response signals (e.g., UPPT001 stim channel, UDIO001 button channel) not subject to anti-aliasing filtering.",
+      "category": "signal"
+    },
+    {
+      "term": "Analog channel",
+      "definition": "A recording channel carrying continuous voltage signals (e.g., MEG, EEG, audio UADC001) subject to anti-aliasing filtering.",
+      "category": "signal"
+    },
+    {
+      "term": "Photodiode",
+      "definition": "An optical sensor placed in the MEG room to detect screen light changes, enabling precise visual stimulus timing.",
+      "category": "software"
+    },
+    {
+      "term": "UPPT001",
+      "definition": "The CTF stim (trigger) channel name recording digital stimulus onset pulses from the stimulation computer.",
+      "category": "signal"
+    },
+    {
+      "term": "UADC001",
+      "definition": "The CTF auxiliary analog channel name recording a copy of the audio signal played to the subject.",
+      "category": "signal"
+    },
+    {
+      "term": "UDIO001",
+      "definition": "The CTF digital response channel recording button press inputs from the response button box.",
+      "category": "signal"
+    },
+    {
+      "term": "Button bouncing",
+      "definition": "Non-ideal switch behavior generating multiple electrical transitions from a single button press, producing spurious trigger events.",
+      "category": "signal"
+    },
+    {
+      "term": "DC offset removal",
+      "definition": "Subtraction of the signal mean to center it around zero, improving analog trigger detection for signals with a high constant component.",
+      "category": "algorithm"
+    }
+  ],
+  "menu_paths": [
+    "File > Detect analog triggers",
+    "File > Read events from channel",
+    "Right-click raw link > Stim > Display time series",
+    "Right-click raw link > ADC V > Display time series"
+  ],
+  "file_formats": [
+    ".ds",
+    ".mat"
+  ],
+  "external_tools": [
+    {
+      "name": "Matlab Psychophysics toolbox",
+      "purpose": "Auditory stimulus generation; source of Delay #1 (software + soundcard electronics)"
+    }
+  ],
+  "steps": [
+    {
+      "step_number": 1,
+      "step_title": "Understanding the Three Delay Types",
+      "ten_dimensions": {
+        "what": "Characterize three distinct sources of delay between the digital trigger timestamp and actual stimulus arrival at the subject.",
+        "why": "Uncompensated jittered delays smear the time-locked ERP response and degrade signal-to-noise ratio; constant delays shift latency measurements but do not smear.",
+        "data": "Documentation of the acquisition system hardware and software pipeline.",
+        "formats": "N/A — conceptual step",
+        "math": "Delay #1 (jittered): 11.5-12.8 ms (std=0.3 ms). Delay #2 (constant): 4.8-5.0 ms (std=0.08 ms). Delay #3 (CTF anti-aliasing): 4 samples / 2400 Hz = 1.67 ms constant negative delay.",
+        "failures": "Ignoring jittered delays degrades ERP amplitude and latency precision; ignoring Delay #3 shifts apparent timing of digital vs. analog channels by 1.67 ms.",
+        "verify": "Conceptual understanding confirmed by visual inspection of stim (UPPT001) and audio (UADC001) channels showing ~13 ms offset.",
+        "epilepsy": "Indirect — delay characterization is critical for any time-sensitive analysis including stimulation-based mapping (SPES) in SEEG.",
+        "connectivity": "Indirect — stimulus timing accuracy affects event-related connectivity analyses.",
+        "pipeline": "Understanding delays is prerequisite to all trigger correction steps; determines which delays require compensation."
+      },
+      "parameters": [
+        {
+          "name": "Delay #1 (sound production)",
+          "value": "11.5-12.8 ms",
+          "range": "std = 0.3 ms",
+          "notes": "Jittered; must be corrected using analog audio channel"
+        },
+        {
+          "name": "Delay #2 (sound transmission)",
+          "value": "4.8-5.0 ms",
+          "range": "std = 0.08 ms",
+          "notes": "Constant; not compensated in this tutorial"
+        },
+        {
+          "name": "Delay #3 (CTF anti-aliasing)",
+          "value": "4 samples = 1.67 ms at 2400 Hz",
+          "range": "Constant",
+          "notes": "Negative delay: analog channels delayed relative to digital; eliminated when using audio channel triggers"
+        }
+      ]
+    },
+    {
+      "step_number": 2,
+      "step_title": "Evaluate the Delay Visually",
+      "ten_dimensions": {
+        "what": "Display the stim channel (UPPT001) and audio channel (UADC001) simultaneously to visually measure the delay between digital trigger and sound onset.",
+        "why": "Visual confirmation of the delay motivates the correction procedure and validates that the audio channel accurately captures sound onset.",
+        "data": "AEF#01 raw recording; UPPT001 digital stim channel; UADC001 analog audio channel.",
+        "formats": ".ds, .mat",
+        "math": "N/A — visual measurement; delay observable as horizontal offset between stim pulse and audio waveform onset.",
+        "failures": "Poor audio signal quality (e.g., downsampled 440 Hz tone at 600 Hz is badly represented) complicates visual assessment; source states this explicitly.",
+        "verify": "~13 ms visible offset between UPPT001 trigger rising edge and UADC001 audio onset; 0.200 s display window recommended.",
+        "epilepsy": "Indirect — applicable to SPES and other stimulation paradigms used in epilepsy presurgical evaluation.",
+        "connectivity": "Indirect — foundational timing verification step.",
+        "pipeline": "Establishes the need for analog trigger detection before proceeding."
+      },
+      "parameters": [
+        {
+          "name": "Display window duration",
+          "value": "0.200 s",
+          "range": "User-defined",
+          "notes": "Short window needed to see ms-scale delays clearly"
+        }
+      ]
+    },
+    {
+      "step_number": 3,
+      "step_title": "Detect Analog Triggers — Standard Tones",
+      "ten_dimensions": {
+        "what": "Run the 'Detect analog triggers' process on UADC001 to create corrected 'standard_fix' event markers aligned to actual audio onset.",
+        "why": "Replacing jittered digital triggers with audio-channel-derived triggers eliminates Delay #1 variability, improving ERP quality.",
+        "data": "UADC001 audio channel from AEF#01; existing 'standard' event group as reference.",
+        "formats": ".mat (data_0raw_*.mat updated with new event group)",
+        "math": "Threshold detection: trigger placed when signal amplitude > X * std(signal_entire_file); minimum inter-event interval prevents multiple detections per oscillation cycle; reference events constrain search window near existing 'standard' markers.",
+        "failures": "Threshold too low: false detections at noise peaks. Threshold too high: missed triggers. Min duration too short: detects each oscillation cycle instead of one trigger per stimulus. Not using reference events: all audio signals grouped together without standard/deviant distinction.",
+        "verify": "New 'standard_fix' group appears with same count as 'standard' (200); visual inspection shows markers consistently placed on audio signal rising portion, 2 samples after last flat sample.",
+        "epilepsy": "Indirect — analog trigger detection methodology applies to SEEG stimulation paradigms.",
+        "connectivity": "Indirect — improved trigger timing enhances event-related connectivity analysis quality.",
+        "pipeline": "Creates corrected trigger events that replace original digital triggers for all subsequent analysis."
+      },
+      "parameters": [
+        {
+          "name": "Event name",
+          "value": "standard_fix",
+          "range": "User-defined string",
+          "notes": "Name for the newly created corrected event group"
+        },
+        {
+          "name": "Channel name",
+          "value": "UADC001",
+          "range": "Any analog channel",
+          "notes": "Channel on which detection is performed"
+        },
+        {
+          "name": "Amplitude threshold",
+          "value": "[CONTENT GAP: exact value not specified]",
+          "range": "Multiples of signal std",
+          "notes": "Increase to reduce sensitivity; trigger set when signal exceeds X * std(entire file)"
+        },
+        {
+          "name": "Min duration between events",
+          "value": "Between stimulus duration (100 ms) and ISI (>700 ms)",
+          "range": "100-700 ms [APPROX]",
+          "notes": "Prevents multiple detections per stimulus oscillation"
+        },
+        {
+          "name": "Apply band-pass filter",
+          "value": "No (not used)",
+          "range": "On/Off",
+          "notes": "Not needed when effect is visible in broadband signal"
+        },
+        {
+          "name": "Reference events",
+          "value": "standard",
+          "range": "Any event group",
+          "notes": "Constrains detection to neighborhood of existing triggers; distinguishes standard from deviant"
+        },
+        {
+          "name": "Detect falling edge",
+          "value": "No (rising edge used)",
+          "range": "On/Off",
+          "notes": "Detects end of tone if selected instead of onset"
+        },
+        {
+          "name": "Remove DC offset",
+          "value": "No",
+          "range": "On/Off",
+          "notes": "Use when signal does not oscillate around zero; recommended with photodiode + pull-up resistor"
+        },
+        {
+          "name": "Enable classification",
+          "value": "No (optional)",
+          "range": "On/Off",
+          "notes": "Tries to auto-classify event types based on signal morphology near trigger"
+        }
+      ]
+    },
+    {
+      "step_number": 4,
+      "step_title": "Detect Analog Triggers — Deviant Tones",
+      "ten_dimensions": {
+        "what": "Repeat analog trigger detection for deviant tones using 'deviant' as the reference event group, creating 'deviant_fix' markers.",
+        "why": "Both stimulus conditions require corrected triggers; the reference event group ensures deviant-specific audio signals are captured separately.",
+        "data": "UADC001 audio channel; existing 'deviant' event group as reference.",
+        "formats": ".mat (data_0raw_*.mat)",
+        "math": "Same threshold detection algorithm as standard; reference 'deviant' events constrain search to deviant stimulus neighborhoods.",
+        "failures": "Using 'standard' as reference instead of 'deviant' would incorrectly assign deviant timing to standard neighborhoods.",
+        "verify": "New 'deviant_fix' group appears with 40 events; markers aligned to actual deviant audio onset.",
+        "epilepsy": "Indirect — same methodology applies to detection of response-triggered events in epilepsy paradigms.",
+        "connectivity": "Indirect — foundational timing correction step.",
+        "pipeline": "Produces corrected deviant triggers for subsequent epoching and analysis."
+      },
+      "parameters": [
+        {
+          "name": "Reference events",
+          "value": "deviant",
+          "range": "Any event group",
+          "notes": "Constrains detection to neighborhood of existing deviant triggers"
+        }
+      ]
+    },
+    {
+      "step_number": 5,
+      "step_title": "Cleanup and Rename Corrected Triggers",
+      "ten_dimensions": {
+        "what": "Delete original 'standard' and 'deviant' event groups and rename '_fix' groups to their original names, then save.",
+        "why": "Keeping both original and corrected triggers causes confusion in downstream analysis; standardized names ensure pipeline compatibility.",
+        "data": "Event structure in data_0raw_*.mat.",
+        "formats": ".mat (data_0raw_*.mat)",
+        "math": "N/A — file management step",
+        "failures": "Forgetting to save (answering NO to save prompt) loses all corrections; renaming incorrectly swaps condition labels.",
+        "verify": "Event list shows only 'standard' (200), 'deviant' (40), 'button' (40) with corrected timing.",
+        "epilepsy": "Indirect — data hygiene step applicable to any analysis pipeline.",
+        "connectivity": "Indirect — clean event naming prevents downstream confusion in connectivity pipelines.",
+        "pipeline": "Final step before repeating on AEF#02; must be completed for both runs."
+      },
+      "parameters": []
+    },
+    {
+      "step_number": 6,
+      "step_title": "Read Events from Digital Response Channel",
+      "ten_dimensions": {
+        "what": "Parse the UDIO001 digital response channel to extract button press events directly from channel value transitions.",
+        "why": "The original 'button' event group may have been created imprecisely; reading directly from the digital channel provides more accurate button press timing.",
+        "data": "UDIO001 digital channel from AEF#01; existing 'button' event group.",
+        "formats": ".mat (data_0raw_*.mat)",
+        "math": "Integer bit-field parsing: each bit of the UDIO001 integer value corresponds to one button activation; transitions between values indicate presses. Reject events shorter than X samples to handle button bouncing and bit-transition artifacts.",
+        "failures": "Button bouncing generates multiple transitions from one press; downsampling can create additive bit-wise artifacts at transitions; 'Reject events shorter than X samples' option mitigates these issues.",
+        "verify": "New event category '64' appears with 40 occurrences matching the expected number of deviant-triggered button presses.",
+        "epilepsy": "Indirect — digital channel parsing applies to any experiment with response boxes or stimulators recording to digital channels.",
+        "connectivity": "Indirect — accurate response timing enables stimulus-response connectivity analyses.",
+        "pipeline": "Optional cleanup step; button events not used in main analysis but demonstrate digital channel parsing technique."
+      },
+      "parameters": [
+        {
+          "name": "Channel",
+          "value": "UDIO001",
+          "range": "Any digital channel",
+          "notes": "Integer-valued channel where each bit represents one button"
+        },
+        {
+          "name": "Reject events shorter than X samples",
+          "value": "[CONTENT GAP: not specified]",
+          "range": "Positive integer",
+          "notes": "Eliminates button bounce and downsampling artifacts"
+        }
+      ]
+    },
+    {
+      "step_number": 7,
+      "step_title": "Final Delay Assessment",
+      "ten_dimensions": {
+        "what": "Calculate the net remaining delay after trigger correction and decide whether further compensation is warranted.",
+        "why": "Understanding residual delays enables informed decisions about whether they affect analysis conclusions.",
+        "data": "Measurement of corrected trigger position relative to audio onset; knowledge of hardware delays.",
+        "formats": "N/A — analytical reasoning step",
+        "math": "Remaining delay = Delay #2 - over-compensation = 4.9 ms - 3.3 ms = 1.6 ms constant. Delay #3 eliminated because audio channel (analog) used instead of original stim channel (digital).",
+        "failures": "Compensating for a 1.6 ms constant delay is unnecessary at typical ERP analysis timescales but may matter for high-frequency or latency-critical analyses.",
+        "verify": "Analysis decision documented: 1.6 ms residual constant delay accepted without further correction.",
+        "epilepsy": "Indirect — residual delay analysis is relevant for high-frequency oscillation (HFO) timing studies where ms-scale precision matters.",
+        "connectivity": "Indirect — residual delays affect the zero-lag assumption in some connectivity measures.",
+        "pipeline": "Documentation step concluding the delay correction workflow; informs interpretation of ERP latencies."
+      },
+      "parameters": [
+        {
+          "name": "Residual constant delay",
+          "value": "1.6 ms",
+          "range": "N/A",
+          "notes": "Delay #2 (4.9 ms) minus over-compensation from audio detection (3.3 ms); accepted without further correction"
+        }
+      ]
+    }
+  ],
+  "concepts": [
+    {
+      "name": "Trigger correction pipeline",
+      "description": "The workflow of replacing imprecise digital stim channel triggers with analog signal-derived triggers to eliminate jitter and reduce systematic delay.",
+      "category": "algorithm"
+    },
+    {
+      "name": "Jitter vs. constant delay",
+      "description": "Jitter (trial-to-trial variability) degrades ERP quality by smearing responses; constant delay shifts latency but can be corrected post-hoc or accepted if small.",
+      "category": "signal"
+    },
+    {
+      "name": "Analog vs. digital channel timing",
+      "description": "CTF systems introduce a constant 4-sample delay between analog (MEG/EEG/audio) and digital (stim/response) channels due to anti-aliasing filtering.",
+      "category": "signal"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "Delay #1 (production)",
+      "value": "11.5-12.8 ms",
+      "range": "std = 0.3 ms",
+      "notes": "Jittered; corrected by audio channel trigger detection"
+    },
+    {
+      "name": "Delay #2 (transmission)",
+      "value": "4.8-5.0 ms",
+      "range": "std = 0.08 ms",
+      "notes": "Constant; not corrected in this tutorial"
+    },
+    {
+      "name": "Delay #3 (CTF anti-aliasing)",
+      "value": "4 samples / 2400 Hz = 1.67 ms",
+      "range": "Constant",
+      "notes": "Eliminated when audio channel used instead of digital stim channel"
+    },
+    {
+      "name": "Residual delay after correction",
+      "value": "1.6 ms",
+      "range": "Constant",
+      "notes": "Delay #2 minus over-compensation; accepted without further correction"
+    },
+    {
+      "name": "Amplitude threshold for detection",
+      "value": "X * std(signal)",
+      "range": "Positive multiplier",
+      "notes": "Increase to reduce sensitivity; exact value not specified in source [CONTENT GAP]"
+    }
+  ],
+  "file_formats": [
+    ".ds",
+    ".mat"
+  ],
+  "menu_paths": [
+    "File > Detect analog triggers",
+    "File > Read events from channel",
+    "Right-click raw link > Stim > Display time series",
+    "Right-click raw link > ADC V > Display time series"
+  ],
+  "clinical_connections": [
+    "Stimulation delay correction is directly applicable to Single Pulse Electrical Stimulation (SPES) paradigms used in SEEG presurgical evaluation.",
+    "Jitter reduction improves detection of evoked responses to intracranial stimulation, relevant for cortical mapping in epilepsy surgery planning.",
+    "Photodiode-based visual trigger correction applies to visual evoked potential paradigms used in functional mapping.",
+    "Button press digital channel parsing demonstrates techniques applicable to response recording in epilepsy cognitive assessments."
+  ],
+  "mathematical_concepts": [
+    {
+      "name": "Threshold-based trigger detection",
+      "formula": "trigger at t_i where A(t_i) > X * std(A) and t_i - t_{i-1} > min_isi",
+      "description": "Event detected when signal amplitude exceeds a threshold defined as X standard deviations of the full-file signal, with minimum inter-event interval constraint."
+    },
+    {
+      "name": "CTF anti-aliasing delay",
+      "formula": "delay = 4 samples / sfreq = 4/2400 = 0.00167 s = 1.67 ms",
+      "description": "Constant delay between analog and digital channels in CTF MEG systems due to anti-aliasing filter applied only to analog channels."
+    },
+    {
+      "name": "Net residual delay calculation",
+      "formula": "residual = Delay2 - over_compensation = 4.9 ms - 3.3 ms = 1.6 ms",
+      "description": "The final constant delay remaining after trigger correction, combining transmission delay and the systematic over-compensation from audio detection."
+    }
+  ],
+  "concept_connections": [
+    {
+      "from": "Jitter",
+      "to": "ERP signal quality",
+      "relationship": "contrasts"
+    },
+    {
+      "from": "Analog trigger detection",
+      "to": "Delay #1 correction",
+      "relationship": "enables"
+    },
+    {
+      "from": "Digital channel",
+      "to": "Analog channel",
+      "relationship": "contrasts"
+    },
+    {
+      "from": "Corrected triggers",
+      "to": "Epoching",
+      "relationship": "prerequisite"
+    },
+    {
+      "from": "Anti-aliasing filter",
+      "to": "Delay #3",
+      "relationship": "enables"
+    },
+    {
+      "from": "Photodiode",
+      "to": "Visual trigger correction",
+      "relationship": "enables"
+    },
+    {
+      "from": "Button bouncing",
+      "to": "Event rejection filter",
+      "relationship": "enables"
+    }
+  ],
+  "uncertainty_flags": [],
+  "content_gaps": [
+    "[CONTENT GAP: Exact amplitude threshold value used in tutorial not specified in source text]",
+    "[CONTENT GAP: Minimum duration threshold for button bounce rejection not specified in source]",
+    "[CONTENT GAP: Multiple tutorial images (delays_sketch_small.gif, delays_evaluate.gif, etc.) not extractable from raw source]"
+  ]
+}

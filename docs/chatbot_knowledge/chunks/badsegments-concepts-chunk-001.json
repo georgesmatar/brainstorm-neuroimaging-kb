@@ -1,0 +1,16 @@
+{
+  "chunk_id": "badsegments-concepts-chunk-001",
+  "title": "Bad Segments > Manual and Automatic Detection",
+  "content": "Mark bad time segments before any analysis: Artifacts > Detect other artifacts for automatic detection. Parameters: sensitivity 3 (range 1-5), low band 1-7 Hz (saccade/movement), high band 40-240 Hz (muscle/sensor). Detection time resolution: 1 second. Run AFTER cardiac and eye blink SSP cleaning. In epilepsy, the 40-240 Hz band overlaps HFOs — manual verification required before rejecting to avoid discarding true epileptic markers.",
+  "source_tutorial": 14,
+  "tutorial_slug": "badsegments",
+  "source_file": "docs/processed/tutorial-badsegments-concepts.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/BadSegments",
+  "citation": "Brainstorm Tutorial 14 — Bad Segments (https://neuroimage.usc.edu/brainstorm/Tutorials/BadSegments)",
+  "difficulty": "intermediate",
+  "tags": ["brainstorm", "eeg", "meg", "artifact", "preprocessing", "epilepsy"],
+  "chunk_type": "procedure",
+  "cross_references": ["tutorial-13-artifactsssp"],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

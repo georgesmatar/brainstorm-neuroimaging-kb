@@ -1,0 +1,16 @@
+{
+  "chunk_id": "artifactsdetect-concepts-chunk-002",
+  "title": "Artifact Detection > Custom Threshold Detection",
+  "content": "Custom threshold-based detection: band-pass filter then z-score threshold. EOG type: 1.5-15 Hz, threshold 2*std. ECG type: 10-40 Hz, threshold 4*std, min inter-event 500 ms. Too-low threshold produces false positives; too-high misses detections. Classify events by shape (waveform correlation > 0.8) to isolate clean exemplars for SSP training. Categories with fewer than 5 events are auto-deleted. Detect custom events for non-standard artifact types including muscle bursts.",
+  "source_tutorial": 12,
+  "tutorial_slug": "artifactsdetect",
+  "source_file": "docs/processed/tutorial-artifactsdetect-concepts.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/ArtifactsDetect",
+  "citation": "Brainstorm Tutorial 12 — Artifact Detection (https://neuroimage.usc.edu/brainstorm/Tutorials/ArtifactsDetect)",
+  "difficulty": "intermediate",
+  "tags": ["brainstorm", "eeg", "meg", "artifact", "filter", "math"],
+  "chunk_type": "procedure",
+  "cross_references": [],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

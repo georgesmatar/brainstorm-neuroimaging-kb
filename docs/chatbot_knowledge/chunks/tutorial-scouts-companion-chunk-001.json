@@ -1,0 +1,16 @@
+{
+  "chunk_id": "tutorial-scouts-companion-001",
+  "title": "Scouts Companion > PCA Aggregation and Sign Flip",
+  "content": "Scout PCA aggregation: extract first principal component across N_vertices source time series. PC1 explains maximum shared variance. Sign ambiguity: PC1 and -PC1 both valid — Brainstorm applies sign flip to align all vertices to the same orientation polarity before aggregation. Without sign flip, positive and negative activations cancel: scout mean = 0 despite real activity. PCA preferred over mean for scouts with mixed source orientations (e.g., gyral crowns and sulcal walls).",
+  "source_tutorial": 23,
+  "tutorial_slug": "scouts",
+  "source_file": "docs/summaries/tutorial-23-scouts-companion.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/Scouts",
+  "citation": "Brainstorm Tutorial 23 — Scouts (https://neuroimage.usc.edu/brainstorm/Tutorials/Scouts)",
+  "difficulty": "advanced",
+  "tags": ["brainstorm", "source-localization", "connectivity", "math", "anatomy"],
+  "chunk_type": "concept",
+  "cross_references": ["tutorial-22-sourceestimation", "tutorial-24-timefrequency"],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

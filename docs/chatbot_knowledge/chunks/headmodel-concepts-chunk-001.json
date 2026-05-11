@@ -1,0 +1,16 @@
+{
+  "chunk_id": "headmodel-concepts-chunk-001",
+  "title": "Head Model > Forward Problem and Gain Matrix",
+  "content": "Forward problem: M = G * J (sensor data = gain matrix * source activity). Gain matrix G = [Nsensors x Nsources] encodes each source's contribution to each sensor via volume conduction through head tissues. Constrained orientation: 15,000 dipoles (one per vertex, normal to cortex). Unconstrained: 45,000 dipoles (three per vertex). Gain matrix column order: [p1_x, p1_y, p1_z, p2_x, p2_y, ...]. Forward model accuracy determines spatial precision of source localization.",
+  "source_tutorial": 20,
+  "tutorial_slug": "headmodel",
+  "source_file": "docs/processed/tutorial-headmodel-concepts.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/HeadModel",
+  "citation": "Brainstorm Tutorial 20 — Head Model (https://neuroimage.usc.edu/brainstorm/Tutorials/HeadModel)",
+  "difficulty": "advanced",
+  "tags": ["brainstorm", "head-model", "source-localization", "math", "meg", "eeg"],
+  "chunk_type": "concept",
+  "cross_references": ["tutorial-21-noisecovariance", "tutorial-22-sourceestimation"],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

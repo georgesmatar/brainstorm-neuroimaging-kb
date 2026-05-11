@@ -1,0 +1,16 @@
+{
+  "chunk_id": "pipelineeditor-guide-chunk-001",
+  "title": "Pipeline Editor Guide > Building Reproducible Pipelines",
+  "content": "Tutorial 9 guide: Drag files to Process1, click Run. Add processes in correct order (preprocessing operators are non-commutative). Save pipeline to .mat before generating script. Use Filter search to include/exclude files by name. Tag output files (File > Add tag) to distinguish runs with different parameters. Check Report viewer for every run. Advanced database search: [searchFor EQUALITY NOT 'value'] syntax for scripted file selection.",
+  "source_tutorial": 9,
+  "tutorial_slug": "pipelineeditor",
+  "source_file": "docs/labs/reduced-tutorial/tutorial-09-pipelineeditor-guide.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/PipelineEditor",
+  "citation": "Brainstorm Tutorial 9 — Pipeline Editor (https://neuroimage.usc.edu/brainstorm/Tutorials/PipelineEditor)",
+  "difficulty": "beginner",
+  "tags": ["brainstorm", "pipeline", "scripting"],
+  "chunk_type": "procedure",
+  "cross_references": [],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

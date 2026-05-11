@@ -1,0 +1,16 @@
+{
+  "chunk_id": "tutorial-importanatomy-companion-003",
+  "title": "Import Anatomy Companion > MNI Normalization and Template Error",
+  "content": "MNI152 is centered at the anterior commissure — standard space for reporting source coords. Template vs. individual anatomy introduces ~10-20 mm EEG source localization error [APPROX]. MNI152 and Talairach are different systems; coordinate conversion introduces approximation error near cerebellum and subcortex. For SEEG: native contact coords → individual MRI → MNI nonlinear warp; template anatomy produces anatomically meaningless labels.",
+  "source_tutorial": 2,
+  "tutorial_slug": "importanatomy",
+  "source_file": "docs/summaries/tutorial-02-importanatomy-companion.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/ImportAnatomy",
+  "citation": "Brainstorm Tutorial 2 — Import the Subject Anatomy (https://neuroimage.usc.edu/brainstorm/Tutorials/ImportAnatomy)",
+  "difficulty": "beginner",
+  "tags": ["brainstorm", "mri", "anatomy", "source-localization", "seeg"],
+  "chunk_type": "concept",
+  "cross_references": ["tutorial-22-sourceestimation"],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

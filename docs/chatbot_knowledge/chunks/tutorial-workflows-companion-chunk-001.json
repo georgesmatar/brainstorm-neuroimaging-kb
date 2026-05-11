@@ -1,0 +1,16 @@
+{
+  "chunk_id": "tutorial-workflows-companion-001",
+  "title": "Workflows Companion > Null Hypothesis Formulation by Analysis Level",
+  "content": "Test 1 (signed difference): H0: A=B. T=(mean(A)-mean(B))/SE(A-B). Valid when sign is physiologically meaningful: sensor voltage, constrained source, dSPM. Test 2 (power difference): H0: power(A)=power(B). Use absolute value or square before averaging. Required for: unconstrained source maps, TF power, rectified source amplitude. Mismatching test to data type produces false negatives (real effects missed) or false positives (noise amplified).",
+  "source_tutorial": 27,
+  "tutorial_slug": "workflows",
+  "source_file": "docs/summaries/tutorial-27-workflows-companion.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/Workflows",
+  "citation": "Brainstorm Tutorial 27 — Workflows (https://neuroimage.usc.edu/brainstorm/Tutorials/Workflows)",
+  "difficulty": "advanced",
+  "tags": ["brainstorm", "statistics", "pipeline", "source-localization", "math"],
+  "chunk_type": "concept",
+  "cross_references": ["tutorial-25-difference", "tutorial-26-statistics"],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

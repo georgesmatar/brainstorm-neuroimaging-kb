@@ -1,0 +1,16 @@
+{
+  "chunk_id": "badchannels-concepts-chunk-001",
+  "title": "Bad Channels > Identification and Marking",
+  "content": "Identify bad channels via PSD analysis, visual time series inspection, and 2D topography comparison. Right-click selected channels > Channels > Mark selected as bad (or press Delete). ChannelFlag: 1 = good, -1 = bad. Bad channels are excluded from all analyses but data is not deleted. Topographic interpolation for display is visual only — data not reconstructed for analysis. Must mark bad SEEG contacts near seizure onset zone to prevent spurious connectivity signatures.",
+  "source_tutorial": 11,
+  "tutorial_slug": "badchannels",
+  "source_file": "docs/processed/tutorial-badchannels-concepts.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/BadChannels",
+  "citation": "Brainstorm Tutorial 11 — Bad Channels (https://neuroimage.usc.edu/brainstorm/Tutorials/BadChannels)",
+  "difficulty": "intermediate",
+  "tags": ["brainstorm", "eeg", "meg", "seeg", "artifact", "preprocessing"],
+  "chunk_type": "procedure",
+  "cross_references": [],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

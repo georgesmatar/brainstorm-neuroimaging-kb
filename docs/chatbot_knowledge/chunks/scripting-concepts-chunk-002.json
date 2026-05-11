@@ -1,0 +1,16 @@
+{
+  "chunk_id": "scripting-concepts-chunk-002",
+  "title": "Scripting > Startup Modes and Database API",
+  "content": "Startup modes: brainstorm (GUI), brainstorm nogui (silent batch), brainstorm server (HPC headless), brainstorm script.m (execute and quit). Database API: bst_get('ProtocolInfo'), bst_get('Study', iStudy), bst_get('Subject', SubjectName). Naming conventions: s=structures (sFiles), i=indices (iStudy), n=counts (nTrials), h=handles. sFiles FileType: 'raw'|'data'|'results'|'timefreq'|'matrix'. Tag output files after processing to prevent re-processing wrong files.",
+  "source_tutorial": 28,
+  "tutorial_slug": "scripting",
+  "source_file": "docs/processed/tutorial-scripting-concepts.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/Scripting",
+  "citation": "Brainstorm Tutorial 28 — Scripting (https://neuroimage.usc.edu/brainstorm/Tutorials/Scripting)",
+  "difficulty": "advanced",
+  "tags": ["brainstorm", "scripting", "matlab", "pipeline"],
+  "chunk_type": "concept",
+  "cross_references": [],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

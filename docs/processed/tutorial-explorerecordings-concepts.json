@@ -1,0 +1,231 @@
+{
+  "tutorial_number": 17,
+  "slug": "explorerecordings",
+  "title": "Visual exploration of Brainstorm Recordings",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/ExploreRecordings",
+  "extracted_at": "2026-05-04T00:00:00",
+  "medical_disclaimer": "This content is for research and education only. No output constitutes medical advice.",
+  "extraction_quality": "full",
+  "prerequisites": [
+    "Tutorial 15: Epoching",
+    "Tutorial 16: Averaging",
+    "Brainstorm database with at least one averaged EEG/MEG recording",
+    "Basic familiarity with Brainstorm GUI"
+  ],
+  "steps": [
+    {
+      "step_number": 1,
+      "step_title": "Display 2D/3D Sensor Topography",
+      "ten_dimensions": {
+        "what": "Render sensor amplitude values as a spatial color map on 2D or 3D sensor-cap representations at a given time point.",
+        "why": "Provides spatial context for the distribution of magnetic fields or electric potentials across the sensor array, revealing dipole geometry at a glance.",
+        "input_requirements": "An averaged or epoched EEG/MEG recording file open in the Brainstorm database.",
+        "output_produced": "Interactive 3D sensor cap, 2D sensor cap, or 2D disc figure in the Brainstorm viewer.",
+        "key_parameters": [
+          "Display mode: 3D sensor cap | 2D sensor cap | 2D disc",
+          "Contour lines: 0-20",
+          "Sensor markers/labels: Ctrl+E"
+        ],
+        "common_mistakes": "Choosing 2D disc introduces geometric distortion; interpreting spatial amplitude without accounting for colormap scaling can be misleading.",
+        "clinical_relevance": "Topographic maps reveal the spatial signature of epileptiform discharges or evoked responses used in pre-surgical planning.",
+        "mathematical_basis": "Sensor values are interpolated across a surface mesh; colors are mapped via a colormap (affine mapping from scalar amplitude to RGB). Magnetic interpolation uses the inverse/forward problem to reconstruct fields on a virtual magnetometer surface.",
+        "limitations": "Sensor-level topography reflects a mixture of source contributions; spatial resolution is limited by sensor density and inter-sensor distance.",
+        "related_concepts": ["colormap", "sensor topography", "2D layout", "magnetic interpolation", "dipole"]
+      },
+      "parameters": [
+        {"name": "Contour lines", "value": "0", "range": "0-20", "notes": "Number of iso-amplitude contour lines overlaid on the topographic map"},
+        {"name": "Display mode", "value": "3D sensor cap", "range": "3D sensor cap | 2D sensor cap | 2D disc", "notes": "Geometric representation of sensor positions"}
+      ]
+    },
+    {
+      "step_number": 2,
+      "step_title": "Use Magnetic Interpolation",
+      "ten_dimensions": {
+        "what": "Re-interpolate MEG recorded fields onto a high-resolution virtual magnetometer surface using the inverse and forward problems for smoother display.",
+        "why": "Raw sensor spacing produces jagged topographies; interpolated fields more accurately represent the underlying electromagnetic field distribution.",
+        "input_requirements": "MEG recording on an Elekta-Neuromag or compatible system with planar gradiometers or magnetometers.",
+        "output_produced": "Smoothed topographic figure representing reconstructed magnetic field on a virtual high-resolution surface.",
+        "key_parameters": [
+          "Interpolation method: magnetic (default) vs spatial"
+        ],
+        "common_mistakes": "Confusing the interpolated field display with actual sensor values; on non-Neuromag systems results may differ [UNCERTAIN: system-specific behavior].",
+        "clinical_relevance": "Smoother maps aid visual identification of field extrema corresponding to epileptogenic or responsive sources.",
+        "mathematical_basis": "Inverse problem estimates a source configuration from sensors; forward problem re-computes the field on a denser virtual sensor array.",
+        "limitations": "Adds computational assumptions; spatial interpolation alternative avoids those assumptions but may produce less smooth results.",
+        "related_concepts": ["inverse problem", "forward problem", "sensor topography", "MEG gradiometer", "magnetometer"]
+      },
+      "parameters": []
+    },
+    {
+      "step_number": 3,
+      "step_title": "Use 2D Layout View",
+      "ten_dimensions": {
+        "what": "Display each sensor's time series at its spatial location in a single figure, combining spatial and temporal information.",
+        "why": "Enables simultaneous inspection of topographic patterns and waveform morphology without switching between views.",
+        "input_requirements": "EEG/MEG recording file; channel locations registered.",
+        "output_produced": "A 2D grid of mini time-series traces positioned at actual sensor locations.",
+        "key_parameters": [
+          "Zoom: Ctrl+mouse wheel or Shift+mouse wheel",
+          "Time cursor: vertical gray line",
+          "Zero line: horizontal gray line"
+        ],
+        "common_mistakes": "Overlapping traces when many sensors are used at low zoom; not using multi-file comparison feature when comparing conditions.",
+        "clinical_relevance": "Directly shows propagation patterns of interictal spikes or evoked responses across the scalp array.",
+        "mathematical_basis": "N/A — UI configuration step; each trace is a direct amplitude-vs-time plot.",
+        "limitations": "Cluttered with high-density arrays (256+ channels); does not reduce source ambiguity.",
+        "related_concepts": ["sensor topography", "time series", "evoked response", "2D sensor cap"]
+      },
+      "parameters": [
+        {"name": "Zoom level", "value": "default", "range": "controlled by Ctrl+mouse wheel", "notes": "Scales the amplitude and time axis of individual traces"}
+      ]
+    },
+    {
+      "step_number": 4,
+      "step_title": "Time Selection and Export",
+      "ten_dimensions": {
+        "what": "Click and drag to select a time window on a time series figure, then export or average the selected segment.",
+        "why": "Allows targeted extraction of a specific time window for further analysis, database storage, or external processing.",
+        "input_requirements": "Any open time-series figure with a continuous or epoched recording.",
+        "output_produced": "A new database file (averaged or extracted), a user file, or a MATLAB workspace variable.",
+        "key_parameters": [
+          "Selection start/end: manual entry in ms",
+          "Options: Average time | Export to database | Export to file | Export to Matlab"
+        ],
+        "common_mistakes": "Exporting to file rather than database when intending to continue analysis within Brainstorm; setting selection bounds imprecisely.",
+        "clinical_relevance": "Useful for isolating specific components (e.g., N200, P300) or ictal onset windows for quantitative analysis.",
+        "mathematical_basis": "Temporal averaging: mean of amplitude values across samples within the selected window.",
+        "limitations": "Averaging over long or heterogeneous windows may obscure transient components.",
+        "related_concepts": ["epoching", "averaging", "time window", "export"]
+      },
+      "parameters": [
+        {"name": "Selection start", "value": "user-defined", "range": "within file time range (ms)", "notes": "Beginning of time selection window"},
+        {"name": "Selection end", "value": "user-defined", "range": "within file time range (ms)", "notes": "End of time selection window"}
+      ]
+    },
+    {
+      "step_number": 5,
+      "step_title": "Capture Snapshots and Create Movies",
+      "ten_dimensions": {
+        "what": "Save figures as static images, contact sheets, or AVI movies showing the temporal evolution of topographic maps.",
+        "why": "Essential for documentation, publication, presentations, and sharing analysis results.",
+        "input_requirements": "One or more open Brainstorm figures; for movies, figure must remain visible during rendering.",
+        "output_produced": "Image files (multiple formats), AVI movies, or Matlab figure copies.",
+        "key_parameters": [
+          "Movie type: horizontal rotation | vertical rotation | time evolution",
+          "Contact sheet: multiple time frames in one large image",
+          "Keyboard shortcut: Ctrl+I (save as image), Ctrl+J (open as image)"
+        ],
+        "common_mistakes": "Figures resized improperly before movie creation yielding unexpected dimensions; colorbar not hidden for clean contact sheets; not keeping figure visible during rendering.",
+        "clinical_relevance": "Indirect — used for reporting and publication of neuroimaging findings.",
+        "mathematical_basis": "N/A — UI export step.",
+        "limitations": "Movie resolution depends on screen figure size; no vector-format export for movies.",
+        "related_concepts": ["contact sheet", "visualization", "export", "AVI"]
+      },
+      "parameters": [
+        {"name": "Movie format", "value": ".avi", "range": ".avi only [UNCERTAIN: other formats available in newer versions]", "notes": "Output video format for time-evolution movies"}
+      ]
+    },
+    {
+      "step_number": 6,
+      "step_title": "Edit Figures with Matlab Tools",
+      "ten_dimensions": {
+        "what": "Access MATLAB's native plot-editing toolbar within a Brainstorm figure to modify graphic properties.",
+        "why": "Allows fine-grained visual adjustments (axis labels, font sizes, colors) beyond Brainstorm's default options.",
+        "input_requirements": "Any open Brainstorm figure.",
+        "output_produced": "Modified figure; changes visible in the current figure only.",
+        "key_parameters": [
+          "Matlab controls: standard MATLAB figure controls",
+          "Plot edit toolbar: graphical property editor",
+          "Edit plot button: toggles MATLAB editing mode"
+        ],
+        "common_mistakes": "Forgetting to unselect 'Edit plot' mode before attempting Brainstorm-specific interactions (panning, time cursor movement).",
+        "clinical_relevance": "Indirect — improves presentation quality of research outputs.",
+        "mathematical_basis": "N/A — UI configuration step.",
+        "limitations": "MATLAB editing mode disables Brainstorm-specific mouse callbacks until deselected.",
+        "related_concepts": ["visualization", "MATLAB", "figure export"]
+      },
+      "parameters": []
+    }
+  ],
+  "concepts": [
+    {
+      "term": "Sensor topography",
+      "definition": "A spatial map displaying amplitude values of EEG or MEG sensors as colors at their physical or projected positions.",
+      "category": "visualization"
+    },
+    {
+      "term": "2D Layout",
+      "definition": "A Brainstorm figure type that places each sensor's time-series trace at its spatial location, combining spatial and temporal information.",
+      "category": "visualization"
+    },
+    {
+      "term": "Magnetic interpolation",
+      "definition": "A Brainstorm method that uses the inverse and forward problems to reconstruct MEG fields on a high-resolution virtual magnetometer surface for smoother display.",
+      "category": "algorithm"
+    },
+    {
+      "term": "Contact sheet",
+      "definition": "A large composite image containing many time frames of the same figure, used for summarizing temporal dynamics.",
+      "category": "visualization"
+    },
+    {
+      "term": "SSP projector",
+      "definition": "A Signal Space Projection operator that removes a specific topographic component (e.g., an artifact) from recordings by projecting data onto the subspace orthogonal to it.",
+      "category": "algorithm"
+    },
+    {
+      "term": "2D disc",
+      "definition": "A Brainstorm sensor display mode where sensors are projected onto a sphere and displayed as a flat disc, which can introduce geometric distortion.",
+      "category": "visualization"
+    }
+  ],
+  "parameters": [
+    {"name": "Contour lines", "value": "0", "range": "0-20", "notes": "Iso-amplitude lines on topographic maps"},
+    {"name": "Display mode", "value": "3D sensor cap", "range": "3D sensor cap | 2D sensor cap | 2D disc", "notes": "Sensor position representation"},
+    {"name": "Movie format", "value": ".avi", "range": ".avi", "notes": "Output video format"}
+  ],
+  "file_formats": [".avi", ".mat", ".fig", "image formats (PNG, JPEG, etc.) [UNCERTAIN: exact list not specified in source]"],
+  "menu_paths": [
+    "Right-click on file > MEG > 3D sensor cap",
+    "Right-click on file > MEG > 2D sensor cap",
+    "Right-click on file > MEG > 2D disc",
+    "Right-click > Channels > Display sensors/labels",
+    "Right-click > Contour lines > [0-20]",
+    "Right-click > Snapshot > Save as image",
+    "Right-click > Snapshot > Open as image",
+    "Right-click > Snapshot > Open as figure",
+    "Right-click > Snapshot > Contact sheet and movies",
+    "Right-click > Snapshot > Export to database",
+    "Right-click > Snapshot > Export to file",
+    "Right-click > Snapshot > Export to Matlab",
+    "Right-click > Snapshot > Save as SSP projector",
+    "File > Edit preferences > Software (OpenGL fallback)"
+  ],
+  "clinical_connections": [
+    "Topographic maps can reveal spatial signatures of epileptiform discharges.",
+    "Time selection allows isolation of ictal or interictal windows for quantitative analysis.",
+    "SSP projector creation from topography enables artifact removal workflows relevant to clinical EEG."
+  ],
+  "mathematical_concepts": [
+    "Affine mapping of scalar amplitude to colormap RGB values",
+    "Inverse and forward electromagnetic problem for magnetic interpolation",
+    "Temporal averaging over a selected time window"
+  ],
+  "concept_connections": [
+    {"from": "sensor topography", "to": "colormap", "relationship": "requires"},
+    {"from": "magnetic interpolation", "to": "forward problem", "relationship": "uses"},
+    {"from": "magnetic interpolation", "to": "inverse problem", "relationship": "uses"},
+    {"from": "2D Layout", "to": "sensor topography", "relationship": "is_a_type_of"},
+    {"from": "time selection", "to": "epoching", "relationship": "enables"},
+    {"from": "SSP projector", "to": "artifact removal", "relationship": "enables"}
+  ],
+  "uncertainty_flags": [
+    "[UNCERTAIN: exact list of image export formats not specified in source]",
+    "[UNCERTAIN: system-specific magnetic interpolation behavior on non-Neuromag systems]",
+    "[UNCERTAIN: whether newer Brainstorm versions support additional movie formats beyond .avi]"
+  ],
+  "content_gaps": [
+    "[CONTENT GAP: No description of Display as Image mode beyond a one-line mention]",
+    "[CONTENT GAP: OpenGL troubleshooting steps beyond listed workarounds not detailed]"
+  ]
+}

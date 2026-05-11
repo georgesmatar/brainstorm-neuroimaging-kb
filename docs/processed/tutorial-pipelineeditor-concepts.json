@@ -1,0 +1,284 @@
+{
+  "tutorial_number": 9,
+  "slug": "pipelineeditor",
+  "title": "Select files and run processes",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/PipelineEditor",
+  "medical_disclaimer": "This content is for research and education only. No output constitutes medical advice.",
+  "extraction_quality": "partial",
+  "prerequisites": [
+    "Tutorial 1: CreateProtocol",
+    "Tutorial 4: ChannelFile",
+    "Tutorial 5: ReviewRaw",
+    "Familiarity with Brainstorm database explorer"
+  ],
+  "steps": [
+    {
+      "step_number": 1,
+      "step_title": "Selecting files to process",
+      "ten_dimensions": {
+        "what": "Drag and drop files or folders from the database explorer into the Process1 tab to assemble a batch processing list.",
+        "why": "Without selecting files first, no process can be run; the file list defines the scope of any subsequent pipeline operation.",
+        "input_requirements": "Any data files in the Brainstorm database explorer (recordings, sources, time-frequency); channel files cannot be dropped here.",
+        "output_produced": "A populated Process1 file list showing total selected file count in brackets.",
+        "key_parameters": [
+          {
+            "name": "File type buttons",
+            "value": "Recordings | Sources | Time-frequency | Other",
+            "range": "Toggle buttons",
+            "notes": "Filters displayed file count by data type"
+          }
+        ],
+        "common_mistakes": "Attempting to drag channel files into Process1 (not accepted); not checking file count in brackets before running pipeline.",
+        "clinical_relevance": "Batch selection enables uniform processing of multiple patient recording sessions, critical for reproducible epilepsy research pipelines.",
+        "mathematical_basis": "N/A — UI configuration step",
+        "limitations": "Channel files cannot be added; files from different data types may require separate Process1 and Process2 runs.",
+        "related_concepts": ["Process2 tab", "Database explorer", "Pipeline editor"]
+      },
+      "parameters": []
+    },
+    {
+      "step_number": 2,
+      "step_title": "Filter by name",
+      "ten_dimensions": {
+        "what": "Use the Filter search box to include or exclude files from the selection based on name, path, or parent name patterns.",
+        "why": "Large datasets require selective processing; filtering prevents unwanted files from entering the pipeline without manual removal.",
+        "input_requirements": "Populated Process1 file list; a search string or pattern.",
+        "output_produced": "Reduced or targeted file selection matching filter criteria.",
+        "key_parameters": [
+          {
+            "name": "Search target",
+            "value": "File paths | Names | Parent names",
+            "range": "Three options",
+            "notes": "Determines which file attribute is searched"
+          },
+          {
+            "name": "Mode",
+            "value": "Select | Exclude",
+            "range": "Two options",
+            "notes": "Whether matching files are included or removed"
+          },
+          {
+            "name": "Case sensitivity",
+            "value": "Case insensitive (default)",
+            "range": "Toggle",
+            "notes": "Affects string matching"
+          }
+        ],
+        "common_mistakes": "Forgetting to reset filters between pipeline runs, causing unintended file subsets.",
+        "clinical_relevance": "Indirect — enables selection of condition-specific or patient-specific recording subsets.",
+        "mathematical_basis": "N/A — UI configuration step",
+        "limitations": "Boolean mixing of AND and OR in the same filter block is not supported in the GUI search; requires advanced query syntax.",
+        "related_concepts": ["Advanced search queries", "Boolean operators", "Database search"]
+      },
+      "parameters": []
+    },
+    {
+      "step_number": 3,
+      "step_title": "Selecting and ordering processes",
+      "ten_dimensions": {
+        "what": "Click Run to open the Pipeline editor, then add, reorder, and configure processes to execute sequentially on the selected files.",
+        "why": "Processes must be applied in the correct order because the output of one step feeds the next; wrong order produces invalid results.",
+        "input_requirements": "Populated Process1 list; at least one compatible process for the current data type.",
+        "output_produced": "A configured pipeline displayed in the Pipeline editor ready for execution.",
+        "key_parameters": [],
+        "common_mistakes": "Adding processes incompatible with the current data type (they appear greyed out but may still be added inadvertently); not checking process order before running.",
+        "clinical_relevance": "Indirect — reproducible ordering of preprocessing steps is essential for multi-subject epilepsy analysis.",
+        "mathematical_basis": "N/A — UI configuration step",
+        "limitations": "Grey menu items indicate process incompatibility with selected file type; no automatic dependency checking between processes.",
+        "related_concepts": ["Process functions", "plugin architecture", "brainstorm3/toolbox/process/functions/"]
+      },
+      "parameters": []
+    },
+    {
+      "step_number": 4,
+      "step_title": "Saving and loading pipelines",
+      "ten_dimensions": {
+        "what": "Save the assembled pipeline configuration to a .mat file or load a previously saved pipeline for reuse.",
+        "why": "Saving pipelines ensures reproducibility and allows the same processing chain to be applied consistently across sessions or subjects.",
+        "input_requirements": "A configured pipeline in the Pipeline editor.",
+        "output_produced": "A .mat file containing the pipeline definition, or a reloaded pipeline configuration.",
+        "key_parameters": [
+          {
+            "name": "Save format",
+            "value": ".mat",
+            "range": "N/A",
+            "notes": "Brainstorm pipeline save format; also supports export to .m Matlab script"
+          }
+        ],
+        "common_mistakes": "Generating a Matlab script before saving the pipeline — scripts cannot be reloaded into the pipeline editor.",
+        "clinical_relevance": "Indirect — standardized pipelines enable inter-site reproducibility in multi-center epilepsy studies.",
+        "mathematical_basis": "N/A — UI configuration step",
+        "limitations": "Generated .m scripts are one-way exports; they cannot be reloaded into the Pipeline editor.",
+        "related_concepts": ["Automatic script generation", "Matlab scripting", "Reproducibility"]
+      },
+      "parameters": []
+    },
+    {
+      "step_number": 5,
+      "step_title": "Automatic script generation",
+      "ten_dimensions": {
+        "what": "Generate a Matlab .m script from the current pipeline that can be run from Matlab or from the pipeline editor Run button.",
+        "why": "Scripting enables fully automated batch processing without GUI interaction, required for large dataset pipelines.",
+        "input_requirements": "A fully configured pipeline with at least one process.",
+        "output_produced": "A Matlab .m script file with one block per process and input file list embedded.",
+        "key_parameters": [],
+        "common_mistakes": "Trying to reload a generated script into the pipeline editor (not supported); generating script before saving pipeline (pipeline state lost).",
+        "clinical_relevance": "Indirect — automated scripting supports reproducible cohort-level processing in epilepsy outcome research.",
+        "mathematical_basis": "N/A — UI configuration step",
+        "limitations": "Generated scripts cannot be reloaded after generation; the user must save the pipeline before generating the script.",
+        "related_concepts": ["Pipeline saving", "Scripting tutorial", "Batch processing"]
+      },
+      "parameters": []
+    },
+    {
+      "step_number": 6,
+      "step_title": "Report viewer",
+      "ten_dimensions": {
+        "what": "Open the HTML report viewer to review execution results, warnings, errors, file lists, and processing duration for a completed pipeline run.",
+        "why": "Without reviewing the report, silent errors or warnings may go unnoticed, leading to corrupted downstream results.",
+        "input_requirements": "A completed pipeline execution.",
+        "output_produced": "HTML report saved to $HOME/.brainstorm/reports/ containing execution date, duration, processes, files processed, warnings, and errors.",
+        "key_parameters": [],
+        "common_mistakes": "Not reviewing warnings in the report; skipping report review when pipeline appears to complete normally.",
+        "clinical_relevance": "Indirect — report auditing is required for quality assurance in any regulated or publishable neuroimaging study.",
+        "mathematical_basis": "N/A — UI configuration step",
+        "limitations": "[CONTENT GAP: specific warning categories not enumerated in source]",
+        "related_concepts": ["Error management", "Pipeline execution", "Quality control"]
+      },
+      "parameters": []
+    },
+    {
+      "step_number": 7,
+      "step_title": "Advanced database search",
+      "ten_dimensions": {
+        "what": "Use the magnifying glass search interface to query the Brainstorm database using structured query strings with Boolean operators.",
+        "why": "Large databases with hundreds of files require programmatic search to locate specific file subsets efficiently.",
+        "input_requirements": "An active Brainstorm protocol with files in the database.",
+        "output_produced": "A filtered view of database files matching the query, displayed in a separate tab.",
+        "key_parameters": [
+          {
+            "name": "SearchFor",
+            "value": "name | type | path | parent",
+            "range": "Four options (lowercase)",
+            "notes": "Specifies the file attribute to search"
+          },
+          {
+            "name": "Equality",
+            "value": "CONTAINS | CONTAINS_CASE | EQUALS | EQUALS_CASE",
+            "range": "Four options (uppercase)",
+            "notes": "Specifies the matching mode"
+          },
+          {
+            "name": "Boolean operators",
+            "value": "AND | OR | NOT",
+            "range": "Cannot mix AND and OR in same block",
+            "notes": "Logical operators for combining conditions"
+          }
+        ],
+        "common_mistakes": "Mixing AND and OR in the same parenthetical block (not allowed); using wrong case for SearchFor or Equality values.",
+        "clinical_relevance": "Indirect — enables systematic retrieval of condition-specific files across large multi-session epilepsy datasets.",
+        "mathematical_basis": "N/A — UI configuration step",
+        "limitations": "AND and OR cannot be mixed within the same parenthetical block; GUI has undocumented limitations [CONTENT GAP: full list of GUI limitations not captured in source].",
+        "related_concepts": ["Filter by name", "Boolean logic", "Database explorer"]
+      },
+      "parameters": []
+    },
+    {
+      "step_number": 8,
+      "step_title": "Controlling output file names with tags",
+      "ten_dimensions": {
+        "what": "Add the File > Add tag process after other processes to append a custom string tag to output file names.",
+        "why": "Without tags, multiple runs with different parameters produce identically named files that overwrite each other or cannot be distinguished.",
+        "input_requirements": "Pipeline with at least one process preceding the tag step.",
+        "output_produced": "Output files with appended tag strings in their names, enabling re-selection by tag.",
+        "key_parameters": [],
+        "common_mistakes": "Not tagging files when running the same pipeline with different parameters, causing file confusion.",
+        "clinical_relevance": "Indirect — tagging enables condition-coded file organization needed for multi-condition epilepsy analysis.",
+        "mathematical_basis": "N/A — UI configuration step",
+        "limitations": "Tags are appended to file comment strings; actual underlying file naming may differ from displayed name.",
+        "related_concepts": ["Pipeline saving", "File management", "Select files with tag"]
+      },
+      "parameters": []
+    }
+  ],
+  "concepts": [
+    {
+      "term": "Pipeline editor",
+      "definition": "Brainstorm's graphical interface for assembling, configuring, and executing ordered sequences of signal processing operations on selected files.",
+      "category": "software"
+    },
+    {
+      "term": "Process1 tab",
+      "definition": "The lower panel in Brainstorm where a single list of files is assembled for sequential processing.",
+      "category": "software"
+    },
+    {
+      "term": "Process2 tab",
+      "definition": "A variant of the process tab that accepts two separate file lists for operations requiring two inputs (e.g., comparisons).",
+      "category": "software"
+    },
+    {
+      "term": "Plugin architecture",
+      "definition": "Brainstorm's design pattern where each process is an independent Matlab function in brainstorm3/toolbox/process/functions/, automatically detected at startup.",
+      "category": "software"
+    },
+    {
+      "term": "Report viewer",
+      "definition": "The Brainstorm HTML report interface that displays execution details, warnings, and errors for a completed pipeline run.",
+      "category": "software"
+    },
+    {
+      "term": "Advanced search query",
+      "definition": "A structured text query using SearchFor, Equality, and Boolean operators to retrieve specific files from the Brainstorm database.",
+      "category": "software"
+    },
+    {
+      "term": "Edge effect (transient)",
+      "definition": "The unreliable signal segment at the start and end of a filtered time series caused by the filter's impulse response extending beyond the available data.",
+      "category": "signal"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "Search query format",
+      "value": "[searchFor EQUALITY NOT \"value\"]",
+      "range": "N/A",
+      "notes": "Square bracket syntax for advanced database search queries"
+    }
+  ],
+  "file_formats": [".mat", ".m", ".bst"],
+  "menu_paths": [
+    "File > Report viewer",
+    "File > Save snapshot",
+    "File > Send report by email",
+    "File > Add tag",
+    "File > Select files: By tag",
+    "Pipeline toolbar > Load",
+    "Pipeline toolbar > Save",
+    "Pipeline toolbar > Save as .mat matrix",
+    "Pipeline toolbar > Generate .m script",
+    "Pipeline toolbar > Delete",
+    "Pipeline toolbar > Reset options"
+  ],
+  "clinical_connections": [
+    "Reproducible batch pipelines are prerequisite for multi-subject epilepsy cohort studies.",
+    "Pipeline saving and script generation enable methodological transparency required in surgical outcome research."
+  ],
+  "mathematical_concepts": [],
+  "concept_connections": [
+    {"from": "Process1 tab", "to": "Pipeline editor", "relationship": "enables"},
+    {"from": "Pipeline editor", "to": "Automatic script generation", "relationship": "enables"},
+    {"from": "Pipeline saving", "to": "Reproducibility", "relationship": "enables"},
+    {"from": "Plugin architecture", "to": "Custom process development", "relationship": "enables"},
+    {"from": "Advanced search", "to": "Filter by name", "relationship": "is_a_type_of"}
+  ],
+  "uncertainty_flags": [
+    "[UNEXTRACTABLE: details about GUI limitations not fully captured in extraction]",
+    "[CONTENT GAP: full list of GUI search limitations not documented in source]"
+  ],
+  "content_gaps": [
+    "Exact GUI limitations for the search interface not enumerated in source.",
+    "Process2 tab usage not described in this tutorial."
+  ],
+  "extracted_at": "2026-05-04T00:00:00Z"
+}

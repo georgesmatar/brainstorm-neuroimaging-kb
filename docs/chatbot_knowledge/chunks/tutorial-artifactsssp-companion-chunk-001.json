@@ -1,0 +1,16 @@
+{
+  "chunk_id": "tutorial-artifactsssp-companion-001",
+  "title": "Artifacts SSP Companion > SVD-Based SSP Derivation",
+  "content": "SSP: Concatenate artifact-epoch sensor data A=[b_1|b_2|...|b_M] (Nsensors x M*Nsamples). SVD: A=U*S*V^T. Leading left singular vector u_1 (Nsensors x 1) = dominant artifact topography. Projector: P=I-u_1*u_1^T. Applied to data: x_clean(t)=P*x(t). Projector stored in channel file, applied non-destructively on every read. Multiple projectors: P=I-U_k*U_k^T where U_k = first k left singular vectors.",
+  "source_tutorial": 13,
+  "tutorial_slug": "artifactsssp",
+  "source_file": "docs/summaries/tutorial-13-artifactsssp-companion.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/ArtifactsSsp",
+  "citation": "Brainstorm Tutorial 13 — Artifact Cleaning with SSP (https://neuroimage.usc.edu/brainstorm/Tutorials/ArtifactsSsp)",
+  "difficulty": "intermediate",
+  "tags": ["brainstorm", "artifact", "meg", "math", "preprocessing"],
+  "chunk_type": "concept",
+  "cross_references": ["tutorial-12-artifactsdetect", "tutorial-04-channelfile"],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

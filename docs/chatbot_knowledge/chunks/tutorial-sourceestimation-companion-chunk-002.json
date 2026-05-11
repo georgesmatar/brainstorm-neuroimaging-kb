@@ -1,0 +1,16 @@
+{
+  "chunk_id": "tutorial-sourceestimation-companion-002",
+  "title": "Source Estimation Companion > dSPM and sLORETA Normalization",
+  "content": "dSPM: normalizes MNE solution by noise standard deviation at each vertex. dSPM_i = w_MN_i / sqrt([W*C_n*W^T]_{ii}). Output is dimensionless z-score-like. sLORETA: normalizes by the resolution matrix diagonal. Both reduce spatial bias of MNE toward superficial sources. dSPM preferred for event-related responses; sLORETA for steady-state. Neither converts arbitrary units to nAm — use raw MNE for amplitude-calibrated analysis.",
+  "source_tutorial": 22,
+  "tutorial_slug": "sourceestimation",
+  "source_file": "docs/summaries/tutorial-22-sourceestimation-companion.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/SourceEstimation",
+  "citation": "Brainstorm Tutorial 22 — Source Estimation (https://neuroimage.usc.edu/brainstorm/Tutorials/SourceEstimation)",
+  "difficulty": "advanced",
+  "tags": ["brainstorm", "source-localization", "math", "eeg", "meg"],
+  "chunk_type": "concept",
+  "cross_references": ["tutorial-21-noisecovariance", "tutorial-25-difference"],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

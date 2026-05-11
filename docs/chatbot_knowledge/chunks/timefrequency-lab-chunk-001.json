@@ -1,0 +1,16 @@
+{
+  "chunk_id": "timefrequency-lab-chunk-001",
+  "title": "Time-Frequency Lab > Computing and Normalizing TF Maps",
+  "content": "Lab 24 exercises: Compute TF power map using Morlet wavelet; verify timefreq_*.mat in database. Calculate edge effect duration at target frequency using FWHM_tc * fc / f / 2; confirm baseline window falls in unmasked valid zone. Apply ERS/ERD normalization; verify baseline region returns near-zero values. Compute Hilbert transform for defined frequency band; contrast output with Morlet (band-specific envelope vs full TF plane). Process single trials to preserve induced activity; compare averaged single-trial TF map to TF of trial-averaged ERP — single-trial map should show more gamma power.",
+  "source_tutorial": 24,
+  "tutorial_slug": "timefrequency",
+  "source_file": "docs/labs/exercises/tutorial-24-timefrequency-lab.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/TimeFrequency",
+  "citation": "Brainstorm Tutorial 24 — Time-Frequency (https://neuroimage.usc.edu/brainstorm/Tutorials/TimeFrequency)",
+  "difficulty": "advanced",
+  "tags": ["brainstorm", "time-frequency", "eeg", "meg", "math"],
+  "chunk_type": "procedure",
+  "cross_references": ["tutorial-25-difference"],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

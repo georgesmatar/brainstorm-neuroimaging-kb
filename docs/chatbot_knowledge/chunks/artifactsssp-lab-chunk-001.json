@@ -1,0 +1,16 @@
+{
+  "chunk_id": "artifactsssp-lab-chunk-001",
+  "title": "Artifacts SSP Lab > SSP Projector Computation and Application",
+  "content": "Lab 13 exercises: Compute cardiac SSP projectors first, then ocular (order not interchangeable — cardiac SSP affects EOG signal). Evaluate PCA component topographies and time series to distinguish artifact from brain signal — select only artifact components for rejection. Toggle projectors on/off in continuous viewer to verify artifact removal before committing to channel file. Use Generic SSP dialog to adjust frequency band and method. SSP projectors stored in Brainstorm channel file: applies to all recordings sharing that channel file. Verify cardiac and blink event markers exist before starting.",
+  "source_tutorial": 13,
+  "tutorial_slug": "artifactsssp",
+  "source_file": "docs/labs/exercises/tutorial-13-artifactsssp-lab.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/ArtifactsSsp",
+  "citation": "Brainstorm Tutorial 13 — Artifacts SSP (https://neuroimage.usc.edu/brainstorm/Tutorials/ArtifactsSsp)",
+  "difficulty": "intermediate",
+  "tags": ["brainstorm", "artifact", "meg", "preprocessing"],
+  "chunk_type": "procedure",
+  "cross_references": ["tutorial-12-artifactsdetect"],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

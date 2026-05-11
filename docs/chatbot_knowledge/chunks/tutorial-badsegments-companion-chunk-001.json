@@ -1,0 +1,16 @@
+{
+  "chunk_id": "tutorial-badsegments-companion-001",
+  "title": "Bad Segments Companion > Band-Power Thresholding Algorithm",
+  "content": "Automated bad segment detection: P(k)=(1/N)*sum x_bp(n)^2 over epoch k, where x_bp = bandpass-filtered signal. Two detection bands: 1-7 Hz (slow wave artifacts: movement, drift) and 40-240 Hz (muscle EMG, HFO-range). Threshold: reject if P(k) > Z*median(P). Risk: 40-240 Hz band overlaps epileptic HFOs — high threshold required or manual review of detections near known seizure onset regions. Research and education only. Not medical advice.",
+  "source_tutorial": 14,
+  "tutorial_slug": "badsegments",
+  "source_file": "docs/summaries/tutorial-14-badsegments-companion.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/BadSegments",
+  "citation": "Brainstorm Tutorial 14 — Additional Bad Segments (https://neuroimage.usc.edu/brainstorm/Tutorials/BadSegments)",
+  "difficulty": "intermediate",
+  "tags": ["brainstorm", "artifact", "meg", "epilepsy", "preprocessing"],
+  "chunk_type": "warning",
+  "cross_references": ["tutorial-10-artifactsfilter", "tutorial-24-timefrequency"],
+  "medical_disclaimer": "Research and education only. Not medical advice.",
+  "created_at": "2026-05-09T00:00:00Z"
+}

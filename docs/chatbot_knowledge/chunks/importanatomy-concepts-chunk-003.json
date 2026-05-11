@@ -1,0 +1,16 @@
+{
+  "chunk_id": "importanatomy-concepts-chunk-003",
+  "title": "Import Anatomy > MNI Normalization",
+  "content": "Compute affine transformation mapping subject MRI to MNI ICBM152 standard space: right-click MRI > MNI normalization. Method: maff8 (affine, based on SPM12) or segment (SPM12 non-linear). 12-parameter affine transformation via SPM12 unified segmentation (Ashburner & Friston 2005). MNI coordinates allow reporting seizure onset zone locations in standard space for comparison with published epilepsy cohorts.",
+  "source_tutorial": 2,
+  "tutorial_slug": "importanatomy",
+  "source_file": "docs/processed/tutorial-importanatomy-concepts.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/ImportAnatomy",
+  "citation": "Brainstorm Tutorial 2 — Import Anatomy (https://neuroimage.usc.edu/brainstorm/Tutorials/ImportAnatomy)",
+  "difficulty": "beginner",
+  "tags": ["brainstorm", "mri", "anatomy", "math"],
+  "chunk_type": "concept",
+  "cross_references": [],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

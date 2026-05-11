@@ -1,0 +1,16 @@
+{
+  "chunk_id": "tutorial-headmodel-companion-002",
+  "title": "Head Model Companion > Method Selection: BEM vs. Sphere vs. FEM",
+  "content": "Overlapping spheres: fast, no individual anatomy needed, poor for EEG (skull conductivity ignored). Single sphere: MEG only, fastest. 3-shell BEM: accurate for EEG, requires FreeSurfer surfaces, ~5-15 min compute. FEM: most accurate (tissue conductivity tensors), requires high-resolution MRI segmentation, hours. For SEEG: BEM with individual anatomy mandatory. Template anatomy with any method introduces ~10-20 mm source error for EEG.",
+  "source_tutorial": 20,
+  "tutorial_slug": "headmodel",
+  "source_file": "docs/summaries/tutorial-20-headmodel-companion.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/HeadModel",
+  "citation": "Brainstorm Tutorial 20 — Head Model (https://neuroimage.usc.edu/brainstorm/Tutorials/HeadModel)",
+  "difficulty": "advanced",
+  "tags": ["brainstorm", "head-model", "eeg", "seeg", "source-localization"],
+  "chunk_type": "concept",
+  "cross_references": ["tutorial-02-importanatomy", "tutorial-22-sourceestimation"],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

@@ -1,0 +1,16 @@
+{
+  "chunk_id": "tutorial-colormaps-companion-002",
+  "title": "Colormaps Companion > Jet Colormap Perceptual Nonlinearity Warning",
+  "content": "Jet colormap (rainbow) is perceptually non-uniform: green and cyan regions appear amplified relative to blue and red at equal data value steps. This creates false spatial structure in source maps and connectivity matrices. For epilepsy source imaging: apparent 'hotspots' in green-to-yellow transition bands may not correspond to genuine neural activity peaks. Use perceptually uniform colormaps (viridis, cividis, RdBu) for publication-quality figures. Research and education only.",
+  "source_tutorial": 18,
+  "tutorial_slug": "colormaps",
+  "source_file": "docs/summaries/tutorial-18-colormaps-companion.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/Colormaps",
+  "citation": "Brainstorm Tutorial 18 — Colormaps (https://neuroimage.usc.edu/brainstorm/Tutorials/Colormaps)",
+  "difficulty": "advanced",
+  "tags": ["brainstorm", "visualization", "epilepsy", "source-localization"],
+  "chunk_type": "warning",
+  "cross_references": [],
+  "medical_disclaimer": "Research and education only. Not medical advice.",
+  "created_at": "2026-05-09T00:00:00Z"
+}

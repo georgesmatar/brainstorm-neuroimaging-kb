@@ -1,0 +1,16 @@
+{
+  "chunk_id": "reviewraw-lab-chunk-001",
+  "title": "Review Raw Lab > Configuring the Raw Data Viewer",
+  "content": "Lab 5 exercises: Open raw CTF MEG via right-click > Review raw file (do not double-click). Switch contiguous epoched file to continuous display mode for reviewing cross-epoch events. Configure display: column mode, regional montage, fixed gain with DC offset removal, visualization filters (not analysis filters). Distinguish Link to Raw File node (pointer on disk) from loaded data (in memory). CTF .ds folders require the whole folder to be linked — individual files inside are not directly importable. Verify three raw links: AEF#01, AEF#02, Noise.",
+  "source_tutorial": 5,
+  "tutorial_slug": "reviewraw",
+  "source_file": "docs/labs/exercises/tutorial-05-reviewraw-lab.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/ReviewRaw",
+  "citation": "Brainstorm Tutorial 5 — Review Raw (https://neuroimage.usc.edu/brainstorm/Tutorials/ReviewRaw)",
+  "difficulty": "beginner",
+  "tags": ["brainstorm", "meg", "eeg", "preprocessing", "visualization"],
+  "chunk_type": "procedure",
+  "cross_references": [],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

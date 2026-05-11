@@ -1,0 +1,16 @@
+{
+  "chunk_id": "tutorial-importanatomy-companion-002",
+  "title": "Import Anatomy Companion > FreeSurfer Failure Near Lesions",
+  "content": "FreeSurfer recon-all frequently fails near epileptic lesions: skull stripping may mis-include FCD or heterotopia; white matter surface misplaced near dysplastic tissue. Visual inspection of all surfaces is mandatory for lesional cases before importing into Brainstorm. Template ICBM152 cannot represent abnormal anatomy by construction. Runtime: 6-12 hours per subject. Research and education only. Not medical advice.",
+  "source_tutorial": 2,
+  "tutorial_slug": "importanatomy",
+  "source_file": "docs/summaries/tutorial-02-importanatomy-companion.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/ImportAnatomy",
+  "citation": "Brainstorm Tutorial 2 — Import the Subject Anatomy (https://neuroimage.usc.edu/brainstorm/Tutorials/ImportAnatomy)",
+  "difficulty": "beginner",
+  "tags": ["brainstorm", "mri", "anatomy", "epilepsy", "seizure"],
+  "chunk_type": "warning",
+  "cross_references": ["tutorial-20-headmodel"],
+  "medical_disclaimer": "Research and education only. Not medical advice.",
+  "created_at": "2026-05-09T00:00:00Z"
+}

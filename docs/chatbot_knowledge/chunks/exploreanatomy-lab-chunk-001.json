@@ -1,0 +1,16 @@
+{
+  "chunk_id": "exploreanatomy-lab-chunk-001",
+  "title": "Explore Anatomy Lab > MRI Navigation and Surface Inspection",
+  "content": "Lab 3 exercises: Set default cortex surface (low-resolution 15002V) for downstream source modeling. Display 3D cortex and navigate T1 MRI in 2D slice and 3D orthogonal views. Identify anatomical landmarks. Retrieve SCS, MNI, and voxel coordinates for named cortical locations. Display ASEG subcortical parcellation and 3D subcortical meshes — verify correct hemispheric labeling (left/right). Complete MRI/surface registration check: CTF helmet (yellow) must align with MRI head surface (grey). Verify Cortex_15002V and Cortex_336002V entries exist in anatomy folder.",
+  "source_tutorial": 3,
+  "tutorial_slug": "exploreanatomy",
+  "source_file": "docs/labs/exercises/tutorial-03-exploreanatomy-lab.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/ExploreAnatomy",
+  "citation": "Brainstorm Tutorial 3 — Explore Anatomy (https://neuroimage.usc.edu/brainstorm/Tutorials/ExploreAnatomy)",
+  "difficulty": "beginner",
+  "tags": ["brainstorm", "mri", "anatomy", "visualization"],
+  "chunk_type": "procedure",
+  "cross_references": [],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

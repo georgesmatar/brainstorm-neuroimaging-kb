@@ -1,0 +1,438 @@
+{
+  "tutorial_number": 25,
+  "slug": "difference",
+  "title": "Tutorial 25: Difference",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/Difference",
+  "extracted_at": "2026-05-04T00:00:00",
+  "medical_disclaimer": "This content is for research and education only. No output constitutes medical advice.",
+  "extraction_quality": "partial",
+  "extraction_notes": "WebFetch returned well-structured content but may have compressed some sections. Core tutorial content appears complete. Last edited 2019-09-18 by HarryGlickman.",
+  "prerequisites": [
+    "Tutorial 22: Source Estimation",
+    "Tutorial 23: Scouts",
+    "Tutorial 24: Time-Frequency",
+    "Tutorial 16: Averaging",
+    "Tutorial 15: Epoching",
+    "Understanding of constrained vs unconstrained source models",
+    "Understanding of Z-score normalization"
+  ],
+  "key_terms": [
+    {
+      "term": "Constrained sources",
+      "definition": "Source model with one dipole orientation fixed per vertex, producing one signal per grid point.",
+      "category": "algorithm"
+    },
+    {
+      "term": "Unconstrained sources",
+      "definition": "Source model with three dipole orientations (x, y, z) per grid point, producing three signals per location.",
+      "category": "algorithm"
+    },
+    {
+      "term": "Rectified signal",
+      "definition": "A signal transformed by absolute value or norm, revealing magnitude but destroying sign/phase information.",
+      "category": "signal"
+    },
+    {
+      "term": "MMN (Mismatch Negativity)",
+      "definition": "An auditory ERP component peaking around 125ms that reflects automatic detection of deviant stimuli relative to a standard stimulus.",
+      "category": "clinical"
+    },
+    {
+      "term": "A-B difference",
+      "definition": "Simple subtraction of two condition signals; correct amplitude measure but produces ambiguous sign at source level.",
+      "category": "algorithm"
+    },
+    {
+      "term": "|A|-|B| difference",
+      "definition": "Difference of absolute values between two conditions; meaningful sign (indicates which condition has larger amplitude) but ambiguous amplitude.",
+      "category": "algorithm"
+    },
+    {
+      "term": "Norm(X-Y)",
+      "definition": "For unconstrained sources: the norm of the vector difference, sensitive to changes in both magnitude and orientation.",
+      "category": "algorithm"
+    },
+    {
+      "term": "Norm(X)-Norm(Y)",
+      "definition": "For unconstrained sources: the difference of norms, producing a signed value reflecting magnitude increases or decreases.",
+      "category": "algorithm"
+    },
+    {
+      "term": "Z-score normalization",
+      "definition": "Baseline normalization expressing signal values as standard deviations from the baseline mean, enabling cross-subject comparison.",
+      "category": "statistics"
+    },
+    {
+      "term": "Process2 tab",
+      "definition": "Brainstorm interface tab allowing two input file lists (FilesA and FilesB) for two-condition processing pipelines.",
+      "category": "software"
+    },
+    {
+      "term": "ERS/ERD",
+      "definition": "Event-Related Synchronization / Desynchronization; normalized time-frequency power changes relative to baseline.",
+      "category": "signal"
+    },
+    {
+      "term": "dSPM",
+      "definition": "Dynamic Statistical Parametric Mapping; a normalized source estimation method producing F-statistic-like maps.",
+      "category": "algorithm"
+    },
+    {
+      "term": "sLORETA",
+      "definition": "Standardized Low-Resolution Electromagnetic Tomography; a normalized source estimation method with exact zero-error localization.",
+      "category": "algorithm"
+    }
+  ],
+  "menu_paths": [
+    "File > Reload last pipeline",
+    "Difference > Difference A-B",
+    "File > Set comment",
+    "Pre-process > Band-pass filter",
+    "Standardize > Baseline normalization",
+    "File > Uniform number of files",
+    "Test > Difference of means",
+    "Right-click > Colormap > Uncheck Absolute values",
+    "Right-click > Colormap: Stat2 > Uncheck Absolute values"
+  ],
+  "file_formats": [
+    ".mat"
+  ],
+  "external_tools": [],
+  "parameters": [
+    {
+      "name": "Use absolute values",
+      "value": "checked or unchecked",
+      "range": "boolean",
+      "notes": "Controls whether |A|-|B| (checked) or A-B (unchecked) is computed in Difference process"
+    },
+    {
+      "name": "Low-pass filter cutoff",
+      "value": "40 Hz",
+      "range": "user-defined",
+      "notes": "Applied after difference computation; note that short epoch segments are not ideal for filtering below 40Hz"
+    },
+    {
+      "name": "Baseline for Z-score",
+      "value": "[-100, -1.7] ms",
+      "range": "user-defined",
+      "notes": "Pre-stimulus baseline window for Z-score normalization of difference maps"
+    },
+    {
+      "name": "Uniform number of files",
+      "value": "default (match smaller list size)",
+      "range": "integer",
+      "notes": "Uniformly samples the larger file list to match the smaller list size"
+    },
+    {
+      "name": "Average method",
+      "value": "Arithmetic average",
+      "range": "Arithmetic | Weighted",
+      "notes": "Weighted average has no importance when averaging single trials"
+    }
+  ],
+  "steps": [
+    {
+      "step_number": 1,
+      "step_title": "Understanding Sign of Signals",
+      "ten_dimensions": {
+        "what": "Determines the appropriate signal representation (raw, absolute value, or norm) before computing differences between conditions.",
+        "why": "Rectified signals (absolute value or norm) destroy frequency and phase information, making them inappropriate for time-frequency or connectivity analysis, and they misrepresent condition differences when signals oscillate around zero.",
+        "data": "MEG/EEG sensor recordings, constrained source maps (one value per vertex), or unconstrained source maps (three values per grid point).",
+        "formats": ".mat (Brainstorm data files)",
+        "math": "For constrained sources: A-B preserves sign; |A|-|B| computes difference of magnitudes. For unconstrained: Norm(X-Y) = sqrt((Ax-Bx)^2+(Ay-By)^2+(Az-Bz)^2); Norm(X)-Norm(Y) = sqrt(Ax^2+Ay^2+Az^2) - sqrt(Bx^2+By^2+Bz^2).",
+        "failures": "Applying absolute value to sensor data is a critical error. Rectifying before difference computation will hide real condition differences where signals have opposite signs.",
+        "verify": "User understands which measure to apply before running any pipeline; no direct visual verification at this conceptual step.",
+        "epilepsy": "Critical for epilepsy interictal/ictal comparisons: applying absolute value to sensor or source data before differencing would mask lateralization effects and polarity-dependent phenomena.",
+        "connectivity": "Indirect — rectified signals cannot be used for connectivity analysis because phase information is destroyed.",
+        "pipeline": "Foundational decision point: determines all downstream difference and statistical computations in any epilepsy network characterization pipeline."
+      },
+      "parameters": []
+    },
+    {
+      "step_number": 2,
+      "step_title": "MEG/EEG Sensor Difference",
+      "ten_dimensions": {
+        "what": "Computes the difference between two conditions at sensor level, emphasizing that A-B must be used rather than |A|-|B|.",
+        "why": "The sign of MEG/EEG sensor signals is physically meaningful (reflects dipole polarity); using absolute values before subtraction obscures the true amplitude distance between conditions.",
+        "data": "Averaged MEG or EEG sensor recordings for two conditions A and B.",
+        "formats": ".mat (Brainstorm recordings)",
+        "math": "(A-B) correctly represents amplitude distance. |A|-|B| at 175ms can equal zero even when A and B are maximally different (at a signal zero-crossing).",
+        "failures": "Using |A|-|B| instead of A-B at sensor level is explicitly stated as wrong: 'Never use an absolute value on sensor data.'",
+        "verify": "Plot both A-B and |A|-|B|; at times where the conditions differ most (e.g., 175ms in auditory oddball), A-B shows a peak while |A|-|B| shows zero.",
+        "epilepsy": "Relevant for ictal/interictal comparison at sensor level; incorrect rectification would fail to detect asymmetric epileptic discharges.",
+        "connectivity": "Indirect — sensor-level difference is a prerequisite for sensor-space connectivity contrasts.",
+        "pipeline": "First quantitative step for condition comparison; feeds into sensor-level statistical tests."
+      },
+      "parameters": []
+    },
+    {
+      "step_number": 3,
+      "step_title": "Constrained Source Difference",
+      "ten_dimensions": {
+        "what": "Computes A-B or |A|-|B| on constrained source maps, with explicit guidance on which measure to use for different scientific questions.",
+        "why": "Source-level differences enable spatial localization of condition effects, but sign ambiguity at the source level requires careful choice of difference measure.",
+        "data": "Constrained source maps (one current density value per cortical vertex) for conditions A and B.",
+        "formats": ".mat (Brainstorm results files)",
+        "math": "A-B: correct amplitude, ambiguous sign (orientation-dependent). |A|-|B|: meaningful sign (indicates which condition has larger magnitude), but insensitive to polarity and latency changes. |A|^2-|B|^2: difference of power, common for statistics.",
+        "failures": "Interpreting the sign of A-B as indicating which condition is stronger is incorrect. Using |A|-|B| when conditions may have opposite polarities will produce misleading results.",
+        "verify": "At 175ms in auditory oddball example, A-B shows a peak where |A|-|B| shows zero, confirming the measures capture different aspects of the condition difference.",
+        "epilepsy": "For localizing epileptogenic zones: A-B detects where and when ictal vs. interictal activity differs; |A|-|B| indicates which state has greater power at each location.",
+        "connectivity": "Indirect — constrained source differences can feed into connectivity contrast analyses.",
+        "pipeline": "Core computation in single-subject source-level analysis; output feeds into group averaging or statistical testing."
+      },
+      "parameters": []
+    },
+    {
+      "step_number": 4,
+      "step_title": "Unconstrained Source Difference",
+      "ten_dimensions": {
+        "what": "Computes vector-based differences for unconstrained source models using either Norm(X-Y) or Norm(X)-Norm(Y).",
+        "why": "Unconstrained sources have three orientation components per location; a single scalar difference measure requires combining these appropriately.",
+        "data": "Unconstrained source maps with x, y, z dipole components for each grid point.",
+        "formats": ".mat (Brainstorm results files)",
+        "math": "Norm(X-Y) = sqrt((Ax-Bx)^2+(Ay-By)^2+(Az-Bz)^2): sensitive to both amplitude and orientation changes, always positive. Norm(X)-Norm(Y): signed, sensitive to amplitude changes only, insensitive to pure orientation rotation.",
+        "failures": "Confusing Norm(X-Y) with Norm(X)-Norm(Y): the first is always positive and captures orientation changes; the second is signed but misses pure rotation effects.",
+        "verify": "Norm(X-Y) maps show non-negative values everywhere; Norm(X)-Norm(Y) maps show positive and negative regions indicating which condition has larger amplitude.",
+        "epilepsy": "Relevant when source orientation is uncertain (e.g., deep sources with irregular geometry); Norm(X-Y) is more sensitive to subtle orientation shifts that may occur in seizure vs. rest.",
+        "connectivity": "Indirect — unconstrained source norms feed into envelope-based connectivity measures.",
+        "pipeline": "Used when unconstrained source models are preferred (deep sources, no normal-to-cortex constraint); relevant for SEEG-informed source modeling."
+      },
+      "parameters": []
+    },
+    {
+      "step_number": 5,
+      "step_title": "Source Normalization and Difference",
+      "ten_dimensions": {
+        "what": "Applies normalization (Z-score, dSPM, sLORETA) to source maps and then computes differences, with explicit rules to avoid rectification during normalization.",
+        "why": "Normalization brings different subjects or sessions to the same value range; but if signals are rectified before normalization, the resulting Z-scores are biased and cannot be meaningfully subtracted.",
+        "data": "Constrained or unconstrained source maps requiring cross-subject comparability.",
+        "formats": ".mat",
+        "math": "Valid: Zscore(A)-Zscore(B) (constrained, ambiguous sign). Valid: norm(Zscore(A)-Zscore(B)) (unconstrained). Invalid: Zscore(abs(A)) or Zscore(norm(A)) — these bias the normalization baseline.",
+        "failures": "Computing Z-score of absolute values (Z-score(abs(sources))) inflates Z-scores and is explicitly listed as an error to avoid.",
+        "verify": "Normalized difference maps display values in standard deviation units; baseline period should average near zero.",
+        "epilepsy": "Group-level normalization is essential for comparing epilepsy patients vs. controls or pre-surgical vs. post-surgical states across subjects.",
+        "connectivity": "Indirect — normalized source maps are prerequisites for group-level connectivity analyses.",
+        "pipeline": "Normalization step is mandatory before multi-subject averaging or group-level statistics in surgery outcome prediction pipelines."
+      },
+      "parameters": [
+        {
+          "name": "Normalization method",
+          "value": "Z-score",
+          "range": "Z-score | dSPM | sLORETA | MNp",
+          "notes": "All methods valid; apply to non-rectified signals only"
+        },
+        {
+          "name": "Baseline window",
+          "value": "[-100, -1.7] ms",
+          "range": "user-defined pre-stimulus window",
+          "notes": "Used as reference for Z-score computation"
+        }
+      ]
+    },
+    {
+      "step_number": 6,
+      "step_title": "Computing Absolute Difference (|A|-|B|) in Brainstorm",
+      "ten_dimensions": {
+        "what": "Runs the Process2 pipeline to compute |deviant|-|standard| source difference with band-pass filtering and Z-score normalization.",
+        "why": "Provides a first-pass visualization of condition effects before investing time in full statistical testing; if no effect is visible here, the analysis should be reconsidered.",
+        "data": "Non-normalized deviant and standard average source maps.",
+        "formats": ".mat",
+        "math": "Pipeline: |deviant|-|standard| → band-pass 0-40 Hz → Z-score baseline normalization. Result expressed in standard deviations from baseline.",
+        "failures": "Short epochs (as in this tutorial dataset) are not ideal for filtering below 40Hz — filtering artifacts at epoch edges can contaminate results. The tutorial explicitly warns about this.",
+        "verify": "Filtered and normalized difference map shows positive (red) regions for higher deviant activity and negative (blue) regions for higher standard activity. MMN appears at ~125ms in left temporal regions.",
+        "epilepsy": "The same pipeline structure applies to epilepsy: compute |ictal|-|interictal| to identify regions with greater seizure-related activity, then verify with statistics.",
+        "connectivity": "Indirect — absolute difference maps inform connectivity contrast hypotheses.",
+        "pipeline": "Exploratory step before formal statistics; confirms expected effects before committing to computationally expensive permutation tests."
+      },
+      "parameters": [
+        {
+          "name": "Use absolute values",
+          "value": "checked",
+          "range": "boolean",
+          "notes": "Computes |A|-|B|"
+        },
+        {
+          "name": "Band-pass filter",
+          "value": "0-40 Hz",
+          "range": "user-defined",
+          "notes": "Low-pass at 40 Hz; epochs must be long enough for reliable filtering below this cutoff"
+        },
+        {
+          "name": "Baseline normalization method",
+          "value": "Z-score",
+          "range": "Z-score | ERS/ERD | other",
+          "notes": "Normalizes relative to pre-stimulus baseline"
+        },
+        {
+          "name": "Baseline window",
+          "value": "[-100, -1.7] ms",
+          "range": "user-defined",
+          "notes": "Pre-stimulus period used as normalization reference"
+        }
+      ]
+    },
+    {
+      "step_number": 7,
+      "step_title": "Computing Relative Difference (A-B) in Brainstorm",
+      "ten_dimensions": {
+        "what": "Re-runs the pipeline with absolute values disabled to compute A-B (relative difference) for higher sensitivity condition detection.",
+        "why": "A-B shows higher contrast between conditions than |A|-|B| but the sign is orientation-dependent and cannot indicate which condition is stronger.",
+        "data": "Same non-normalized average source maps as step 6.",
+        "formats": ".mat",
+        "math": "A-B preserves signal polarity; the peak of A-B can occur exactly where |A|-|B| equals zero (zero-crossing of the signal).",
+        "failures": "Misinterpreting the sign of A-B as indicating condition direction; the sign depends on dipole orientation, not on which condition is physiologically stronger.",
+        "verify": "Relative difference map shows more spatial and temporal contrast than absolute difference. Time series of scout A1L should show a peak at the same time where absolute difference showed zero.",
+        "epilepsy": "Useful for detecting precisely when epileptic networks diverge between conditions; use alongside |A|-|B| to understand both detection sensitivity and directionality.",
+        "connectivity": "Direct — A-B without rectification is the appropriate input for connectivity contrast analyses (coherence, phase differences).",
+        "pipeline": "Most commonly used input for statistical tests between conditions in formal analysis pipelines."
+      },
+      "parameters": [
+        {
+          "name": "Use absolute values",
+          "value": "unchecked",
+          "range": "boolean",
+          "notes": "Computes A-B (relative difference)"
+        }
+      ]
+    },
+    {
+      "step_number": 8,
+      "step_title": "Difference of Means Across All Trials",
+      "ten_dimensions": {
+        "what": "Uses Process2 to compute the average of all deviant trials minus the average of all standard trials simultaneously at sensor level, with optional uniform file sampling.",
+        "why": "Computing the difference of means from individual trials (rather than averaged files) provides a more direct contrast and allows use of all available data.",
+        "data": "All deviant single-trial epochs (~80 files) and all standard single-trial epochs (~400 files) from both runs.",
+        "formats": ".mat",
+        "math": "Result = mean(FilesA) - mean(FilesB), computed simultaneously. Uniform sampling of the larger list ensures equal representation.",
+        "failures": "Averaging across runs is not fully accurate due to potential subject movement between runs; acceptable as approximation for exploratory analysis but not for formal group analysis.",
+        "verify": "Difference output shows reduction of early components (P50, P100) common to both conditions and emphasis of late differential responses (MMN, P200, P300).",
+        "epilepsy": "Directly applicable to interictal vs. ictal trial comparison when large numbers of individual epochs are available.",
+        "connectivity": "Indirect — trial-level difference of means provides cleaner input for single-trial connectivity estimates.",
+        "pipeline": "Exploratory visualization step; may replace or complement formal t-tests when sample sizes are very large."
+      },
+      "parameters": [
+        {
+          "name": "Files A",
+          "value": "all deviant trials (~80)",
+          "range": "user-defined",
+          "notes": "Left input list in Process2"
+        },
+        {
+          "name": "Files B",
+          "value": "all standard trials (~400)",
+          "range": "user-defined",
+          "notes": "Right input list in Process2; uniformly sampled to match Files A size"
+        },
+        {
+          "name": "Average method",
+          "value": "Arithmetic average",
+          "range": "Arithmetic | Weighted",
+          "notes": "Weighted average not necessary for single trials"
+        }
+      ]
+    },
+    {
+      "step_number": 9,
+      "step_title": "Time-Frequency Differences",
+      "ten_dimensions": {
+        "what": "Computes differences between time-frequency maps of two conditions, using power differences for original maps and normalized value differences for baseline-corrected maps.",
+        "why": "TF power values are always positive, eliminating the sign ambiguity present in time-domain data; this simplifies difference computation.",
+        "data": "Time-frequency decomposition maps (power spectra over time) for conditions A and B.",
+        "formats": ".mat (Brainstorm timefreq files)",
+        "math": "Original TF: power(TF(A)) - power(TF(B)); all positive values. Normalized TF (ERS/ERD or Z-score): Normalize(power(TF(A))) - Normalize(power(TF(B))); can be positive or negative.",
+        "failures": "Applying time-domain difference logic (A-B) to TF power maps is incorrect because power is always positive; only power-level differences are meaningful.",
+        "verify": "Difference map of TF power shows positive values where condition A has stronger oscillatory activity; sign is always interpretable unlike time-domain source differences.",
+        "epilepsy": "Essential for comparing ictal vs. interictal oscillatory patterns (e.g., high-frequency oscillations, gamma band); TF power differences directly indicate frequency-specific activity changes.",
+        "connectivity": "Direct — TF power differences are a key input for frequency-specific connectivity contrasts (e.g., gamma coherence in seizure vs. rest).",
+        "pipeline": "Standard step in frequency-domain epilepsy biomarker pipelines; feeds into high-gamma power difference maps for surgical planning research."
+      },
+      "parameters": []
+    }
+  ],
+  "concepts": [
+    {
+      "name": "Sign ambiguity in source maps",
+      "definition": "The orientation of reconstructed dipoles depends on cortical folding, making the sign of current density maps subject-specific and not directly comparable across subjects without rectification.",
+      "category": "algorithm"
+    },
+    {
+      "name": "Polarity vs. magnitude distinction",
+      "definition": "A-B captures polarity-sensitive differences (correct amplitude, ambiguous sign direction); |A|-|B| captures magnitude differences (meaningful sign, insensitive to polarity changes).",
+      "category": "algorithm"
+    },
+    {
+      "name": "On-the-fly absolute value display",
+      "definition": "Brainstorm can display absolute values of cortical maps without permanently modifying the data, preserving the underlying signed data for further analysis.",
+      "category": "software"
+    }
+  ],
+  "clinical_connections": [
+    {
+      "concept": "Difference of means",
+      "clinical_relevance": "Comparing average brain responses between epileptic conditions (e.g., spike vs. non-spike periods) to identify epileptogenic networks.",
+      "caution": "Research use only. Not for clinical decision-making."
+    },
+    {
+      "concept": "MMN response",
+      "clinical_relevance": "Mismatch negativity at ~125ms in auditory oddball paradigm; reduced MMN has been studied in various neurological and psychiatric conditions [UNCERTAIN: specific epilepsy applications not stated in source].",
+      "caution": "Research context only."
+    }
+  ],
+  "mathematical_concepts": [
+    {
+      "name": "Vector norm difference",
+      "formula": "Norm(X-Y) = sqrt((Ax-Bx)^2 + (Ay-By)^2 + (Az-Bz)^2)",
+      "context": "Unconstrained source difference sensitive to both magnitude and orientation changes"
+    },
+    {
+      "name": "Difference of norms",
+      "formula": "Norm(X) - Norm(Y) = sqrt(Ax^2+Ay^2+Az^2) - sqrt(Bx^2+By^2+Bz^2)",
+      "context": "Unconstrained source signed magnitude difference"
+    },
+    {
+      "name": "Power difference",
+      "formula": "|A|^2 - |B|^2",
+      "context": "Difference of power; more common than absolute value difference; has established statistical properties"
+    }
+  ],
+  "concept_connections": [
+    {
+      "from": "A-B difference",
+      "to": "Statistical t-test",
+      "relationship": "enables"
+    },
+    {
+      "from": "Rectified signal",
+      "to": "Connectivity analysis",
+      "relationship": "contrasts"
+    },
+    {
+      "from": "Z-score normalization",
+      "to": "Group analysis",
+      "relationship": "prerequisite"
+    },
+    {
+      "from": "Constrained sources",
+      "to": "Unconstrained sources",
+      "relationship": "contrasts"
+    },
+    {
+      "from": "Process2 tab",
+      "to": "Two-condition pipeline",
+      "relationship": "enables"
+    },
+    {
+      "from": "Time-frequency power",
+      "to": "Sign ambiguity",
+      "relationship": "contrasts"
+    }
+  ],
+  "uncertainty_flags": [
+    "[UNCERTAIN: Exact number of deviant trials stated as '~80' — this is an approximation from the tutorial text]",
+    "[UNCERTAIN: Specific epilepsy applications of the MMN paradigm are not discussed in the source tutorial]"
+  ],
+  "content_gaps": [
+    "[CONTENT GAP: Tutorial may contain additional screenshots illustrating colormap configurations not captured in text extraction]",
+    "[CONTENT GAP: Exact Brainstorm version compatibility for Process2 features not specified in source]"
+  ]
+}

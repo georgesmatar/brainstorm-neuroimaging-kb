@@ -1,0 +1,16 @@
+{
+  "chunk_id": "badchannels-lab-chunk-001",
+  "title": "Bad Channels Lab > Identifying and Marking Unusable Channels",
+  "content": "Lab 11 exercises: Identify bad channels by inspecting time series traces, PSD overlays, and topographic maps — articulate a hardware reason for each (broken wire, electrode lift, amplifier saturation). Mark bad channels: ChannelFlag set to -1 in Brainstorm, excluded from all downstream analyses. Propagate bad channel status across multiple files using batch operations. Verify propagation is correct. Bad channel flags transfer to epoch files; averaging skips channels flagged bad in a subset of trials. In SEEG: disconnected contacts or contacts outside brain tissue must be marked bad before referencing.",
+  "source_tutorial": 11,
+  "tutorial_slug": "badchannels",
+  "source_file": "docs/labs/exercises/tutorial-11-badchannels-lab.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/BadChannels",
+  "citation": "Brainstorm Tutorial 11 — Bad Channels (https://neuroimage.usc.edu/brainstorm/Tutorials/BadChannels)",
+  "difficulty": "intermediate",
+  "tags": ["brainstorm", "artifact", "eeg", "meg", "seeg", "preprocessing"],
+  "chunk_type": "procedure",
+  "cross_references": [],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

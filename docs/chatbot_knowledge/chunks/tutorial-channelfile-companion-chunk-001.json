@@ -1,0 +1,16 @@
+{
+  "chunk_id": "tutorial-channelfile-companion-001",
+  "title": "Channel File Companion > Fiducial-Based Rigid Body Registration",
+  "content": "MEG-MRI coregistration minimizes: sum ||R*f_MEG_i + T - f_MRI_i||^2 subject to R^T R=I, det(R)=+1. Three fiducials (nasion, LPA, RPA) give a closed-form solution via SVD of the cross-covariance matrix of the two point sets. Fiducial-only error: ~1 cm. After ICP surface fitting: 2-5 mm. ICP iteratively matches digitized head-shape points to MRI scalp surface.",
+  "source_tutorial": 4,
+  "tutorial_slug": "channelfile",
+  "source_file": "docs/summaries/tutorial-04-channelfile-companion.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/ChannelFile",
+  "citation": "Brainstorm Tutorial 4 — Channel File (https://neuroimage.usc.edu/brainstorm/Tutorials/ChannelFile)",
+  "difficulty": "beginner",
+  "tags": ["brainstorm", "meg", "coregistration", "math", "anatomy"],
+  "chunk_type": "concept",
+  "cross_references": ["tutorial-02-importanatomy", "tutorial-20-headmodel"],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

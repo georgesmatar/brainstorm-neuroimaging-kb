@@ -1,0 +1,16 @@
+{
+  "chunk_id": "tutorial-createprotocol-companion-001",
+  "title": "Create Protocol Companion > Trial Averaging SNR Formula",
+  "content": "Averaging N trials improves SNR by sqrt(N): x_bar(t) = (1/N)*sum x_i(t), where x_i(t)=s(t)+n_i(t). Noise variance decreases as 1/N; signal accumulates linearly. Assumption: noise must be i.i.d. across trials. Correlated artifacts (cardiac, ocular) degrade this gain. Applies to SEEG spike-triggered averages as well as auditory ERP.",
+  "source_tutorial": 1,
+  "tutorial_slug": "createprotocol",
+  "source_file": "docs/summaries/tutorial-01-createprotocol-companion.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/CreateProtocol",
+  "citation": "Brainstorm Tutorial 1 — Create a New Protocol (https://neuroimage.usc.edu/brainstorm/Tutorials/CreateProtocol)",
+  "difficulty": "beginner",
+  "tags": ["brainstorm", "eeg", "meg", "average", "math"],
+  "chunk_type": "concept",
+  "cross_references": ["tutorial-15-epoching", "tutorial-16-averaging"],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

@@ -1,0 +1,16 @@
+{
+  "chunk_id": "tutorial-explorerecordings-companion-001",
+  "title": "Explore Recordings Companion > Lead Field and Sensor Topography",
+  "content": "Sensor topography: V(t) = L*s(t) + n(t). V(t) [N sensors x 1], L [N x M sources] lead field, s(t) [M x 1] source amplitudes. Topography visualizes the projection of all active sources onto the sensor array — it is never a direct image of one source. Magnetic interpolation fills gaps between sensors by solving the Laplace equation on the sensor surface. Interpretation of topographic maps requires understanding L's column space.",
+  "source_tutorial": 17,
+  "tutorial_slug": "explorerecordings",
+  "source_file": "docs/summaries/tutorial-17-explorerecordings-companion.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/ExploreRecordings",
+  "citation": "Brainstorm Tutorial 17 — ExploreRecordings (https://neuroimage.usc.edu/brainstorm/Tutorials/ExploreRecordings)",
+  "difficulty": "intermediate",
+  "tags": ["brainstorm", "visualization", "eeg", "meg", "math"],
+  "chunk_type": "concept",
+  "cross_references": ["tutorial-20-headmodel", "tutorial-22-sourceestimation"],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

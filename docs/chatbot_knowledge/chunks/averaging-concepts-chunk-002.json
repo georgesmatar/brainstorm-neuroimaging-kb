@@ -1,0 +1,16 @@
+{
+  "chunk_id": "averaging-concepts-chunk-002",
+  "title": "Averaging > ERP Components and GFP",
+  "content": "Global Field Power (GFP): sqrt(mean_i((V_i[t] - mean_j(V_j[t]))^2)) — standard deviation across sensors, reference-independent. Toggle via Extra > Show GFP. Expected auditory ERP components: P50 ~50 ms, N100 ~95 ms (primary auditory cortex), P200 ~170 ms, MMN ~230 ms (deviant only), P300 ~300 ms (deviant only). Apply 40 Hz low-pass visualization filter before inspection. N100 amplitude can be reduced ipsilateral to seizure onset zone in temporal lobe epilepsy.",
+  "source_tutorial": 16,
+  "tutorial_slug": "averaging",
+  "source_file": "docs/processed/tutorial-averaging-concepts.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/Averaging",
+  "citation": "Brainstorm Tutorial 16 — Averaging (https://neuroimage.usc.edu/brainstorm/Tutorials/Averaging)",
+  "difficulty": "intermediate",
+  "tags": ["brainstorm", "eeg", "meg", "average", "math"],
+  "chunk_type": "concept",
+  "cross_references": [],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

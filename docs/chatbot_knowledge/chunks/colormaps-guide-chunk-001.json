@@ -1,0 +1,16 @@
+{
+  "chunk_id": "colormaps-guide-chunk-001",
+  "title": "Colormaps Guide > Choosing and Configuring Colormaps",
+  "content": "Tutorial 18 guide: Right-click figure > Colormap: MEG recordings to open colormap panel. Each data type (MEG, EEG, sources, stats, TF) has an independent colormap. Select colormap name (rwb for signed EEG/MEG, viridis/magma for power maps). Set Maximum method: Global (preserves amplitude ordering across time), Local (rescales each frame — misleading for comparisons), Custom (explicit bounds for reproducibility). Toggle [-max, max] symmetric range for signed data. Avoid jet; prefer viridis or magma for perceptual uniformity.",
+  "source_tutorial": 18,
+  "tutorial_slug": "colormaps",
+  "source_file": "docs/labs/reduced-tutorial/tutorial-18-colormaps-guide.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/Colormaps",
+  "citation": "Brainstorm Tutorial 18 — Colormaps (https://neuroimage.usc.edu/brainstorm/Tutorials/Colormaps)",
+  "difficulty": "advanced",
+  "tags": ["brainstorm", "visualization", "eeg", "meg"],
+  "chunk_type": "procedure",
+  "cross_references": [],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

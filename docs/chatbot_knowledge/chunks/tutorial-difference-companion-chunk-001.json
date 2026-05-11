@@ -1,0 +1,16 @@
+{
+  "chunk_id": "tutorial-difference-companion-001",
+  "title": "Difference Companion > Representational Level Determines Difference Operator",
+  "content": "Difference operator depends on representation level: (1) Sensor/constrained source: signed difference A-B valid. (2) Unconstrained source (no fixed orientation): sign is arbitrary per vertex — must use |A|^2-|B|^2 or flatten to absolute value first. (3) Normalized maps (dSPM, sLORETA): signed diff valid. (4) TF power: always unsigned — use power(A)-power(B). Wrong operator on unconstrained source maps cancels real differences when source polarity flips between conditions.",
+  "source_tutorial": 25,
+  "tutorial_slug": "difference",
+  "source_file": "docs/summaries/tutorial-25-difference-companion.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/Difference",
+  "citation": "Brainstorm Tutorial 25 — Difference (https://neuroimage.usc.edu/brainstorm/Tutorials/Difference)",
+  "difficulty": "advanced",
+  "tags": ["brainstorm", "statistics", "source-localization", "math"],
+  "chunk_type": "warning",
+  "cross_references": ["tutorial-22-sourceestimation", "tutorial-26-statistics"],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

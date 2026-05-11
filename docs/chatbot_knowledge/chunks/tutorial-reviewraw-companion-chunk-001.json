@@ -1,0 +1,16 @@
+{
+  "chunk_id": "tutorial-reviewraw-companion-001",
+  "title": "Review Raw Companion > Sample Index Arithmetic",
+  "content": "Converting between time and sample index: sample_index = round(t_seconds * f_s). Display filters in Brainstorm raw viewer are transient — they affect visualization only, not the stored file. Nyquist theorem: f_max = f_s/2; signals above this alias to lower frequencies. CTF MEG at 1200 Hz captures up to 600 Hz. High-frequency oscillations (ripples 80-250 Hz, fast ripples 250-500 Hz) require adequate sampling rate.",
+  "source_tutorial": 5,
+  "tutorial_slug": "reviewraw",
+  "source_file": "docs/summaries/tutorial-05-reviewraw-companion.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/ReviewRaw",
+  "citation": "Brainstorm Tutorial 5 — Review Continuous Recordings (https://neuroimage.usc.edu/brainstorm/Tutorials/ReviewRaw)",
+  "difficulty": "beginner",
+  "tags": ["brainstorm", "eeg", "meg", "preprocessing", "filter"],
+  "chunk_type": "concept",
+  "cross_references": ["tutorial-10-artifactsfilter"],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

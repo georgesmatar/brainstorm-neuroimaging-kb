@@ -1,0 +1,16 @@
+{
+  "chunk_id": "multiplewindows-lab-chunk-001",
+  "title": "Multiple Windows Lab > Managing Brainstorm Figure Layout",
+  "content": "Lab 6 exercises: Configure Brainstorm desktop with dedicated figure area (main window on one side, figures on other). Open three simultaneously visible non-overlapping figures using automatic layout modes. Open two independent time-series windows from same raw file with different montages; verify time cursors are synchronized. Save named User Setup and restore identical workspace with one action. Enable Uniform amplitude scale across matching-unit figures for valid amplitude comparison. Diagnose OpenGL rendering artifacts (graphics driver issues) vs genuine data anomalies.",
+  "source_tutorial": 6,
+  "tutorial_slug": "multiplewindows",
+  "source_file": "docs/labs/exercises/tutorial-06-multiplewindows-lab.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/MultipleWindows",
+  "citation": "Brainstorm Tutorial 6 — Multiple Windows (https://neuroimage.usc.edu/brainstorm/Tutorials/MultipleWindows)",
+  "difficulty": "beginner",
+  "tags": ["brainstorm", "visualization", "meg"],
+  "chunk_type": "procedure",
+  "cross_references": [],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

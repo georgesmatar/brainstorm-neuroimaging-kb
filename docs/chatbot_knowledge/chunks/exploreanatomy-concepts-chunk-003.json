@@ -1,0 +1,16 @@
+{
+  "chunk_id": "exploreanatomy-concepts-chunk-003",
+  "title": "Explore Anatomy > Subcortical Structures and Coordinates",
+  "content": "Display FreeSurfer ASEG volume parcellation on T1 MRI for labeled subcortical regions (hippocampus, amygdala, thalamus). Click any cortex surface point to retrieve coordinates in SCS, MNI, and voxel systems simultaneously: right-click surface > Get coordinates. Used to record SEEG contact positions in MNI space for atlas-based labeling. Hippocampal and amygdala parcellations are critical for mesial temporal lobe epilepsy analysis.",
+  "source_tutorial": 3,
+  "tutorial_slug": "exploreanatomy",
+  "source_file": "docs/processed/tutorial-exploreanatomy-concepts.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/ExploreAnatomy",
+  "citation": "Brainstorm Tutorial 3 — Explore Anatomy (https://neuroimage.usc.edu/brainstorm/Tutorials/ExploreAnatomy)",
+  "difficulty": "beginner",
+  "tags": ["brainstorm", "anatomy", "seeg", "epilepsy"],
+  "chunk_type": "concept",
+  "cross_references": [],
+  "medical_disclaimer": "Research and education only. Not medical advice.",
+  "created_at": "2026-05-09T00:00:00Z"
+}

@@ -1,0 +1,16 @@
+{
+  "chunk_id": "epoching-concepts-chunk-002",
+  "title": "Epoching > Epoch Length and Edge Effects",
+  "content": "Epoch length tradeoffs: baseline 100 ms minimum; Morlet wavelet edge effects at 2 Hz = 500 ms (discard first/last 500 ms of TF map at 2 Hz); low-pass filter requires several hundred ms buffer. Too-short epochs cause edge effects to contaminate the analysis window; too-long epochs risk capturing responses from adjacent stimuli. Bad trial status stored in brainstormstudy.mat at folder level, not inside individual data_*.mat files.",
+  "source_tutorial": 15,
+  "tutorial_slug": "epoching",
+  "source_file": "docs/processed/tutorial-epoching-concepts.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/Epoching",
+  "citation": "Brainstorm Tutorial 15 — Epoching (https://neuroimage.usc.edu/brainstorm/Tutorials/Epoching)",
+  "difficulty": "intermediate",
+  "tags": ["brainstorm", "eeg", "meg", "epoch", "time-frequency"],
+  "chunk_type": "concept",
+  "cross_references": ["tutorial-24-timefrequency"],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

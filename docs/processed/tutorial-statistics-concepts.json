@@ -1,0 +1,389 @@
+{
+  "tutorial_number": 26,
+  "slug": "statistics",
+  "title": "Tutorial 26: Statistics",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/Statistics",
+  "extracted_at": "2026-05-04T00:00:00",
+  "medical_disclaimer": "This content is for research and education only. No output constitutes medical advice.",
+  "extraction_quality": "partial",
+  "extraction_notes": "WebFetch summarized content rather than returning full verbatim page text. Core concepts, methods, examples, and structure are captured. References include Maris & Oostendveld (2007). Two fetch attempts both returned summarized output.",
+  "prerequisites": [
+    "Tutorial 25: Difference",
+    "Tutorial 22: Source Estimation",
+    "Tutorial 24: Time-Frequency",
+    "Tutorial 23: Scouts",
+    "Tutorial 16: Averaging",
+    "Understanding of hypothesis testing and p-values",
+    "Understanding of signal sign and rectification (Tutorial 25)"
+  ],
+  "key_terms": [
+    {
+      "term": "Null hypothesis (H0)",
+      "definition": "The statistical assumption being tested, typically that two conditions are equal (H0: A = B).",
+      "category": "statistics"
+    },
+    {
+      "term": "p-value",
+      "definition": "The probability of observing the measured result (or more extreme) under the null hypothesis; reject H0 when p < alpha.",
+      "category": "statistics"
+    },
+    {
+      "term": "Student's t-test",
+      "definition": "A parametric statistical test comparing means of two groups, assuming normally distributed data.",
+      "category": "statistics"
+    },
+    {
+      "term": "Shapiro-Wilk test",
+      "definition": "A statistical test for normality; used to assess whether parametric tests are appropriate for a given dataset.",
+      "category": "statistics"
+    },
+    {
+      "term": "Bonferroni correction",
+      "definition": "Multiple comparisons correction that divides the significance threshold by the number of tests (alpha/Ntest); very conservative for correlated tests.",
+      "category": "statistics"
+    },
+    {
+      "term": "FDR (False Discovery Rate)",
+      "definition": "The Benjamini-Hochberg procedure controlling the expected proportion of false positives among rejected hypotheses; less conservative than Bonferroni.",
+      "category": "statistics"
+    },
+    {
+      "term": "Nonparametric permutation test",
+      "definition": "Statistical test that builds a null distribution by randomly permuting condition labels, requiring no assumption about data distribution.",
+      "category": "statistics"
+    },
+    {
+      "term": "Cluster-based correction",
+      "definition": "A nonparametric multiple-comparisons approach (via FieldTrip) grouping neighboring significant points into clusters and testing cluster extent rather than individual points.",
+      "category": "statistics"
+    },
+    {
+      "term": "Monte Carlo sampling",
+      "definition": "Random sampling method used to build permutation distributions for nonparametric tests.",
+      "category": "statistics"
+    },
+    {
+      "term": "Central Limit Theorem",
+      "definition": "Statistical principle stating that the distribution of sample means approaches normality as sample size increases, justifying parametric tests for group-level analyses.",
+      "category": "statistics"
+    },
+    {
+      "term": "pmap",
+      "definition": "Brainstorm output field storing p-values for all data points in a statistical result file.",
+      "category": "software"
+    },
+    {
+      "term": "tmap",
+      "definition": "Brainstorm output field storing t-statistic values for all data points in a statistical result file.",
+      "category": "software"
+    },
+    {
+      "term": "Q-Q plot",
+      "definition": "Quantile-quantile plot used to visually assess whether data follow a normal distribution.",
+      "category": "visualization"
+    },
+    {
+      "term": "FieldTrip",
+      "definition": "Open-source MATLAB toolbox for EEG/MEG analysis; Brainstorm integrates its cluster-based permutation testing.",
+      "category": "software"
+    },
+    {
+      "term": "Exchangeability",
+      "definition": "Statistical assumption for permutation tests: under the null hypothesis, condition labels can be swapped without changing the distribution.",
+      "category": "statistics"
+    }
+  ],
+  "menu_paths": [],
+  "file_formats": [
+    ".mat"
+  ],
+  "external_tools": [
+    {
+      "name": "FieldTrip",
+      "purpose": "Provides cluster-based nonparametric permutation testing integrated into Brainstorm's statistics pipeline"
+    },
+    {
+      "name": "SPM",
+      "purpose": "Alternative statistical analysis toolbox; Brainstorm supports exporting data to SPM for independent analysis"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "Significance level (alpha)",
+      "value": "0.05",
+      "range": "0-1",
+      "notes": "Threshold for rejecting null hypothesis; commonly 0.05 in neuroscience"
+    },
+    {
+      "name": "Correction method",
+      "value": "FDR",
+      "range": "None | Bonferroni | FDR | Cluster-based",
+      "notes": "FDR recommended as good balance between sensitivity and specificity for multiple comparisons"
+    },
+    {
+      "name": "Test sensor",
+      "value": "MLP57",
+      "range": "any valid sensor name",
+      "notes": "Example sensor used for demonstrating t-test at specific time point"
+    },
+    {
+      "name": "Test time point",
+      "value": "160 ms",
+      "range": "user-defined",
+      "notes": "Example time point for extracting values for parametric testing"
+    }
+  ],
+  "steps": [
+    {
+      "step_number": 1,
+      "step_title": "Assess Data Distribution",
+      "ten_dimensions": {
+        "what": "Tests whether the data distribution satisfies normality assumptions required for parametric tests, using histograms, Q-Q plots, and the Shapiro-Wilk test.",
+        "why": "Parametric tests (t-test) require approximately normal data; non-normal data (e.g., rectified sources, TF power) requires nonparametric alternatives.",
+        "data": "Single-trial amplitude values at a specific sensor/source and time point.",
+        "formats": ".mat",
+        "math": "Shapiro-Wilk statistic W tests whether sample comes from a normal distribution. Q-Q plot compares sample quantiles to theoretical normal quantiles.",
+        "failures": "Assuming normality without testing leads to inflated false-positive rates when data are skewed (e.g., power values, absolute source values).",
+        "verify": "Shapiro-Wilk p > 0.05 suggests data are consistent with normality. Q-Q plot points should lie on the diagonal reference line.",
+        "epilepsy": "Spike amplitude distributions and power during HFOs are typically non-normal; this assessment determines whether parametric or permutation tests are appropriate for epilepsy data.",
+        "connectivity": "Indirect — connectivity metrics (e.g., coherence, PLV) also have non-normal distributions, requiring the same distributional assessment.",
+        "pipeline": "First step in any statistical pipeline; determines all subsequent test choices."
+      },
+      "parameters": []
+    },
+    {
+      "step_number": 2,
+      "step_title": "Parametric t-test on Recordings",
+      "ten_dimensions": {
+        "what": "Applies a Student's t-test to sensor-level data (e.g., sensor MLP57 at 160ms) comparing deviant vs. standard conditions across trials.",
+        "why": "Parametric tests are computationally efficient and statistically optimal when normality holds; provide sample-by-sample significance maps.",
+        "data": "Single-trial amplitude values at specific sensor(s) and time point(s).",
+        "formats": ".mat",
+        "math": "t = (mean_A - mean_B) / sqrt(var_A/N_A + var_B/N_B); degrees of freedom computed via Welch-Satterthwaite for unequal variances. p-value derived from t-distribution.",
+        "failures": "Applying parametric t-test to rectified source maps or TF power (both non-normally distributed) violates test assumptions and produces unreliable results.",
+        "verify": "Statistical result file contains tmap and pmap fields; visualize as thresholded maps at p < 0.05 or p < 0.01.",
+        "epilepsy": "Standard approach for single-subject comparison of neural responses during different epileptic states when trial distributions are approximately normal.",
+        "connectivity": "Indirect — parametric tests applied to connectivity metrics (when normally distributed) follow same framework.",
+        "pipeline": "Standard first-level statistical test; output (tmap, pmap) feeds into cluster correction or group-level analyses."
+      },
+      "parameters": [
+        {
+          "name": "Test type",
+          "value": "Independent two-sample t-test",
+          "range": "one-sample | paired | independent",
+          "notes": "Independent for comparing separate trial sets; paired for within-subject group designs"
+        },
+        {
+          "name": "Tail",
+          "value": "two-tailed",
+          "range": "one-tailed | two-tailed",
+          "notes": "Two-tailed recommended for exploratory analysis"
+        }
+      ]
+    },
+    {
+      "step_number": 3,
+      "step_title": "Multiple Comparisons Correction",
+      "ten_dimensions": {
+        "what": "Applies Bonferroni or FDR correction to adjust p-values when testing across many sensors, time points, or frequency bins simultaneously.",
+        "why": "Testing thousands of data points at alpha=0.05 produces ~5% false positives by chance; correction controls the overall error rate.",
+        "data": "Map of uncorrected p-values across all sensors/time points/frequencies.",
+        "formats": ".mat",
+        "math": "Bonferroni: reject at p < alpha/Ntest. FDR (Benjamini-Hochberg): sort p-values, reject p(i) < i*alpha/Ntest; controls expected FDR not familywise error rate.",
+        "failures": "Bonferroni overcorrects for spatially correlated data (adjacent electrodes/time points), reducing power. FDR is more appropriate for neuroimaging data.",
+        "verify": "FDR-corrected p-value maps show fewer significant points than uncorrected but more than Bonferroni; the correction method is stored in the result file 'Correction' field.",
+        "epilepsy": "Critical for whole-brain source analysis: without correction, epileptogenic zone localization would have unacceptably high false-positive rates.",
+        "connectivity": "Direct — functional connectivity maps involve thousands of pairwise comparisons requiring FDR or cluster-based correction.",
+        "pipeline": "Applied to all output statistical maps before interpretation; 'FDR is a good choice for correcting p-values for multiple comparisons' (source)."
+      },
+      "parameters": [
+        {
+          "name": "Correction method",
+          "value": "FDR",
+          "range": "None | Bonferroni | FDR | Cluster-based",
+          "notes": "FDR recommended by tutorial as good balance"
+        }
+      ]
+    },
+    {
+      "step_number": 4,
+      "step_title": "Nonparametric Permutation Test",
+      "ten_dimensions": {
+        "what": "Runs a permutation-based test that builds a null distribution by randomly shuffling condition labels and comparing the observed statistic to this distribution.",
+        "why": "Provides valid inference without distributional assumptions; essential for non-normal data such as rectified source maps and TF power.",
+        "data": "All individual trial files for conditions A and B.",
+        "formats": ".mat",
+        "math": "Under H0 (exchangeability), condition labels are randomly permuted many times. The p-value is the proportion of permuted statistics exceeding the observed statistic. Requires Monte Carlo sampling.",
+        "failures": "Requires substantially more RAM and computation time than parametric tests. Results may be unstable with too few permutations. Not suitable when exchangeability assumption is violated.",
+        "verify": "Results should approximate parametric test results when data are normally distributed; divergence indicates non-normality.",
+        "epilepsy": "Preferred method for interictal spike analysis where amplitude distributions are highly skewed and non-normal.",
+        "connectivity": "Direct — permutation tests are the standard for connectivity metric significance testing (phase-locking value, coherence) where distributions are non-normal.",
+        "pipeline": "Applied when parametric tests are inappropriate; computationally expensive, so often used only for final confirmatory analyses."
+      },
+      "parameters": [
+        {
+          "name": "Number of permutations",
+          "value": "[CONTENT GAP: exact value not specified in source]",
+          "range": "typically 1000-10000",
+          "notes": "More permutations give more stable p-value estimates"
+        }
+      ]
+    },
+    {
+      "step_number": 5,
+      "step_title": "Cluster-Based Correction (FieldTrip)",
+      "ten_dimensions": {
+        "what": "Applies FieldTrip's cluster-based permutation test, grouping neighboring significant sensors/time points into spatiotemporal clusters and testing cluster extent.",
+        "why": "Provides a nonparametric multiple comparisons correction that leverages spatial/temporal contiguity of neural signals, improving sensitivity over point-wise corrections.",
+        "data": "MEG/EEG sensor recordings; requires neighborhood definition for channels, time points, and/or frequency bins.",
+        "formats": ".mat",
+        "math": "Cluster statistic = sum of t-values within a cluster. Null distribution built by permuting condition labels. p-value = proportion of permuted maximum cluster statistics exceeding observed.",
+        "failures": "Cluster-based correction provides less spatial-temporal specificity: 'allows us to report that the two conditions are different, without specifying where or when.' Requires FieldTrip integration.",
+        "verify": "Output shows significant clusters (blobs of neighboring significant points) rather than individual significant points.",
+        "epilepsy": "Useful for detecting distributed epileptic networks where activity is spatially contiguous; appropriate for scalp EEG spike detection across neighboring electrodes.",
+        "connectivity": "Direct — cluster-based statistics are widely used in connectivity analysis to correct for multiple comparisons across frequency-channel pairs.",
+        "pipeline": "Final correction step providing whole-brain inference; results reported as 'significant cluster' rather than specific location/time."
+      },
+      "parameters": []
+    },
+    {
+      "step_number": 6,
+      "step_title": "Source-Level Statistics",
+      "ten_dimensions": {
+        "what": "Extends statistical testing to source-reconstructed current density maps, applying parametric tests to non-rectified maps and nonparametric tests to rectified maps.",
+        "why": "Source-level statistics enable localization of significant condition differences on the cortex rather than at sensor level.",
+        "data": "Source maps per trial (constrained or unconstrained, non-rectified or rectified).",
+        "formats": ".mat (Brainstorm results files)",
+        "math": "Non-rectified current density maps follow approximately normal distributions (parametric t-test valid). Rectified maps are chi-squared distributed (require nonparametric tests).",
+        "failures": "Applying parametric t-test to rectified source maps or absolute values is explicitly stated as inappropriate in the source tutorial.",
+        "verify": "Statistical result displayed as cortical map with thresholded p-values; significant clusters should align with expected anatomical regions for the paradigm.",
+        "epilepsy": "Core method for localizing epileptogenic zones via source-level statistics comparing ictal vs. interictal activity.",
+        "connectivity": "Indirect — source-level significance maps define ROIs for subsequent connectivity analysis.",
+        "pipeline": "Critical step in source-based epileptogenic zone localization; feeds into surgical planning research pipelines."
+      },
+      "parameters": []
+    },
+    {
+      "step_number": 7,
+      "step_title": "Scout-Based Statistics",
+      "ten_dimensions": {
+        "what": "Performs statistical tests on time series extracted from predefined regions of interest (scouts), reducing the multiple comparisons burden.",
+        "why": "Testing only regions of interest reduces the number of simultaneous comparisons, improving statistical power and reducing computation time.",
+        "data": "Scout time series for conditions A and B across trials.",
+        "formats": ".mat",
+        "math": "Extract mean or PCA component of source values within scout region; apply t-test or permutation test to the resulting time series. Fewer comparisons = less severe correction needed.",
+        "failures": "Scout definition must be hypothesis-driven; testing all scouts without correction reintroduces multiple comparisons problem.",
+        "verify": "Statistical result shows significant time windows within the scout time series; fewer comparisons than whole-brain analysis.",
+        "epilepsy": "Directly applicable for testing hypothesis about specific epileptogenic zones (e.g., hippocampus, temporal lobe); reduces false discovery rate.",
+        "connectivity": "Direct — scout time series are primary inputs for connectivity analysis between brain regions.",
+        "pipeline": "Efficient pipeline stage for hypothesis-driven epilepsy research; test specific ROIs before whole-brain analysis."
+      },
+      "parameters": []
+    },
+    {
+      "step_number": 8,
+      "step_title": "Time-Frequency Statistics",
+      "ten_dimensions": {
+        "what": "Applies permutation tests to single-trial time-frequency decompositions to identify significant frequency-specific condition differences.",
+        "why": "TF power values are non-normally distributed, making nonparametric permutation tests the appropriate statistical approach.",
+        "data": "Per-trial time-frequency spectrograms for conditions A and B.",
+        "formats": ".mat (Brainstorm timefreq files)",
+        "math": "Power values follow chi-squared distributions (not normal); permutation tests build null distribution without assuming a specific distribution shape.",
+        "failures": "Applying parametric t-tests directly to TF power values is inappropriate due to non-normality. Computing TF maps on averaged rather than single-trial data removes trial variability needed for statistics.",
+        "verify": "Significant time-frequency regions shown as thresholded spectrograms; should align with known oscillatory effects for the paradigm.",
+        "epilepsy": "Essential for identifying frequency-specific epileptic biomarkers (high-frequency oscillations, gamma bursts); permutation tests handle non-normal HFO power distributions.",
+        "connectivity": "Direct — frequency-specific statistics on TF maps inform coherence and spectral connectivity analyses.",
+        "pipeline": "Standard step in frequency-domain biomarker discovery for drug-resistant epilepsy classification (research only; not validated for clinical use) [UNCERTAIN: specific pipeline details beyond tutorial scope]."
+      },
+      "parameters": []
+    }
+  ],
+  "concepts": [
+    {
+      "term": "Directionality problem in source statistics",
+      "definition": "Relative t-statistics at the source level lack meaningful sign due to dipole orientation effects; combining t-test results with difference-of-means using absolute values reveals direction.",
+      "category": "algorithm"
+    },
+    {
+      "term": "First-level vs. second-level statistics",
+      "definition": "First-level: per-subject statistics (e.g., condition averages). Second-level: group-level statistics applied to first-level summaries.",
+      "category": "statistics"
+    }
+  ],
+  "clinical_connections": [
+    {
+      "concept": "Source-level statistics",
+      "clinical_relevance": "Cortical localization of epileptogenic zones using statistical contrasts between ictal and interictal source maps. Research only.",
+      "caution": "Research use only. Statistical significance does not imply clinical suitability for surgical resection."
+    },
+    {
+      "concept": "Time-frequency permutation tests",
+      "clinical_relevance": "Identification of frequency-specific epileptic biomarkers (HFOs, gamma activity) using nonparametric tests appropriate for power distributions. Research only.",
+      "caution": "Research context only."
+    }
+  ],
+  "mathematical_concepts": [
+    {
+      "name": "Student's t-statistic",
+      "formula": "t = (mean_A - mean_B) / sqrt(var_A/N_A + var_B/N_B)",
+      "context": "Two-sample independent t-test for comparing condition means"
+    },
+    {
+      "name": "Bonferroni correction",
+      "formula": "alpha_corrected = alpha / N_tests",
+      "context": "Familywise error rate control for multiple comparisons"
+    },
+    {
+      "name": "Benjamini-Hochberg FDR",
+      "formula": "Reject H0(i) if p(i) <= (i/m) * alpha, where p(i) is the i-th smallest p-value and m is the total number of tests",
+      "context": "False discovery rate control for multiple comparisons"
+    }
+  ],
+  "concept_connections": [
+    {
+      "from": "Normality assessment",
+      "to": "Test selection",
+      "relationship": "prerequisite"
+    },
+    {
+      "from": "Parametric t-test",
+      "to": "Permutation test",
+      "relationship": "contrasts"
+    },
+    {
+      "from": "Multiple comparisons correction",
+      "to": "FDR",
+      "relationship": "is_a_type_of"
+    },
+    {
+      "from": "Cluster-based correction",
+      "to": "FieldTrip",
+      "relationship": "prerequisite"
+    },
+    {
+      "from": "Source-level statistics",
+      "to": "Epileptogenic zone localization",
+      "relationship": "enables"
+    },
+    {
+      "from": "Scout-based statistics",
+      "to": "Connectivity analysis",
+      "relationship": "enables"
+    },
+    {
+      "from": "Rectified source maps",
+      "to": "Nonparametric tests",
+      "relationship": "prerequisite"
+    }
+  ],
+  "uncertainty_flags": [
+    "[UNCERTAIN: Exact menu paths for all six implementation examples not captured due to WebFetch summarization]",
+    "[UNCERTAIN: Author list — expected same as other tutorials in series but not confirmed from raw source]"
+  ],
+  "content_gaps": [
+    "[CONTENT GAP: Full menu paths not captured due to WebFetch summarization]",
+    "[CONTENT GAP: Full step-by-step process instructions with exact menu paths and parameter values were not captured due to WebFetch summarization]",
+    "[CONTENT GAP: Six implementation examples likely contain detailed UI navigation steps not present in extracted text]",
+    "[CONTENT GAP: Exact number of permutations recommended/used in examples not specified]"
+  ]
+}

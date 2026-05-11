@@ -1,0 +1,16 @@
+{
+  "chunk_id": "artifactsssp-concepts-chunk-001",
+  "title": "SSP Artifact Cleaning > Mathematical Basis",
+  "content": "Signal Space Projection (SSP) removes artifact spatial topographies from MEG/EEG. SVD-based PCA: [U, S, V] = svd(A, 'econ') where A = artifact windows [Nsensors x (Nwindow * Nevents)]. Projection operator: P_perp = I - U_i * U_i^T. Cleaned signal: b_clean(t) = P_perp * b(t). Assumes brain signal is orthogonal to artifact subspace. Stored non-destructively in ChannelMat.Projector array — raw data never modified.",
+  "source_tutorial": 13,
+  "tutorial_slug": "artifactsssp",
+  "source_file": "docs/processed/tutorial-artifactsssp-concepts.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/ArtifactsSsp",
+  "citation": "Brainstorm Tutorial 13 — Artifacts SSP (https://neuroimage.usc.edu/brainstorm/Tutorials/ArtifactsSsp)",
+  "difficulty": "intermediate",
+  "tags": ["brainstorm", "eeg", "meg", "artifact", "math", "preprocessing"],
+  "chunk_type": "concept",
+  "cross_references": ["tutorial-12-artifactsdetect"],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

@@ -1,0 +1,16 @@
+{
+  "chunk_id": "tutorial-scouts-companion-002",
+  "title": "Scouts Companion > Geodesic Growth and Atlas Node Definition",
+  "content": "Scout growth: geodesic radius r on cortical surface (not Euclidean). At r=5 mm, a scout captures ~20-100 vertices depending on cortical curvature. Geodesic distance is computed via graph shortest path on the triangulation. Atlas scouts (Desikan-Killiany, Destrieux) provide reproducible cross-subject node definitions. Custom scouts for epilepsy SOZ: grow from electrode contact projection, radius matched to electrode spacing. Node definition determines connectivity matrix structure entirely.",
+  "source_tutorial": 23,
+  "tutorial_slug": "scouts",
+  "source_file": "docs/summaries/tutorial-23-scouts-companion.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/Scouts",
+  "citation": "Brainstorm Tutorial 23 — Scouts (https://neuroimage.usc.edu/brainstorm/Tutorials/Scouts)",
+  "difficulty": "advanced",
+  "tags": ["brainstorm", "source-localization", "anatomy", "connectivity", "epilepsy"],
+  "chunk_type": "concept",
+  "cross_references": ["tutorial-03-exploreanatomy"],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

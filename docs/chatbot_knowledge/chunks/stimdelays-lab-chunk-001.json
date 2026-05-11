@@ -1,0 +1,16 @@
+{
+  "chunk_id": "stimdelays-lab-chunk-001",
+  "title": "Stimulation Delays Lab > Correcting Trigger Latencies",
+  "content": "Lab 8 exercises: Identify three stimulation delay sources: sound card buffer delay (constant, ~25ms), OS scheduling jitter (variable, ~1ms), hardware trigger-to-stimulus gap (constant). Run Brainstorm Detect analog triggers on UADC001 channel to produce corrected standard (200 events) and deviant (40 events) groups for AEF#01 and AEF#02. Parse button press events from UDIO001 digital channel; reject bounce artifacts to get clean 40-event response group. Residual constant delay of 1.6ms remains after correction — acceptable for most analyses. Without correction, N100 peak latency is shifted by the uncorrected delay.",
+  "source_tutorial": 8,
+  "tutorial_slug": "stimdelays",
+  "source_file": "docs/labs/exercises/tutorial-08-stimdelays-lab.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/StimDelays",
+  "citation": "Brainstorm Tutorial 8 — Stimulation Delays (https://neuroimage.usc.edu/brainstorm/Tutorials/StimDelays)",
+  "difficulty": "intermediate",
+  "tags": ["brainstorm", "meg", "eeg", "preprocessing"],
+  "chunk_type": "procedure",
+  "cross_references": [],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

@@ -1,0 +1,16 @@
+{
+  "chunk_id": "tutorial-reviewraw-companion-002",
+  "title": "Review Raw Companion > SEEG Visual Inspection for Epilepsy",
+  "content": "SEEG raw review requires distinguishing: interictal spikes (sharp transients, 70-200 ms), high-frequency oscillations (HFO: ripples 80-250 Hz, fast ripples 250-500 Hz), ictal onset (rhythmic fast discharge, DC shift), and artifact (EMG, cardiac, electrode movement). Wrong classification propagates to event markers, epoch selection, connectivity analysis. Raw visual inspection is mandatory before any automated processing. Research and education only. Not medical advice.",
+  "source_tutorial": 5,
+  "tutorial_slug": "reviewraw",
+  "source_file": "docs/summaries/tutorial-05-reviewraw-companion.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/ReviewRaw",
+  "citation": "Brainstorm Tutorial 5 — Review Continuous Recordings (https://neuroimage.usc.edu/brainstorm/Tutorials/ReviewRaw)",
+  "difficulty": "beginner",
+  "tags": ["brainstorm", "seeg", "epilepsy", "seizure", "artifact"],
+  "chunk_type": "clinical",
+  "cross_references": ["tutorial-07-eventmarkers", "tutorial-14-badsegments"],
+  "medical_disclaimer": "Research and education only. Not medical advice.",
+  "created_at": "2026-05-09T00:00:00Z"
+}

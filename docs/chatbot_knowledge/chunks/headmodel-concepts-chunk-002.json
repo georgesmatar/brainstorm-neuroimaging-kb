@@ -1,0 +1,16 @@
+{
+  "chunk_id": "headmodel-concepts-chunk-002",
+  "title": "Head Model > Forward Method Selection Guide",
+  "content": "Method selection: MEG use Overlapping spheres (magnetic fields less sensitive to tissue conductivity). EEG use OpenMEEG BEM (scalp potentials highly sensitive to volume conduction). sEEG/ECoG use OpenMEEG BEM (only available option). DUNEuro FEM: more accurate than BEM but more computationally expensive. Compute via right-click on channel file > Compute head model. Each MEG run requires its own head model due to different head-sensor geometry.",
+  "source_tutorial": 20,
+  "tutorial_slug": "headmodel",
+  "source_file": "docs/processed/tutorial-headmodel-concepts.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/HeadModel",
+  "citation": "Brainstorm Tutorial 20 — Head Model (https://neuroimage.usc.edu/brainstorm/Tutorials/HeadModel)",
+  "difficulty": "advanced",
+  "tags": ["brainstorm", "head-model", "meg", "eeg", "seeg", "ecog"],
+  "chunk_type": "procedure",
+  "cross_references": [],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

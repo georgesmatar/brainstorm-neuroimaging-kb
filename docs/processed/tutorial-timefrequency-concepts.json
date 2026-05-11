@@ -1,0 +1,270 @@
+{
+  "tutorial_number": 24,
+  "slug": "timefrequency",
+  "title": "Tutorial 24: Time-frequency",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/TimeFrequency",
+  "medical_disclaimer": "This content is for research and education only. No output constitutes medical advice.",
+  "extraction_quality": "partial",
+  "prerequisites": [
+    "Tutorial 22: Source estimation",
+    "Tutorial 23: Scouts",
+    "Tutorial 15: Epoching",
+    "Tutorial 16: Averaging",
+    "Basic understanding of Fourier analysis and oscillatory brain signals"
+  ],
+  "steps": [
+    {
+      "step_number": 1,
+      "step_title": "Compute time-frequency decomposition using Morlet wavelets",
+      "ten_dimensions": {
+        "what": "Convolves EEG/MEG recordings with complex Morlet wavelets at each frequency of interest to extract time-varying spectral power or amplitude.",
+        "why": "Oscillations at specific frequencies have lower amplitudes than slow signal components and are invisible in the time domain; time-frequency analysis reveals their temporal structure.",
+        "input_requirements": "Single-trial or averaged EEG/MEG recordings or source time series; defined time and frequency parameters.",
+        "output_produced": "A timefreq_*.mat file containing the TF matrix, time vector, frequency vector, measure type, and edge effect mask.",
+        "key_parameters": [
+          {"name": "Time definition", "value": "Same as input or grouped in time bands", "notes": "Grouped time bands reduce output size"},
+          {"name": "Frequency definition", "value": "Linear, logarithmic, or grouped", "notes": "Logarithmic spacing provides equal octave resolution"},
+          {"name": "Morlet central frequency", "value": "[CONTENT GAP: exact default not specified in source]", "notes": "Controls the center of the wavelet in frequency domain"},
+          {"name": "Morlet time resolution (FWHM_tc)", "value": "[CONTENT GAP: exact default not specified in source]", "notes": "Full width at half maximum of Gaussian envelope in time"},
+          {"name": "Compute measure", "value": "Power", "range": "Power | Magnitude | None", "notes": "Power = squared magnitude; None returns complex coefficients"}
+        ],
+        "common_mistakes": "Computing TF on the averaged ERP instead of individual trials loses induced (non-phase-locked) components; wavelet parameters must be carefully chosen to balance time and frequency resolution.",
+        "clinical_relevance": "Time-frequency analysis reveals high-frequency oscillations (HFOs, 80-500 Hz) that are biomarkers of epileptogenic tissue in SEEG and ECoG recordings.",
+        "mathematical_basis": "Morlet wavelet: psi(t,f) = exp(2*pi*i*fc*t) * exp(-t^2/(2*sigma_t^2)); TF(t,f) = integral(x(tau) * conj(psi(t-tau,f)) dtau); power = |TF|^2.",
+        "limitations": "Fixed time-frequency resolution tradeoff: low frequencies have poor time resolution; edge effects corrupt analysis at epoch boundaries.",
+        "related_concepts": ["Morlet wavelet", "edge effects", "Heisenberg uncertainty", "induced vs. evoked oscillations", "HFO"]
+      }
+    },
+    {
+      "step_number": 2,
+      "step_title": "Understand and manage edge effects",
+      "ten_dimensions": {
+        "what": "Identifies and masks the time points at the start and end of each epoch where wavelet coefficients are unreliable due to zero-padding.",
+        "why": "Wavelet convolution with zero-padded boundaries produces attenuated and distorted coefficients near epoch edges, leading to false apparent suppression of activity.",
+        "input_requirements": "Knowledge of the wavelet parameters (FWHM_tc, fc) and the frequency of interest; epoch data.",
+        "output_produced": "TFmask field in the output file flagging unreliable time points; user-adjusted analysis window excluding edge regions.",
+        "key_parameters": [
+          {"name": "FWHM_t (edge effect duration)", "value": "FWHM_tc * fc / f / 2 seconds", "notes": "Duration of edge effects at frequency f; longer at lower frequencies"},
+          {"name": "FWHM_tc", "value": "wavelet parameter in seconds", "notes": "Full width at half maximum of the temporal Gaussian envelope"},
+          {"name": "fc", "value": "central frequency of wavelet", "notes": "Typically ~1 Hz [CONTENT GAP: exact default not specified]"}
+        ],
+        "common_mistakes": "Using a baseline window that overlaps with edge-affected time points corrupts normalization; not extending epochs beyond the analysis window of interest.",
+        "clinical_relevance": "In seizure analysis, edge effects can mask pre-ictal gamma activity if epochs are not extended sufficiently before the seizure onset.",
+        "mathematical_basis": "Edge effect duration: FWHM_t = FWHM_tc * fc / f / 2; at lower frequencies, the Gaussian envelope is wider, making edge effects extend further into the epoch.",
+        "limitations": "The zero-padding strategy introduces artifacts; alternative approaches (mirror padding, circular) reduce but do not eliminate edge effects.",
+        "related_concepts": ["zero padding", "convolution", "FWHM", "epoch extension", "baseline window"]
+      }
+    },
+    {
+      "step_number": 3,
+      "step_title": "Normalize time-frequency maps",
+      "ten_dimensions": {
+        "what": "Applies spectrum normalization (1/f compensation) or baseline normalization (ERS/ERD) to standardize TF maps for display and comparison.",
+        "why": "Raw power spectra have 1/f spectral shape making high-frequency components appear suppressed; normalization equalizes the spectral profile and enables cross-condition comparison.",
+        "input_requirements": "Computed TF maps and a stable baseline window outside the analysis period.",
+        "output_produced": "Normalized TF maps with corrected spectral profile or event-related power changes relative to baseline.",
+        "key_parameters": [
+          {"name": "Normalization method 1", "value": "Spectrum normalization (1/f compensation)", "notes": "Divides by the mean power at each frequency to flatten the spectrum"},
+          {"name": "Normalization method 2", "value": "Baseline normalization (ERS/ERD)", "notes": "Expresses power as percent change or Z-score relative to pre-stimulus baseline"}
+        ],
+        "common_mistakes": "Using a baseline contaminated by edge effects; normalizing single-trial maps instead of averaging first (for evoked analysis).",
+        "clinical_relevance": "ERS/ERD (event-related synchronization/desynchronization) normalization reveals frequency-specific network dynamics in epilepsy — e.g., beta desynchronization before motor seizures.",
+        "mathematical_basis": "ERS/ERD = (power_active - power_baseline) / power_baseline * 100; Z-score = (power_active - mean_baseline) / std_baseline; 1/f: divide by mean spectral power.",
+        "limitations": "Baseline normalization assumes the baseline period is free of task-related and pathological activity — violated in continuous seizure states.",
+        "related_concepts": ["ERS", "ERD", "1/f noise", "baseline normalization", "spectral flattening"]
+      }
+    },
+    {
+      "step_number": 4,
+      "step_title": "Compute TF using Hilbert transform",
+      "ten_dimensions": {
+        "what": "Band-pass filters signals in defined frequency bands and extracts the instantaneous envelope using the analytic signal (Hilbert transform).",
+        "why": "Hilbert transform provides an alternative to wavelets with sharper frequency band boundaries (60 dB stop-band attenuation), better suited when band-specific analysis is required.",
+        "input_requirements": "EEG/MEG recordings or source time series; defined frequency band boundaries.",
+        "output_produced": "Band-limited power envelope time series for each defined frequency band.",
+        "key_parameters": [
+          {"name": "Filter type", "value": "Band-pass", "notes": "Applied before Hilbert transform"},
+          {"name": "Stop-band attenuation", "value": "60 dB", "notes": "Sharp frequency band definition"},
+          {"name": "Frequency bands", "value": "User-defined", "notes": "[CONTENT GAP: default band definitions not specified in source]"}
+        ],
+        "common_mistakes": "Using Hilbert transform when phase information across a wide frequency range is needed — wavelets better capture the full TF distribution.",
+        "clinical_relevance": "Hilbert transform is commonly used for computing high-frequency oscillation (HFO) power in epilepsy, particularly in ripple (80-250 Hz) and fast ripple (250-500 Hz) bands.",
+        "mathematical_basis": "Analytic signal: z(t) = x(t) + i * H{x(t)} where H is the Hilbert transform; instantaneous amplitude = |z(t)|; instantaneous power = |z(t)|^2.",
+        "limitations": "Hilbert method assumes narrow-band signals; wide filter bands violate the narrow-band assumption and produce unstable instantaneous frequency estimates.",
+        "related_concepts": ["analytic signal", "instantaneous amplitude", "Hilbert transform", "band-pass filter", "HFO"]
+      }
+    },
+    {
+      "step_number": 5,
+      "step_title": "Process single trials for induced activity",
+      "ten_dimensions": {
+        "what": "Computes TF decomposition for each trial individually, then averages the resulting TF maps across trials.",
+        "why": "Induced (non-phase-locked) oscillations are cancelled by averaging in the time domain before TF decomposition; trial-by-trial TF averaging preserves them.",
+        "input_requirements": "Single-trial EEG/MEG or source files.",
+        "output_produced": "Average TF power map preserving both evoked (phase-locked) and induced (non-phase-locked) activity.",
+        "key_parameters": [],
+        "common_mistakes": "Computing TF on the averaged ERP/ERF discards all induced activity; this is the most common error in event-related spectral analysis.",
+        "clinical_relevance": "Ictal and interictal gamma-band activity in epilepsy is largely induced (non-phase-locked) and requires single-trial TF averaging for proper detection.",
+        "mathematical_basis": "Average TF power = mean_trials(|TF_trial(t,f)|^2); differs from |mean_trials(TF_trial(t,f))|^2 which retains only phase-locked components.",
+        "limitations": "[CONTENT GAP: Detailed single-trial MEG processing steps UNEXTRACTABLE]",
+        "related_concepts": ["induced activity", "evoked activity", "phase-locking", "inter-trial coherence", "gamma band"]
+      }
+    },
+    {
+      "step_number": 6,
+      "step_title": "Apply TF analysis to scouts and full cortical maps",
+      "ten_dimensions": {
+        "what": "Extends TF computation from sensor-level recordings to scout-based ROI time series or to the full cortical source space.",
+        "why": "Source-level TF analysis localizes oscillatory activity to specific brain regions, enabling network-level spectral analysis.",
+        "input_requirements": "Computed source files or scout time series; TF process parameters.",
+        "output_produced": "TF maps per scout or per cortical vertex; for unconstrained sources, power is summed across three orientations.",
+        "key_parameters": [
+          {"name": "Unconstrained source power", "value": "Sum across three orientations", "notes": "Power = Px + Py + Pz where P is power per orientation component"}
+        ],
+        "common_mistakes": "Applying TF to full cortical maps without storage optimization produces extremely large files; storage optimization should be used for full cortical TF maps.",
+        "clinical_relevance": "Cortical TF maps of HFOs enable spatial mapping of epileptogenic zones across the entire cortex without limiting analysis to pre-defined scouts.",
+        "mathematical_basis": "For unconstrained sources: total power = |TF_x|^2 + |TF_y|^2 + |TF_z|^2 summed across three orthogonal orientation components.",
+        "limitations": "[CONTENT GAP: Storage optimization details and full cortical map computation steps UNEXTRACTABLE]",
+        "related_concepts": ["cortical TF map", "scout TF", "unconstrained source power", "HFO mapping", "storage optimization"]
+      }
+    }
+  ],
+  "concepts": [
+    {
+      "term": "Complex Morlet wavelet",
+      "definition": "A sinusoid modulated by a Gaussian kernel used for time-frequency decomposition; provides variable time-frequency resolution across scales.",
+      "category": "algorithm"
+    },
+    {
+      "term": "Edge effects",
+      "definition": "Artifacts at the beginning and end of an epoch in wavelet-transformed data caused by zero-padding during convolution, making coefficients unreliable in a time window proportional to 1/frequency.",
+      "category": "algorithm"
+    },
+    {
+      "term": "FWHM (Full Width at Half Maximum)",
+      "definition": "The temporal width of the Gaussian envelope of the Morlet wavelet at half its peak amplitude, controlling the time-frequency resolution tradeoff.",
+      "category": "algorithm"
+    },
+    {
+      "term": "Induced activity",
+      "definition": "Oscillatory neural activity that is not phase-locked to a stimulus, visible only in single-trial TF power averages and cancelled by time-domain averaging.",
+      "category": "signal"
+    },
+    {
+      "term": "Evoked activity",
+      "definition": "Neural activity phase-locked to a stimulus, preserved in both time-domain and TF averages.",
+      "category": "signal"
+    },
+    {
+      "term": "ERS (Event-Related Synchronization)",
+      "definition": "An increase in oscillatory power in a frequency band following an event, reflecting neural synchrony.",
+      "category": "signal"
+    },
+    {
+      "term": "ERD (Event-Related Desynchronization)",
+      "definition": "A decrease in oscillatory power in a frequency band following an event, reflecting neural desynchrony.",
+      "category": "signal"
+    },
+    {
+      "term": "Hilbert transform",
+      "definition": "Mathematical operation that produces the analytic signal by adding an imaginary component (90-degree phase-shifted version) to a real signal, enabling instantaneous amplitude extraction.",
+      "category": "algorithm"
+    },
+    {
+      "term": "High-frequency oscillations (HFOs)",
+      "definition": "Oscillatory brain activity in the 80-500 Hz range (ripples 80-250 Hz, fast ripples 250-500 Hz) considered biomarkers of epileptogenic tissue.",
+      "category": "clinical"
+    },
+    {
+      "term": "1/f noise",
+      "definition": "The natural spectral scaling of neural signals where power decreases inversely with frequency, requiring compensation for cross-frequency comparison.",
+      "category": "signal"
+    },
+    {
+      "term": "TFmask",
+      "definition": "A binary mask field stored in Brainstorm timefreq files that flags time points affected by edge effects at each frequency.",
+      "category": "algorithm"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "Edge effect duration formula",
+      "value": "FWHM_tc * fc / f / 2",
+      "notes": "Duration in seconds at frequency of interest f"
+    },
+    {
+      "name": "Hilbert filter stop-band attenuation",
+      "value": "60 dB",
+      "notes": "Sharp frequency band boundary for Hilbert method"
+    },
+    {
+      "name": "Morlet central frequency (fc)",
+      "value": "[CONTENT GAP: not specified in source]",
+      "notes": "Controls center frequency of wavelet"
+    },
+    {
+      "name": "Morlet FWHM_tc",
+      "value": "[CONTENT GAP: not specified in source]",
+      "notes": "Temporal width of Gaussian envelope"
+    },
+    {
+      "name": "Unconstrained source TF power",
+      "value": "Sum Px + Py + Pz",
+      "notes": "Total power summed across three orientation components"
+    }
+  ],
+  "file_formats": [
+    ".mat (timefreq_*.mat with TF, TFmask, Std, Time, Freqs, RowNames, Measure, Method, History fields)"
+  ],
+  "menu_paths": [
+    "Process menu > Time-frequency > Morlet wavelets",
+    "Process menu > Time-frequency > Hilbert transform",
+    "Right-click TF file > Display time-frequency map",
+    "TF viewer > frequency slider for navigation",
+    "TF display > Mouse wheel for zoom",
+    "TF display > Left-click for selection",
+    "TF display > Right-click for panning"
+  ],
+  "clinical_connections": [
+    "High-frequency oscillations (HFOs) at 80-500 Hz are markers of epileptogenic tissue; time-frequency analysis is the primary method for HFO detection",
+    "Beta-band (13-30 Hz) desynchronization is a marker of motor cortex activation relevant to seizure semiology",
+    "Gamma-band (30-100 Hz) synchronization marks seizure onset zones in iEEG",
+    "Single-trial TF averaging is essential for detecting non-phase-locked ictal activity",
+    "ERS/ERD normalization enables cross-patient comparison of spectral dynamics in drug-resistant epilepsy cohorts"
+  ],
+  "mathematical_concepts": [
+    "Morlet wavelet: psi(t,f) = exp(2*pi*i*fc*t) * exp(-t^2/(2*sigma_t^2))",
+    "TF decomposition: TF(t,f) = integral(x(tau) * conj(psi(t-tau,f)) dtau)",
+    "Power: P(t,f) = |TF(t,f)|^2",
+    "Edge effect duration: FWHM_t = FWHM_tc * fc / f / 2",
+    "Hilbert analytic signal: z(t) = x(t) + i*H{x(t)}",
+    "Instantaneous power: P(t) = |z(t)|^2",
+    "ERS/ERD: (P_active - P_baseline) / P_baseline * 100",
+    "Average induced TF power: mean_trials(|TF_trial(t,f)|^2)",
+    "Unconstrained source power: |TF_x|^2 + |TF_y|^2 + |TF_z|^2"
+  ],
+  "concept_connections": [
+    {"from": "source estimation", "to": "time-frequency analysis", "relationship": "enables"},
+    {"from": "scouts", "to": "time-frequency analysis", "relationship": "enables"},
+    {"from": "Morlet wavelet", "to": "Hilbert transform", "relationship": "contrasts"},
+    {"from": "induced activity", "to": "evoked activity", "relationship": "contrasts"},
+    {"from": "single-trial TF", "to": "induced activity", "relationship": "enables"},
+    {"from": "edge effects", "to": "baseline normalization", "relationship": "contrasts"},
+    {"from": "time-frequency analysis", "to": "connectivity analysis", "relationship": "enables"},
+    {"from": "HFO detection", "to": "epileptogenic zone mapping", "relationship": "enables"}
+  ],
+  "external_tools": [],
+  "uncertainty_flags": [
+    "[CONTENT GAP: Author list not extractable from source]",
+    "[CONTENT GAP: Simulation section details not extractable]",
+    "[CONTENT GAP: Morlet wavelet default parameter values (fc, FWHM_tc) not specified in extracted content]",
+    "[CONTENT GAP: Single-trial MEG processing details not extractable]",
+    "[CONTENT GAP: All-channels and topography display details not extractable]",
+    "[CONTENT GAP: Scout-specific TF analysis steps not extractable]",
+    "[CONTENT GAP: Full cortical maps storage optimization details not extractable]",
+    "[CONTENT GAP: Detailed edge effect removal steps not extractable]",
+    "[CONTENT GAP: Parameter tuning guidance details not extractable]",
+    "[CONTENT GAP: Power spectrum and time series display details not extractable]"
+  ],
+  "extracted_at": "2026-05-04T00:00:00Z"
+}

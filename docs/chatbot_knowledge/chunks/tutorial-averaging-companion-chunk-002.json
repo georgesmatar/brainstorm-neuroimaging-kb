@@ -1,0 +1,16 @@
+{
+  "chunk_id": "tutorial-averaging-companion-002",
+  "title": "Averaging Companion > Trial Balance for Group Comparisons",
+  "content": "Unbalanced trial counts (N_deviant=50 vs N_standard=400) create unequal SNR between conditions. Difference maps amplify the lower-SNR condition's noise. Recommended: equalize trial counts per condition before group averaging (subsample larger set or use weighted average). For epilepsy: interictal spike counts vary widely across patients (10-500+/hour); unbalanced connectivity estimates need normalization before cross-patient comparison.",
+  "source_tutorial": 16,
+  "tutorial_slug": "averaging",
+  "source_file": "docs/summaries/tutorial-16-averaging-companion.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/Averaging",
+  "citation": "Brainstorm Tutorial 16 — Average Response (https://neuroimage.usc.edu/brainstorm/Tutorials/Averaging)",
+  "difficulty": "intermediate",
+  "tags": ["brainstorm", "average", "statistics", "epilepsy", "connectivity"],
+  "chunk_type": "warning",
+  "cross_references": ["tutorial-25-difference", "tutorial-26-statistics"],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

@@ -1,0 +1,216 @@
+{
+  "tutorial_number": 6,
+  "slug": "multiplewindows",
+  "title": "Tutorial 6: Multiple Windows",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/MultipleWindows",
+  "extracted_at": "2026-05-04T00:00:00",
+  "medical_disclaimer": "This content is for research and education only. No output constitutes medical advice.",
+  "extraction_quality": "full",
+  "prerequisites": [
+    "Tutorial 1: Create Protocol",
+    "Tutorial 4: Channel File",
+    "Tutorial 5: Review Continuous Recordings"
+  ],
+  "key_terms": [
+    {
+      "term": "Tiled layout",
+      "definition": "A window arrangement mode in which all open figures are given equal screen space.",
+      "category": "visualization"
+    },
+    {
+      "term": "Weighted layout",
+      "definition": "A window arrangement mode in which figures with more information content receive proportionally more screen space.",
+      "category": "visualization"
+    },
+    {
+      "term": "Full area layout",
+      "definition": "A window arrangement mode in which each new figure expands to fill all available desktop space.",
+      "category": "visualization"
+    },
+    {
+      "term": "User setup",
+      "definition": "A saved desktop configuration in Brainstorm that stores the combination and arrangement of open figures for reuse across datasets.",
+      "category": "software"
+    },
+    {
+      "term": "Uniform amplitude scale",
+      "definition": "A display option that forces all open time-series figures with the same signal units to share the same y-axis scale for direct visual comparison.",
+      "category": "visualization"
+    },
+    {
+      "term": "OpenGL",
+      "definition": "A graphics rendering API used by MATLAB for figure rendering; hardware acceleration issues may cause graphic bugs in Brainstorm.",
+      "category": "software"
+    },
+    {
+      "term": "2D sensor cap",
+      "definition": "A topographic display showing sensor positions projected onto a 2D head surface, used for spatial visualization of signal patterns.",
+      "category": "visualization"
+    }
+  ],
+  "menu_paths": [
+    "Window layout options > Tiled",
+    "Window layout options > Weighted",
+    "Window layout options > Full area",
+    "Window layout options > None",
+    "Window layout options > One screen",
+    "Window layout options > Two screens",
+    "Window layout options > Full screen",
+    "Window layout options > Show all figures",
+    "Window layout options > User setups > New setup",
+    "Window layout options > User setups > [setup name]",
+    "Window layout options > Close all figures",
+    "File > Edit preferences > Software (OpenGL disabled)",
+    "Right-click on file > EOG > Display time series",
+    "Right-click on file > MEG > 2D sensor cap"
+  ],
+  "file_formats": [".ds", ".mat"],
+  "external_tools": [],
+  "steps": [
+    {
+      "step_number": 1,
+      "step_title": "Understand general window organization",
+      "ten_dimensions": {
+        "what": "Learn that Brainstorm is designed to occupy one side of the screen while all data figures open in the remaining desktop space.",
+        "why": "Maximizing the Brainstorm window disrupts automatic figure management; understanding the layout model prevents common workspace confusion.",
+        "input_requirements": "Brainstorm application running.",
+        "output_produced": "No file output; conceptual understanding of the window management system.",
+        "key_parameters": [],
+        "common_mistakes": [
+          "Maximizing the Brainstorm window, which prevents automatic figure placement from functioning correctly."
+        ],
+        "clinical_relevance": "Efficient screen organization is important when reviewing multiple EEG/SEEG channels and anatomical views simultaneously in clinical research workflows.",
+        "mathematical_basis": "N/A — UI configuration step.",
+        "limitations": "Automatic figure management depends on the MATLAB figure API and may behave differently across operating systems.",
+        "related_concepts": ["Window layout options", "Figure management"]
+      },
+      "parameters": []
+    },
+    {
+      "step_number": 2,
+      "step_title": "Explore automatic figure positioning layouts",
+      "ten_dimensions": {
+        "what": "Cycle through Tiled, Weighted, Full area, and None layout options to understand how each arranges open figures on the desktop.",
+        "why": "Different layouts suit different tasks: Weighted is optimal for continuous recording review; Tiled suits multi-modal comparison; None allows manual arrangement.",
+        "input_requirements": "At least two figures open simultaneously (e.g., MEG time series, EOG, 2D sensor cap).",
+        "output_produced": "Figures rearranged on screen according to the selected layout mode.",
+        "key_parameters": [
+          "Layout mode: Tiled | Weighted | Full area | None"
+        ],
+        "common_mistakes": [
+          "Selecting None and then being unable to easily locate figures buried behind each other.",
+          "Not re-selecting Weighted after testing None; forgetting that layout persists."
+        ],
+        "clinical_relevance": "Weighted layout is particularly useful for epilepsy recording review where one large time-series window and several smaller reference views are needed.",
+        "mathematical_basis": "N/A — UI configuration step.",
+        "limitations": "Auto-arrangement may not work optimally on all systems; fallback to None is recommended if positions are wrong.",
+        "related_concepts": ["Tiled layout", "Weighted layout", "Full area layout"]
+      },
+      "parameters": []
+    },
+    {
+      "step_number": 3,
+      "step_title": "Open multiple views of the same data",
+      "ten_dimensions": {
+        "what": "Force a second time-series figure for the same file by right-clicking rather than double-clicking, then assign different montages to each view.",
+        "why": "Enables simultaneous inspection of different sensor groups (e.g., left temporal and right frontal) from the same recording.",
+        "input_requirements": "Link to Raw File open; at least one existing figure for that file.",
+        "output_produced": "Two or more independent time-series windows showing the same raw data with individually configurable display properties.",
+        "key_parameters": [
+          "Montage per figure (e.g., CTF LT, CTF RF)"
+        ],
+        "common_mistakes": [
+          "Double-clicking the file when a figure is already open — this only selects the existing figure rather than creating a new one.",
+          "Clicking the title bar instead of inside the figure when trying to select a specific figure for property changes."
+        ],
+        "clinical_relevance": "Simultaneous multi-region views are standard in epilepsy surgery workups where lateralization and localization of ictal onset require comparing bilateral montages.",
+        "mathematical_basis": "N/A — UI configuration step.",
+        "limitations": "It is not possible to review two different continuous datasets simultaneously; only multiple views of the same file are supported.",
+        "related_concepts": ["Montage", "Butterfly display", "Column display"]
+      },
+      "parameters": []
+    },
+    {
+      "step_number": 4,
+      "step_title": "Save and restore user setups",
+      "ten_dimensions": {
+        "what": "Save the current combination and arrangement of open figures as a named User Setup, then restore it with a single menu click on a different dataset.",
+        "why": "Standardizes the review workspace for users who inspect many files daily in the same way, reducing setup overhead.",
+        "input_requirements": "Desired set of figures open and arranged on screen.",
+        "output_produced": "Named user setup stored in Brainstorm preferences; retrievable via Window layout options > User setups > [name].",
+        "key_parameters": [
+          "Setup name (user-defined string)"
+        ],
+        "common_mistakes": [
+          "Expecting automatic layout to remain active after applying a user setup — user setups switch the layout to None.",
+          "Not saving the setup before closing all figures."
+        ],
+        "clinical_relevance": "Particularly valuable for clinical EEG technologists who review epilepsy recordings daily with a fixed multi-panel layout.",
+        "mathematical_basis": "N/A — UI configuration step.",
+        "limitations": "Using a saved user setup disables automatic window arrangement (layout is set to None).",
+        "related_concepts": ["Window layout options", "Multiple views"]
+      },
+      "parameters": []
+    },
+    {
+      "step_number": 5,
+      "step_title": "Apply uniform amplitude scales",
+      "ten_dimensions": {
+        "what": "Enable the Uniform amplitude scale button in the Record tab to force all open time-series figures with the same units to share an identical y-axis scale.",
+        "why": "Enables direct visual comparison of signal amplitudes across different files or montages without being misled by independent auto-scaling.",
+        "input_requirements": "Two or more time-series figures open in Butterfly mode with the same signal units.",
+        "output_produced": "All matching figures adopt the same y-axis amplitude range.",
+        "key_parameters": [
+          "Uniform amplitude scale: on/off"
+        ],
+        "common_mistakes": [
+          "Comparing files with different sensor types (e.g., MEG and EEG) using uniform scale — units differ so comparison is meaningless."
+        ],
+        "clinical_relevance": "Cross-file amplitude comparison is important when assessing medication effects on ictal amplitude or comparing pre- and post-operative recordings.",
+        "mathematical_basis": "All figures share the same linear amplitude range; no mathematical transformation of the underlying data.",
+        "limitations": "Only applies to figures displaying signals with identical units.",
+        "related_concepts": ["Amplitude scale", "Butterfly display"]
+      },
+      "parameters": []
+    },
+    {
+      "step_number": 6,
+      "step_title": "Troubleshoot graphic bugs",
+      "ten_dimensions": {
+        "what": "Address OpenGL-related rendering artifacts by updating drivers, upgrading MATLAB, using the compiled Brainstorm version, or disabling hardware OpenGL acceleration.",
+        "why": "Graphic artifacts can misrepresent signal morphology and lead to incorrect interpretations.",
+        "input_requirements": "Brainstorm running with visible rendering errors.",
+        "output_produced": "Corrected figure rendering after applying one or more fixes.",
+        "key_parameters": [
+          "OpenGL mode: hardware | software | disabled"
+        ],
+        "common_mistakes": [
+          "Attributing graphic bugs to data quality issues rather than rendering problems."
+        ],
+        "clinical_relevance": "Indirect — rendering artifacts must be excluded before clinical data review.",
+        "mathematical_basis": "N/A — hardware/software configuration step.",
+        "limitations": "Some OpenGL issues are MATLAB-version or GPU-driver specific and may require escalation to MathWorks.",
+        "related_concepts": ["MATLAB", "OpenGL", "Brainstorm installation"]
+      },
+      "parameters": [
+        {
+          "name": "OpenGL mode",
+          "value": "hardware (default)",
+          "range": "hardware | software | disabled",
+          "notes": "Set via File > Edit preferences; software or disabled mode avoids GPU driver bugs."
+        }
+      ]
+    }
+  ],
+  "concept_connections": [
+    {"from": "Tiled layout", "to": "Weighted layout", "relationship": "contrasts"},
+    {"from": "User setup", "to": "Window layout options", "relationship": "is_a_type_of"},
+    {"from": "Uniform amplitude scale", "to": "Amplitude scale", "relationship": "is_a_type_of"},
+    {"from": "Multiple views", "to": "Montage", "relationship": "enables"},
+    {"from": "OpenGL", "to": "MATLAB", "relationship": "is_a_type_of"}
+  ],
+  "uncertainty_flags": [],
+  "content_gaps": [
+    "[CONTENT GAP: No screenshots available in raw text to confirm exact menu locations for layout options.]"
+  ]
+}

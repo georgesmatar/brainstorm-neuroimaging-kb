@@ -1,0 +1,16 @@
+{
+  "chunk_id": "scouts-lab-chunk-001",
+  "title": "Scouts Lab > Defining and Validating Cortical Regions of Interest",
+  "content": "Lab 23 exercises: Place seed vertex on 3D cortical source map; grow to specified count using unconstrained and amplitude-threshold-constrained growth (50% for A1, 30% for IFGL, 25% for M1L). Assign label and region code. Select and justify scout aggregation function: Mean/PCA for connectivity, Power/RMS for amplitude envelope (never Power for PLV/coherence). Define four scouts — A1L (90ms), A1R (90ms), IFGL (130ms), M1L (440ms) — and verify peak-latency ordering in overlay plot. Inspect sign-flip log: high flip count means scout spans opposing sulcal walls and aggregation may be unreliable.",
+  "source_tutorial": 23,
+  "tutorial_slug": "scouts",
+  "source_file": "docs/labs/exercises/tutorial-23-scouts-lab.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/Scouts",
+  "citation": "Brainstorm Tutorial 23 — Scouts (https://neuroimage.usc.edu/brainstorm/Tutorials/Scouts)",
+  "difficulty": "advanced",
+  "tags": ["brainstorm", "source-localization", "anatomy", "connectivity"],
+  "chunk_type": "procedure",
+  "cross_references": ["tutorial-22-sourceestimation", "tutorial-24-timefrequency"],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

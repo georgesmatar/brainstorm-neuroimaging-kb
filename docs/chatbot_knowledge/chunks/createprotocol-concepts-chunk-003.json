@@ -1,0 +1,16 @@
+{
+  "chunk_id": "createprotocol-concepts-chunk-003",
+  "title": "Create Protocol > Backup and Export",
+  "content": "Set up automated daily or weekly backup of brainstorm_db — Brainstorm has no undo, and bugs or accidental deletions can permanently destroy months of work. Export protocols via File > Export protocol (zip or copy). Manually copying folders breaks internal path references. Zip exports crash for databases larger than a few GB. SEEG electrode channel grouping is configured at protocol level.",
+  "source_tutorial": 1,
+  "tutorial_slug": "createprotocol",
+  "source_file": "docs/processed/tutorial-createprotocol-concepts.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/CreateProtocol",
+  "citation": "Brainstorm Tutorial 1 — Create Protocol (https://neuroimage.usc.edu/brainstorm/Tutorials/CreateProtocol)",
+  "difficulty": "beginner",
+  "tags": ["brainstorm", "pipeline", "seeg"],
+  "chunk_type": "warning",
+  "cross_references": [],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

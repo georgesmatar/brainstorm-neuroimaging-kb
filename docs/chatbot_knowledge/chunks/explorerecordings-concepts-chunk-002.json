@@ -1,0 +1,16 @@
+{
+  "chunk_id": "explorerecordings-concepts-chunk-002",
+  "title": "Explore Recordings > Keyboard Shortcuts",
+  "content": "Key Brainstorm keyboard shortcuts for recordings: Ctrl+E show sensor markers/labels, Ctrl+I save as image, Ctrl+J open as image, Ctrl+R time series view, Ctrl+S sources view, Ctrl+T 2D sensor cap, Ctrl+A show axes, Ctrl+B set trial as bad, Ctrl+F detach figure, Arrow keys move in time, Delete mark sensors bad, Shift+Delete mark non-selected bad, +/- increase/decrease channel gain.",
+  "source_tutorial": 17,
+  "tutorial_slug": "explorerecordings",
+  "source_file": "docs/processed/tutorial-explorerecordings-concepts.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/ExploreRecordings",
+  "citation": "Brainstorm Tutorial 17 — Explore Recordings (https://neuroimage.usc.edu/brainstorm/Tutorials/ExploreRecordings)",
+  "difficulty": "intermediate",
+  "tags": ["brainstorm", "visualization"],
+  "chunk_type": "concept",
+  "cross_references": [],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

@@ -1,0 +1,227 @@
+{
+  "tutorial_number": 16,
+  "slug": "averaging",
+  "title": "Tutorial 16: Average Response",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/Averaging",
+  "medical_disclaimer": "This content is for research and education only. No output constitutes medical advice.",
+  "extraction_quality": "full",
+  "prerequisites": [
+    "Tutorial 15: Epoching (imported epoch files required)",
+    "Tutorial 14: Bad Segments (bad segment marking required)",
+    "Tutorial 13: Artifacts SSP (SSP projectors applied during import)"
+  ],
+  "steps": [
+    {
+      "step_number": 1,
+      "step_title": "Computing the Evoked Average",
+      "ten_dimensions": {
+        "what": "Average all trials of each condition (standard, deviant) within each acquisition run using the 'Average > Average files' process, ignoring bad trials automatically.",
+        "why": "Averaging across repeated trials of the same stimulus cancels out random neural and non-neural noise (which averages to zero), leaving only the time-locked brain response — the evoked potential/field.",
+        "input": "All good imported epoch files (standard and deviant trials) for both runs; bad trials (red-dot tagged) are automatically excluded.",
+        "output": "One average file per condition per run, stored in the database with parenthetical count of good trials used.",
+        "key_parameters": [
+          {"name": "Grouping option", "value": "By trial group (folder)", "notes": "Groups trials with same name separately per folder and subject; creates four groups (2 runs x 2 conditions)"},
+          {"name": "Function", "value": "Arithmetic average", "notes": "Simple mean across trials"},
+          {"name": "Keep all event markers", "value": "checked", "notes": "All trial event markers reported to average file; useful for quality checking artifacts"},
+          {"name": "Weighted average", "value": "depends on context", "notes": "Select when averaging single trials within subject; disable for cross-subject averaging"}
+        ],
+        "common_mistakes": "Averaging MEG sensor data across runs with different head positions, which mixes signals from different brain regions; not using weighted average when averaging across sessions with different trial counts.",
+        "clinical_relevance": "ERP/ERF averaging is the standard method for measuring auditory, visual, and cognitive evoked responses; in epilepsy research, spike-triggered averaging reveals the spatial extent and propagation of interictal discharges.",
+        "mathematical_basis": "Arithmetic mean: ERP[t] = (1/N) * sum(trial_i[t]) for i=1..N good trials. Noise cancellation relies on the central limit theorem: random noise variance decreases as 1/N, so SNR improves as sqrt(N) with number of trials. Weighted average: mean(x) = sum(Leff(i) * x(i)) / sum(Leff(i)).",
+        "limitations": "Averaging assumes brain responses are strictly time-locked to stimulus onset; non-phase-locked oscillatory responses are attenuated or cancelled; head movement between MEG runs invalidates sensor-space cross-run averages.",
+        "related_concepts": ["evoked response", "SNR", "trial rejection", "Leff", "weighted average", "event-related field", "event-related potential"]
+      }
+    },
+    {
+      "step_number": 2,
+      "step_title": "Grouping Options for Averaging",
+      "ten_dimensions": {
+        "what": "Select the appropriate grouping strategy for the 'Average > Average files' process to define which sets of trials are pooled into a single average.",
+        "why": "Different grouping levels (per folder, per subject, grand average) are needed for different analysis goals — within-run averages for head-movement correction, subject averages for comparing conditions, grand averages across subjects.",
+        "input": "Selected trial files in Process1 box.",
+        "output": "One or more average files depending on chosen grouping level.",
+        "key_parameters": [
+          {"name": "Everything", "value": "option", "notes": "All selected files into one output"},
+          {"name": "By subject", "value": "option", "notes": "One file per subject"},
+          {"name": "By folder (subject average)", "value": "option", "notes": "One file per subject per folder"},
+          {"name": "By folder (grand average)", "value": "option", "notes": "One file per folder across subjects"},
+          {"name": "By trial group (folder average)", "value": "option", "notes": "Recommended: separate averages per condition per run"},
+          {"name": "By trial group (subject average)", "value": "option", "notes": "One average per condition per subject across all runs"},
+          {"name": "By trial group (grand average)", "value": "option", "notes": "One average per condition across all subjects and runs"}
+        ],
+        "common_mistakes": "Using 'By folder' grouping when 'By trial group' is needed, causing different stimulus conditions to be averaged together.",
+        "clinical_relevance": "Indirect — the grouping choice determines the scientific question being answered; for epilepsy group studies, grand averages across patients require careful matching of conditions.",
+        "mathematical_basis": "N/A — UI configuration step specifying the partition of the trial set before averaging.",
+        "limitations": "Grand averaging across subjects requires matched conditions; mixing subject-level averages with different trial counts without weighting introduces bias.",
+        "related_concepts": ["averaging", "subject-level analysis", "grand average", "intra-subject folder"]
+      }
+    },
+    {
+      "step_number": 3,
+      "step_title": "Visual Exploration of Averaged Response",
+      "ten_dimensions": {
+        "what": "Display the averaged MEG response in butterfly view with a 40 Hz low-pass filter applied, and simultaneously view the 2D topographic map evolving over time.",
+        "why": "Visual inspection of the average verifies that a clean evoked response is present, identifies known ERP components, and reveals remaining artifacts (e.g., blink or motor events in the average).",
+        "input": "Average file for one condition and run (e.g., deviant, Run#01).",
+        "output": "Butterfly time-series display with Global Field Power (GFP) curve; 2D sensor topography movie.",
+        "key_parameters": [
+          {"name": "Low-pass filter", "value": "40 Hz", "notes": "Applied in Filter tab to remove high-frequency noise for cleaner visualization"},
+          {"name": "Expected peak latency", "value": "~90 ms", "notes": "Large peak likely corresponds to primary auditory cortex response"},
+          {"name": "GFP display", "value": "green line", "notes": "Global Field Power = standard deviation of all sensor values at each time point; toggle via Extra > Show GFP"}
+        ],
+        "common_mistakes": "Not applying a low-pass filter before visual inspection, resulting in noisy traces that obscure true evoked components; not checking event markers in the average for artifact indicators.",
+        "clinical_relevance": "ERP components (N100, MMN, P300) visible in the average are used in clinical research to characterize auditory processing in epilepsy patients; N100 amplitude and latency are standard biomarkers in cognitive neuroscience.",
+        "mathematical_basis": "Global Field Power (GFP) = standard deviation across all sensors at each time point t: GFP[t] = sqrt(mean((V_i[t] - mean(V[t]))^2)) for all sensors i. GFP peaks identify moments of maximum spatial coherence in the evoked response.",
+        "limitations": "Low-pass filtering at 40 Hz removes gamma-band components that may be of interest; GFP is reference-independent for EEG but sensor-geometry dependent for MEG.",
+        "related_concepts": ["GFP (Global Field Power)", "butterfly view", "2D topography", "ERP components", "auditory evoked potential", "low-pass filter"]
+      }
+    },
+    {
+      "step_number": 4,
+      "step_title": "Interpreting ERP Components",
+      "ten_dimensions": {
+        "what": "Identify and label canonical ERP components (P50, N100, MMN, P200, P300) in the standard and deviant condition averages, comparing their presence, amplitude, and polarity across conditions.",
+        "why": "ERP component identification validates the quality of the preprocessing pipeline and confirms the experimental paradigm produced expected neural responses.",
+        "input": "Averaged files for standard and deviant conditions displayed simultaneously with matched amplitude scale.",
+        "output": "Qualitative identification of ERP components with latency labels; quality check using event markers in averages.",
+        "key_parameters": [
+          {"name": "P50", "value": "~50 ms", "notes": "Bilateral auditory response; both conditions"},
+          {"name": "N100", "value": "~95 ms", "notes": "Bilateral auditory response; both conditions; strong MEG correspondence"},
+          {"name": "P200", "value": "~170 ms", "notes": "Both conditions; stronger in standard"},
+          {"name": "MMN", "value": "~230 ms", "notes": "Mismatch negativity; deviant condition only; reflects automatic deviance detection"},
+          {"name": "P300", "value": "~300 ms", "notes": "Deviant condition only; reflects decision making / button press preparation; poor MEG correspondence"},
+          {"name": "Common amplitude scale", "value": "[=] button", "notes": "Set identical scale across both condition figures for valid comparison"}
+        ],
+        "common_mistakes": "Comparing conditions without setting a common amplitude scale, making small differences appear large or large differences invisible; ignoring event markers in averages that flag contaminated trials.",
+        "clinical_relevance": "MMN amplitude is reduced in schizophrenia and some epilepsy syndromes; P300 latency is used as a cognitive processing speed biomarker; N100 amplitude reflects auditory cortex integrity relevant to temporal lobe epilepsy.",
+        "mathematical_basis": "N/A — component identification is a domain-knowledge-based interpretation step, not a computational step.",
+        "limitations": "ERP component labels are defined by convention from EEG literature; MEG equivalents may not directly correspond (e.g., P300 shows in EEG but not consistently in MEG).",
+        "related_concepts": ["ERP (event-related potential)", "ERF (event-related field)", "mismatch negativity (MMN)", "P300", "N100", "auditory oddball paradigm"]
+      }
+    },
+    {
+      "step_number": 5,
+      "step_title": "Handling Bad Channels in Averages",
+      "ten_dimensions": {
+        "what": "Understand how Brainstorm treats channels marked as bad in some but not all trials when computing averages: a channel is good in the average if it is good in at least one trial.",
+        "why": "Bad channel definitions vary per trial; naively averaging would produce unequal SNR across channels, potentially biasing spatial comparisons.",
+        "input": "Trial files with per-trial ChannelFlag definitions.",
+        "output": "Average file where each channel uses the maximum available good-trial data; channels bad in all trials are marked bad in the average.",
+        "key_parameters": [
+          {"name": "Nmax", "value": "max(Ni) across all trials", "notes": "The entire average is computed as if from the maximum good-trial count"}
+        ],
+        "common_mistakes": "Not being aware that different channels in an average may have different effective N, potentially causing SNR differences that look like spatial amplitude effects.",
+        "clinical_relevance": "Indirect — important for SEEG studies where individual contacts frequently have variable noise levels across trials.",
+        "mathematical_basis": "For each channel independently: Average[channel] = sum(good_trials[channel]) / N_good[channel]. The overall file Leff = Nmax = max across channels of N_good[channel].",
+        "limitations": "SNR may be higher for channels that were good in more trials; this is a known limitation noted in the tutorial.",
+        "related_concepts": ["ChannelFlag", "bad channels", "SNR", "Leff", "trial rejection"]
+      }
+    },
+    {
+      "step_number": 6,
+      "step_title": "Selecting Equal Numbers of Trials",
+      "ten_dimensions": {
+        "what": "Use 'Files > Select uniform number of trials' to choose equal-count subsets of trials across conditions before averaging, ensuring balanced designs.",
+        "why": "Unequal trial counts between conditions can artificially inflate variance differences; some peak amplitude comparisons require matched sample sizes for valid statistical inference.",
+        "input": "All trial files for both conditions and runs loaded into Process1.",
+        "output": "A subset selection (not actual files) highlighting the uniformly distributed trials; a subsequent averaging step then uses these selected files.",
+        "key_parameters": [
+          {"name": "Grouping for selection", "value": "By trial group (folder)", "notes": "Identifies four groups: Run01/deviant, Run01/standard, Run02/deviant, Run02/standard"},
+          {"name": "Number of trials per group", "value": "0 or user-defined", "notes": "0 = automatically use minimum good-trial count across groups"},
+          {"name": "Minimum found in example", "value": "39", "notes": "39 uniformly distributed trials selected per group in tutorial example"},
+          {"name": "Selection methods", "value": "Random / First / Last / Uniformly distributed", "notes": "Uniformly distributed: round(linspace(1, Nf, Ns))"}
+        ],
+        "common_mistakes": "Running selection without adding an averaging step afterward in the pipeline; this process only flags files, it does not average them.",
+        "clinical_relevance": "Essential for comparing epilepsy patient groups with different numbers of clean trials; unbalanced designs can produce misleading amplitude differences.",
+        "mathematical_basis": "Uniformly distributed selection: indices = round(linspace(1, Nf, Ns)) where Nf = total good trials and Ns = target count. Random selection: randperm(Nf, Ns).",
+        "limitations": "Discarding trials reduces statistical power; the minimum-count group determines all groups' trial count, penalizing conditions with many good trials.",
+        "related_concepts": ["trial balancing", "statistical power", "averaging", "pipeline editor"]
+      }
+    },
+    {
+      "step_number": 7,
+      "step_title": "Standard Error Computation and Display",
+      "ten_dimensions": {
+        "what": "Compute and display the standard error (or standard deviation) across trials alongside the average, shown as a shaded region around each channel's time series.",
+        "why": "Standard error quantifies trial-to-trial variability and provides a visual measure of response reliability; essential for assessing statistical significance of ERP components.",
+        "input": "Trial files; select 'Arithmetic average + Standard error' option during averaging.",
+        "output": "Average file with non-empty Std field [Nchannels x Ntime]; displayed as light-grey shaded band around the mean trace.",
+        "key_parameters": [
+          {"name": "Function", "value": "Arithmetic average + Standard error", "notes": "Also saves Std field in output file"},
+          {"name": "Display", "value": "Light-grey area = maximum standard error across sensors; green/red per-channel area", "notes": "Select specific channels to see per-channel standard error"}
+        ],
+        "common_mistakes": "Confusing standard deviation with standard error; for group comparisons, standard error (SE = SD/sqrt(N)) is typically more appropriate.",
+        "clinical_relevance": "Standard error bands allow visual assessment of whether ERP component differences between conditions exceed trial-to-trial noise — a prerequisite for clinical interpretation.",
+        "mathematical_basis": "Standard error: SE[channel, t] = std(trials[channel, t]) / sqrt(N_good_trials). Standard deviation: SD[channel, t] = sqrt(mean((trial_i[channel, t] - mean)^2)).",
+        "limitations": "Standard error assumes independent trials and Gaussian noise distribution; violations (e.g., correlated trials due to learning effects) invalidate the estimate.",
+        "related_concepts": ["standard deviation", "standard error", "SNR", "statistical inference", "Std field"]
+      }
+    }
+  ],
+  "concepts": [
+    {"term": "Evoked response", "definition": "The average neural signal time-locked to a stimulus, computed across repeated trials to cancel random noise.", "category": "signal"},
+    {"term": "ERP (event-related potential)", "definition": "The evoked response measured with EEG, characterized by a series of positive and negative deflections labeled by polarity and latency (e.g., N100, P300).", "category": "signal"},
+    {"term": "ERF (event-related field)", "definition": "The MEG equivalent of ERP, representing averaged magnetic field changes time-locked to a stimulus.", "category": "signal"},
+    {"term": "GFP (Global Field Power)", "definition": "The standard deviation of all sensor values at each time point; a reference-independent measure of the spatial strength of the evoked response.", "category": "statistics"},
+    {"term": "MMN (Mismatch Negativity)", "definition": "An ERP component appearing ~200-250 ms after an unexpected (deviant) stimulus, reflecting automatic deviance detection in the auditory cortex.", "category": "signal"},
+    {"term": "P300", "definition": "A positive ERP component ~300 ms after a target stimulus, reflecting cognitive processes including attention, decision making, and working memory.", "category": "signal"},
+    {"term": "N100", "definition": "A negative ERP component ~95-100 ms after an auditory stimulus, reflecting primary auditory cortex activation.", "category": "signal"},
+    {"term": "Weighted average", "definition": "An average where each file contributes proportionally to its Leff value, ensuring files representing more trials have proportionally greater influence.", "category": "algorithm"},
+    {"term": "Intra-subject folder", "definition": "A Brainstorm database folder where results from processes involving multiple acquisition runs within one subject are saved.", "category": "software"},
+    {"term": "Leff (effective number of averages)", "definition": "The number of good trials used to compute an averaged file; used as weight in subsequent averaging operations.", "category": "statistics"}
+  ],
+  "parameters": [
+    {"name": "Grouping option", "value": "By trial group (folder)", "range": "7 options", "notes": "Recommended for within-run, within-condition averaging"},
+    {"name": "Function", "value": "Arithmetic average", "range": "Arithmetic / Weighted / RMS / etc.", "notes": "Simple mean in most cases"},
+    {"name": "Low-pass filter (visual)", "value": "40 Hz", "range": "user-defined", "notes": "Applied in Filter tab for visualization only"},
+    {"name": "Trials selected per group", "value": "39 [APPROX]", "range": "0 to N", "notes": "0 uses minimum across groups automatically"},
+    {"name": "Weighted average", "value": "on for within-subject, off for cross-subject", "range": "boolean", "notes": "Leff-based weighting"}
+  ],
+  "file_formats": [".mat", "data_*.mat"],
+  "menu_paths": [
+    "Process1 > Average > Average files",
+    "Process1 > Files > Select uniform number of trials",
+    "File > Reload last pipeline",
+    "Right-click average > MEG > Display time series",
+    "Right-click average > MISC > Display time series",
+    "Right-click average > MEG > 2D Sensor cap",
+    "Right-click figure > View topography",
+    "Extra > Show GFP",
+    "File > Report viewer"
+  ],
+  "clinical_connections": [
+    "MMN amplitude reduction is observed in schizophrenia, temporal lobe epilepsy, and other neurological conditions affecting auditory cortex function.",
+    "P300 latency prolongation is a marker of cognitive slowing seen in epilepsy patients, especially with frequent subclinical seizures.",
+    "Spike-triggered averaging in SEEG can reveal the spatial network of interictal discharge propagation — directly relevant to epileptogenic zone delineation.",
+    "N100 amplitude reflects auditory cortex integrity and can be reduced ipsilateral to the seizure onset zone in temporal lobe epilepsy."
+  ],
+  "mathematical_concepts": [
+    "Arithmetic mean: ERP[t] = (1/N) * sum(trial_i[t])",
+    "SNR improvement: SNR_avg = SNR_single * sqrt(N) where N is number of trials",
+    "Weighted average: mean(x) = sum(Leff(i) * x(i)) / sum(Leff(i))",
+    "GFP: GFP[t] = sqrt(mean_i((V_i[t] - mean_j(V_j[t]))^2))",
+    "Standard error: SE = SD / sqrt(N)",
+    "Uniformly distributed trial selection: round(linspace(1, Nf, Ns))"
+  ],
+  "concept_connections": [
+    {"from": "epochs (Tutorial 15)", "to": "averaging", "relationship": "prerequisite"},
+    {"from": "averaging", "to": "source estimation (Tutorial 22)", "relationship": "enables"},
+    {"from": "averaging", "to": "time-frequency analysis (Tutorial 24)", "relationship": "enables"},
+    {"from": "GFP", "to": "ERP components", "relationship": "enables"},
+    {"from": "trial count balancing", "to": "statistical comparisons (Tutorial 26)", "relationship": "prerequisite"},
+    {"from": "weighted average", "to": "grand average across subjects", "relationship": "enables"},
+    {"from": "standard error", "to": "statistical inference", "relationship": "enables"}
+  ],
+  "external_references": [
+    {"author": "Luck SJ (2010)", "title": "Comparing conditions with different numbers of trials", "url": "https://erpinfo.org/blog/2018/6/26/different-ntrials"},
+    {"author": "Thomas DG et al. (2004)", "title": "The influence of unequal numbers of trials on comparisons of average event-related potentials", "url": "http://www.ncbi.nlm.nih.gov/pubmed/15525568"}
+  ],
+  "uncertainty_flags": [
+    "[UNCERTAIN: exact MEG-specific GFP formula — standard deviation interpretation depends on reference choice for EEG but MEG is reference-free]"
+  ],
+  "content_gaps": [
+    "[CONTENT GAP: No guidance on minimum trial count required for stable averages in epilepsy research contexts]",
+    "[CONTENT GAP: No description of how to handle trial counts for spike-triggered averaging specifically]"
+  ],
+  "extracted_at": "2026-05-04T00:00:00"
+}

@@ -1,0 +1,16 @@
+{
+  "chunk_id": "channelclusters-lab-chunk-001",
+  "title": "Channel Clusters Lab > Creating and Extracting Sensor Clusters",
+  "content": "Lab 19 exercises: Add Cluster tab via [+] button. Create named sensor clusters using graphical selection ([NEW SEL]) and direct channel entry ([NEW IND]). Display cluster time series in Overlay:Cluster (multiple regions, same graph) and Overlay:Files (multiple conditions, per region) modes — articulate when each is appropriate. Extract cluster signals as matrix files: dimensions must be [N_clusters x N_timepoints]. Transfer cluster definitions across dataset folders via batch import process. Confirm cluster definitions saved to channel file (not lost on session close).",
+  "source_tutorial": 19,
+  "tutorial_slug": "channelclusters",
+  "source_file": "docs/labs/exercises/tutorial-19-channelclusters-lab.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/ChannelClusters",
+  "citation": "Brainstorm Tutorial 19 — Channel Clusters (https://neuroimage.usc.edu/brainstorm/Tutorials/ChannelClusters)",
+  "difficulty": "advanced",
+  "tags": ["brainstorm", "eeg", "meg", "visualization"],
+  "chunk_type": "procedure",
+  "cross_references": [],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

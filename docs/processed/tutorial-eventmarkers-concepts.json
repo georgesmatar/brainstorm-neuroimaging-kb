@@ -1,0 +1,443 @@
+{
+  "tutorial_number": 7,
+  "tutorial_slug": "eventmarkers",
+  "tutorial_title": "Tutorial 7: Event Markers",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/EventMarkers",
+  "extracted_at": "2026-05-04T00:00:00",
+  "medical_disclaimer": "This content is for research and education only. No output constitutes medical advice.",
+  "extraction_quality": "full",
+  "prerequisites": [
+    "Tutorial 1: Create Protocol",
+    "Tutorial 2: Import Anatomy",
+    "Tutorial 3: Display the Anatomy",
+    "Tutorial 4: Channel File",
+    "Tutorial 5: Review Raw",
+    "Tutorial 6: Multiple Windows",
+    "Raw file linked to database"
+  ],
+  "key_terms": [
+    {
+      "term": "Event marker",
+      "definition": "A time-stamped label attached to a recording indicating a stimulus, response, artifact, or other event of interest.",
+      "category": "signal"
+    },
+    {
+      "term": "Event group",
+      "definition": "A named collection of event occurrences sharing the same label and color in Brainstorm.",
+      "category": "software"
+    },
+    {
+      "term": "Simple event",
+      "definition": "An event marker representing a single time point.",
+      "category": "signal"
+    },
+    {
+      "term": "Extended event",
+      "definition": "An event marker representing a time range with explicit start and end points.",
+      "category": "signal"
+    },
+    {
+      "term": "BAD segment",
+      "definition": "An extended event group whose name contains 'BAD', marking a recording interval to be excluded from analysis.",
+      "category": "signal"
+    },
+    {
+      "term": "Channel event",
+      "definition": "An event marker attached to a specific channel rather than the whole recording, used in clinical EEG review.",
+      "category": "signal"
+    },
+    {
+      "term": "HED tags",
+      "definition": "Hierarchical Event Descriptors — a standardized, machine-readable vocabulary for annotating neuroimaging events.",
+      "category": "software"
+    },
+    {
+      "term": "sFile structure",
+      "definition": "Brainstorm's internal data structure passed to all continuous file I/O functions, containing file metadata, events, and recording properties.",
+      "category": "format"
+    },
+    {
+      "term": "Link to raw file",
+      "definition": "A Brainstorm database node (data_0raw_*.mat) containing extracted header information from a raw file without copying the full recording.",
+      "category": "format"
+    },
+    {
+      "term": "data_0raw_*.mat",
+      "definition": "Brainstorm file format for links to raw continuous recordings, storing metadata, events, and analysis modifications.",
+      "category": "format"
+    },
+    {
+      "term": "Stim channel",
+      "definition": "A digital channel recording stimulus trigger pulses from the stimulation computer.",
+      "category": "signal"
+    },
+    {
+      "term": "ChannelFlag",
+      "definition": "A vector marking each channel as good (+1) or bad (-1), stored in the link-to-raw file.",
+      "category": "signal"
+    },
+    {
+      "term": "CTagger",
+      "definition": "An external GUI tool integrated with Brainstorm for creating and editing HED tags.",
+      "category": "software"
+    }
+  ],
+  "menu_paths": [
+    "Events > Add group",
+    "Events > Delete group",
+    "Events > Rename group",
+    "Events > Set color",
+    "Events > Show/hide group",
+    "Events > Mark group as bad",
+    "Events > Sort groups",
+    "Events > Merge groups",
+    "Events > Duplicate groups",
+    "Events > Convert to simple events",
+    "Events > Convert to extended events",
+    "Events > Set channel info",
+    "Events > Combine stim/response",
+    "Events > Detect multiple responses",
+    "Events > Group by name",
+    "Events > Group by time",
+    "Events > Add time offset",
+    "Events > Show HED tags",
+    "Events > Edit HED tags with CTagger",
+    "Events > Uniform HED tags in protocol",
+    "Events > Edit keyboard shortcuts",
+    "Events > Reject time segment",
+    "Events > Add / delete event",
+    "Events > Jump to previous/next event",
+    "File > Save modifications",
+    "File > Import in database",
+    "File > Import HED tags from file",
+    "File > Add events from file",
+    "File > Read events from channel",
+    "File > Detect analog triggers",
+    "File > Export all events",
+    "File > Export selected events",
+    "File > Export HED tags to file",
+    "Right-click figure > Add / delete event",
+    "Right-click event > Edit notes",
+    "Right-click file > File > View file contents",
+    "Right-click file > File > Export to Matlab"
+  ],
+  "file_formats": [
+    ".mat",
+    ".ds",
+    "JSON (HED sidecar)"
+  ],
+  "external_tools": [
+    {
+      "name": "CTagger",
+      "purpose": "GUI tool for creating, editing, and deleting HED (Hierarchical Event Descriptor) tags for neuroimaging events"
+    },
+    {
+      "name": "Psychtoolbox-3",
+      "purpose": "Matlab toolbox used to generate auditory stimuli and send trigger pulses to the stim channel"
+    }
+  ],
+  "steps": [
+    {
+      "step_number": 1,
+      "step_title": "Lists of Events — Exploring Existing Markers",
+      "ten_dimensions": {
+        "what": "Open raw MEG file and review the pre-existing event groups (standard, deviant, button) in the Events section of the Record tab.",
+        "why": "Understanding which events are present and their timing is prerequisite to any trial-based analysis or artifact identification.",
+        "data": "Continuous MEG recording (AEF#01); event markers saved in data_0raw_*.mat.",
+        "formats": ".mat (data_0raw_*.mat), .ds",
+        "math": "N/A — UI exploration step",
+        "failures": "Events not loading may indicate corrupted link file or unsupported file format.",
+        "verify": "Left panel shows three groups: standard (200), deviant (40), button (40); clicking group shows individual timestamps; clicking timestamp jumps viewer to that time.",
+        "epilepsy": "Direct — clinical EEG review uses this same event list interface to navigate seizure onsets, interictal discharges, and clinical annotations.",
+        "connectivity": "Indirect — event timing defines epochs used in event-related connectivity analyses.",
+        "pipeline": "First step in event-based analysis; event groups define the conditions for epoching and averaging."
+      },
+      "parameters": [
+        {
+          "name": "Display montage",
+          "value": "CTF LT",
+          "range": "Any available montage",
+          "notes": "Left temporal display for auditory experiment"
+        },
+        {
+          "name": "Page duration",
+          "value": "3 seconds",
+          "range": "User-defined",
+          "notes": "Duration of visible recording in the time series viewer"
+        }
+      ]
+    },
+    {
+      "step_number": 2,
+      "step_title": "Adding Events",
+      "ten_dimensions": {
+        "what": "Create new event groups and add individual event occurrences manually at specified time points using menus, right-click, or keyboard shortcut E.",
+        "why": "Manual event marking is needed for analyst-identified phenomena (artifacts, unusual brain patterns) not captured by automated triggers.",
+        "data": "Continuous MEG recording; existing event structure.",
+        "formats": ".mat (data_0raw_*.mat)",
+        "math": "N/A — time point selection and storage step; times stored as round(t * sfreq) / sfreq to align on exact samples.",
+        "failures": "Difficulty clicking exact time in dense displays; using Shift+click bypasses this issue.",
+        "verify": "New event group appears in left panel with count incrementing as markers are added; colored dots appear on recording at marked times.",
+        "epilepsy": "Direct — neurologists manually mark epileptic discharges (spikes, sharp waves, ictal onsets) as events during clinical EEG review.",
+        "connectivity": "Indirect — manually marked events can define custom trial types for connectivity analyses.",
+        "pipeline": "Feeds into epoching (Tutorial 15); manually added events become trial definitions."
+      },
+      "parameters": [
+        {
+          "name": "Keyboard shortcut",
+          "value": "E",
+          "range": "N/A",
+          "notes": "Add or delete event at current time cursor position"
+        }
+      ]
+    },
+    {
+      "step_number": 3,
+      "step_title": "Extended Events",
+      "ten_dimensions": {
+        "what": "Create events spanning a time range by selecting a time window before adding the event marker.",
+        "why": "Some phenomena (artifacts, seizures, sleep stages) occupy a duration rather than a single time point and must be represented as ranges.",
+        "data": "Continuous MEG recording; time range selection.",
+        "formats": ".mat (data_0raw_*.mat); extended events stored as [2 x Nevt] times matrix",
+        "math": "N/A — time range storage; times[0,:] = start, times[1,:] = end for each extended event occurrence.",
+        "failures": "Cannot mix simple and extended events within one group; attempting to do so produces an error. First event added determines group type permanently.",
+        "verify": "Extended events display as horizontal bars rather than single dots in the recording viewer.",
+        "epilepsy": "Direct — seizure onset to termination is an extended event; ictal segments marked as BAD for exclusion or analyzed as their own epoch type.",
+        "connectivity": "Direct — extended events define analysis windows for interictal or ictal connectivity analyses.",
+        "pipeline": "BAD extended events feed into artifact rejection during epoching; non-BAD extended events can define long analysis windows."
+      },
+      "parameters": []
+    },
+    {
+      "step_number": 4,
+      "step_title": "Bad Segments",
+      "ten_dimensions": {
+        "what": "Mark contaminated recording intervals as BAD using Ctrl+B or Events > Reject time segment, creating a special BAD event group.",
+        "why": "Artifact-contaminated data must be excluded from averaging and connectivity analysis to prevent contamination of results.",
+        "data": "Continuous MEG recording; identified artifact time windows.",
+        "formats": ".mat (data_0raw_*.mat)",
+        "math": "N/A — marking step; any event group name containing 'BAD' receives bad segment designation.",
+        "failures": "Unmarked artifacts contaminate epoched data and averages; multiple BAD groups with different names allow artifact type tracking but all are treated as bad.",
+        "verify": "BAD event group created; during epoching, trials overlapping BAD segments are automatically flagged and excluded.",
+        "epilepsy": "Direct — in epilepsy monitoring, ictal and peri-ictal periods are often marked as BAD to prevent contamination of interictal analyses; alternatively, ictal periods define their own event group.",
+        "connectivity": "Direct — bad segment marking prevents artifactual connectivity values from contaminating connectivity matrices.",
+        "pipeline": "BAD segments are respected during epoching (Tutorial 15) and averaging (Tutorial 16); critical quality control step."
+      },
+      "parameters": [
+        {
+          "name": "Keyboard shortcut",
+          "value": "Ctrl + B",
+          "range": "N/A",
+          "notes": "Mark selected time window as bad segment"
+        },
+        {
+          "name": "BAD group naming",
+          "value": "Any name containing 'BAD'",
+          "range": "String containing 'BAD'",
+          "notes": "Multiple BAD groups allowed to track different artifact types"
+        }
+      ]
+    },
+    {
+      "step_number": 5,
+      "step_title": "Channel Events",
+      "ten_dimensions": {
+        "what": "Attach event markers to specific channels rather than the full recording, enabling channel-level annotation.",
+        "why": "Clinical EEG review requires neurologists to annotate activity on individual channels (e.g., an epileptic discharge visible only on specific electrodes).",
+        "data": "Selected channels; current time cursor position.",
+        "formats": ".mat (data_0raw_*.mat); channels stored in sFile.events.channels cell array",
+        "math": "N/A — annotation step; each event occurrence can have an associated channel name list.",
+        "failures": "Channel must be selected before creating channel event; Escape deselects current channel.",
+        "verify": "Event marker appears on specific channel in viewer; channel name displays in event times list next to timestamp.",
+        "epilepsy": "Direct — channel events are the standard method for marking ictal onsets, interictal discharges, and HFOs on specific SEEG or scalp EEG channels.",
+        "connectivity": "Indirect — channel-level event marking can inform which nodes are involved in epileptic network activity.",
+        "pipeline": "Channel events feed into epoch extraction and can be used to define channel-specific analysis windows."
+      },
+      "parameters": [
+        {
+          "name": "Keyboard shortcut",
+          "value": "Ctrl + E",
+          "range": "N/A",
+          "notes": "Add channel event on selected channel at cursor position"
+        }
+      ]
+    },
+    {
+      "step_number": 6,
+      "step_title": "Custom Keyboard Shortcuts",
+      "ten_dimensions": {
+        "what": "Assign keys 1-9 to specific event groups with simple, extended, or full-page marking modes for rapid manual annotation.",
+        "why": "Manual annotation of long recordings (clinical EEG, sleep studies) is impractical without keyboard shortcuts; full-page mode enables sleep staging workflows.",
+        "data": "Recording display; event group list.",
+        "formats": "N/A — UI configuration",
+        "math": "N/A — UI configuration step",
+        "failures": "Full-page mode creates 30-second blocks and auto-advances; misconfiguration can skip or double-mark pages.",
+        "verify": "Pressing assigned number key creates event of correct type at configured position.",
+        "epilepsy": "Direct — custom shortcuts enable rapid spike and seizure marking during long epilepsy monitoring review sessions.",
+        "connectivity": "Indirect — speeds up annotation that feeds connectivity epoch definitions.",
+        "pipeline": "Annotation efficiency tool; outputs feed into epoching and connectivity analysis."
+      },
+      "parameters": [
+        {
+          "name": "Shortcut type options",
+          "value": "Simple, Full page, Extended",
+          "range": "Enumerated",
+          "notes": "Full page advances automatically after marking, useful for sleep staging"
+        },
+        {
+          "name": "Assignable keys",
+          "value": "1-9",
+          "range": "1-9",
+          "notes": "Each key maps to one event group and type"
+        }
+      ]
+    },
+    {
+      "step_number": 7,
+      "step_title": "Saving Modifications",
+      "ten_dimensions": {
+        "what": "Save event modifications to the database link file (not the original raw file) using File > Save modifications.",
+        "why": "Without saving, event annotations are lost if Brainstorm crashes or the file is closed; saving preserves work while keeping the original file unchanged.",
+        "data": "Modified event structure in memory.",
+        "formats": ".mat (data_0raw_*.mat)",
+        "math": "N/A — file I/O step",
+        "failures": "Modifications saved to database link only; original .ds file is never modified; events not visible in other protocols or external programs reading the original file.",
+        "verify": "Events persist after closing and reopening the database link file.",
+        "epilepsy": "Direct — preserving clinical annotations (seizure markings, spike counts) in the database link is essential for reproducibility in epilepsy research.",
+        "connectivity": "Indirect — saved events are the input to connectivity epoch extraction.",
+        "pipeline": "Must be performed regularly during long annotation sessions; automatic prompt appears when closing file if unsaved changes exist."
+      },
+      "parameters": [
+        {
+          "name": "Save keyboard shortcut",
+          "value": "File > Save modifications",
+          "range": "N/A",
+          "notes": "Saves to database link, not original raw file"
+        }
+      ]
+    }
+  ],
+  "concepts": [
+    {
+      "name": "Event-based analysis paradigm",
+      "description": "Neuroimaging analysis organized around discrete time-stamped events that define trial boundaries, condition labels, and artifact regions.",
+      "category": "algorithm"
+    },
+    {
+      "name": "Non-destructive annotation",
+      "description": "Brainstorm stores all modifications (events, bad channels, projectors) in the database link file, never modifying the original raw recording.",
+      "category": "algorithm"
+    },
+    {
+      "name": "HED (Hierarchical Event Descriptors)",
+      "description": "A standardized vocabulary for describing experimental events in a machine-readable, interoperable format.",
+      "category": "software"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "Bad segment naming convention",
+      "value": "Name contains 'BAD'",
+      "range": "Any string containing 'BAD'",
+      "notes": "Multiple BAD groups allowed for artifact type tracking"
+    },
+    {
+      "name": "Event time storage precision",
+      "value": "round(t * sfreq) / sfreq",
+      "range": "N/A",
+      "notes": "Times aligned to exact sample boundaries"
+    }
+  ],
+  "file_formats": [
+    ".mat",
+    ".ds",
+    "JSON (HED sidecar)"
+  ],
+  "menu_paths": [
+    "Events > Add group",
+    "Events > Delete group",
+    "Events > Rename group",
+    "Events > Add / delete event",
+    "Events > Reject time segment",
+    "Events > Show/hide group",
+    "Events > Mark group as bad",
+    "Events > Edit keyboard shortcuts",
+    "Events > Convert to simple events",
+    "Events > Convert to extended events",
+    "Events > Add time offset",
+    "Events > Combine stim/response",
+    "Events > Merge groups",
+    "Events > Duplicate groups",
+    "Events > Group by name",
+    "Events > Group by time",
+    "Events > Edit HED tags with CTagger",
+    "Events > Uniform HED tags in protocol",
+    "File > Save modifications",
+    "File > Add events from file",
+    "File > Read events from channel",
+    "File > Detect analog triggers",
+    "File > Export all events",
+    "File > Export selected events",
+    "File > Import HED tags from file",
+    "File > Export HED tags to file",
+    "Right-click figure > Add / delete event",
+    "Right-click figure > Reject time segment",
+    "Right-click event > Edit notes"
+  ],
+  "clinical_connections": [
+    "Channel events are the standard method for marking epileptic discharges on specific SEEG or scalp EEG electrodes during clinical review.",
+    "BAD segment marking prevents seizure artifact from contaminating interictal analyses.",
+    "Custom keyboard shortcuts enable efficient spike counting and seizure marking in long epilepsy monitoring recordings.",
+    "Event notes allow neurologists to add clinical observations directly to time-stamped markers.",
+    "Multiple BAD groups enable classification of artifact types (movement, electrode artifact, electrical interference) separately from ictal events."
+  ],
+  "mathematical_concepts": [
+    {
+      "name": "Sample-aligned time storage",
+      "formula": "t_stored = round(t * sfreq) / sfreq",
+      "description": "Event times are stored aligned to the nearest sample to ensure consistency between time and sample index representations."
+    }
+  ],
+  "concept_connections": [
+    {
+      "from": "Event markers",
+      "to": "Epoching",
+      "relationship": "prerequisite"
+    },
+    {
+      "from": "BAD segments",
+      "to": "Artifact rejection",
+      "relationship": "enables"
+    },
+    {
+      "from": "Simple events",
+      "to": "Extended events",
+      "relationship": "contrasts"
+    },
+    {
+      "from": "Channel events",
+      "to": "SEEG spike marking",
+      "relationship": "enables"
+    },
+    {
+      "from": "HED tags",
+      "to": "Event markers",
+      "relationship": "is_a_type_of"
+    },
+    {
+      "from": "Link to raw file",
+      "to": "Event modifications",
+      "relationship": "enables"
+    },
+    {
+      "from": "Event groups",
+      "to": "Condition labels",
+      "relationship": "enables"
+    }
+  ],
+  "uncertainty_flags": [],
+  "content_gaps": [
+    "[CONTENT GAP: HED tags tutorial referenced but not detailed within this tutorial]",
+    "[CONTENT GAP: External event file formats supported by 'Add events from file' not enumerated in source]"
+  ]
+}

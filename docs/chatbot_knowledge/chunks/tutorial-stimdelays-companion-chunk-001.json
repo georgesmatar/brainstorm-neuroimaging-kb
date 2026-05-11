@@ -1,0 +1,16 @@
+{
+  "chunk_id": "tutorial-stimdelays-companion-001",
+  "title": "Stimulation Delays Companion > Delay Decomposition Formula",
+  "content": "t_actual_onset(k) = t_trigger(k) + Delta_1(k) + Delta_2 + Delta_3_correction. Delta_1(k): jittered software/OS delay (variable, degrades ERP). Delta_2: constant hardware transmission delay (shifts latency only, preserves ERP shape). Delta_3: hardware filter group delay (constant, frequency-dependent). Jitter correction: replace t_trigger(k) with timestamp from analog audio channel peak detection, reducing jitter from ~10 ms to <1 ms.",
+  "source_tutorial": 8,
+  "tutorial_slug": "stimdelays",
+  "source_file": "docs/summaries/tutorial-08-stimdelays-companion.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/StimDelays",
+  "citation": "Brainstorm Tutorial 8 — Stimulation Delays (https://neuroimage.usc.edu/brainstorm/Tutorials/StimDelays)",
+  "difficulty": "beginner",
+  "tags": ["brainstorm", "meg", "eeg", "preprocessing", "average"],
+  "chunk_type": "concept",
+  "cross_references": ["tutorial-07-eventmarkers", "tutorial-15-epoching"],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

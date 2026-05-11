@@ -1,0 +1,16 @@
+{
+  "chunk_id": "multiplewindows-concepts-chunk-001",
+  "title": "Multiple Windows > Layout and Screen Organization",
+  "content": "Brainstorm occupies one side of screen; figures open in remaining desktop space. Maximizing Brainstorm window disrupts automatic figure placement. Layout options: Tiled (equal space), Weighted (more space for information-rich figures), Full area (each figure expands to fill all space), None. Weighted layout is optimal for epilepsy recording review with one large time-series and several reference views.",
+  "source_tutorial": 6,
+  "tutorial_slug": "multiplewindows",
+  "source_file": "docs/processed/tutorial-multiplewindows-concepts.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/MultipleWindows",
+  "citation": "Brainstorm Tutorial 6 — Multiple Windows (https://neuroimage.usc.edu/brainstorm/Tutorials/MultipleWindows)",
+  "difficulty": "beginner",
+  "tags": ["brainstorm", "visualization"],
+  "chunk_type": "concept",
+  "cross_references": [],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

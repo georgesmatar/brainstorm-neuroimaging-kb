@@ -1,0 +1,16 @@
+{
+  "chunk_id": "statistics-guide-chunk-002",
+  "title": "Statistics Guide > Source-Level and Scout-Based Statistics",
+  "content": "Source-level statistics: non-rectified (signed) maps → parametric t-test; rectified/power maps → permutation test. Scout-based: define scouts a priori from anatomy or clinical hypothesis — NEVER from visual inspection of uncorrected maps (circular inference). Corrections scale to number of scouts tested (10 scouts = correct for 10, not 15,000 vertices). TF statistics: single-trial TF maps required (not averaged TF); permutation test mandatory (power is chi-squared). FDR preferred for focal epileptic activity (Bonferroni overcorrects correlated spatial data). Source-level significance does not constitute clinical recommendation. Research and education only. Not medical advice.",
+  "source_tutorial": 26,
+  "tutorial_slug": "statistics",
+  "source_file": "docs/labs/reduced-tutorial/tutorial-26-statistics-guide.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/Statistics",
+  "citation": "Brainstorm Tutorial 26 — Statistics (https://neuroimage.usc.edu/brainstorm/Tutorials/Statistics)",
+  "difficulty": "advanced",
+  "tags": ["brainstorm", "statistics", "epilepsy", "source-localization", "time-frequency"],
+  "chunk_type": "clinical",
+  "cross_references": ["tutorial-23-scouts", "tutorial-24-timefrequency"],
+  "medical_disclaimer": "Research and education only. Not medical advice.",
+  "created_at": "2026-05-09T00:00:00Z"
+}

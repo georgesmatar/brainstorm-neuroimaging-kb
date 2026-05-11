@@ -1,0 +1,16 @@
+{
+  "chunk_id": "averaging-concepts-chunk-001",
+  "title": "Averaging > Computing Evoked Averages",
+  "content": "Average good trials via Process1 > Average > Average files. ERP[t] = (1/N) * sum(trial_i[t]). SNR improves as sqrt(N). Bad trials are automatically excluded. Leff field records number of good trials used. Weighted average across runs: mean = sum(Leff_i * x_i) / sum(Leff_i). Do NOT average MEG sensor data across runs with different head positions. Cross-subject MEG sensor averages are strongly discouraged.",
+  "source_tutorial": 16,
+  "tutorial_slug": "averaging",
+  "source_file": "docs/processed/tutorial-averaging-concepts.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/Averaging",
+  "citation": "Brainstorm Tutorial 16 — Averaging (https://neuroimage.usc.edu/brainstorm/Tutorials/Averaging)",
+  "difficulty": "intermediate",
+  "tags": ["brainstorm", "eeg", "meg", "average", "math"],
+  "chunk_type": "procedure",
+  "cross_references": ["tutorial-11-badchannels"],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

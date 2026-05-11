@@ -1,0 +1,16 @@
+{
+  "chunk_id": "workflows-concepts-chunk-002",
+  "title": "Workflows > Group Source Analysis Pipeline",
+  "content": "Constrained source group analysis: 1) Compute per-run source maps, 2) Z-score normalize wrt baseline Z(t) = (x(t) - mean_baseline)/std_baseline, 3) Rectify (absolute value) single-subject maps to remove sign ambiguity, 4) Project to template anatomy, 5) Grand average with EQUAL weights. Do NOT use weighted average for group. Chi2 test for within-subject: sum(|Ai-Bi|^2) ~ Chi2(Nsubj). Unconstrained: multiply df by 3. Filtering before normalization with baseline < 200 timepoints overestimates Z-scores.",
+  "source_tutorial": 27,
+  "tutorial_slug": "workflows",
+  "source_file": "docs/processed/tutorial-workflows-concepts.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/Workflows",
+  "citation": "Brainstorm Tutorial 27 — Workflows (https://neuroimage.usc.edu/brainstorm/Tutorials/Workflows)",
+  "difficulty": "advanced",
+  "tags": ["brainstorm", "source-localization", "statistics", "math", "pipeline"],
+  "chunk_type": "procedure",
+  "cross_references": ["tutorial-22-sourceestimation", "tutorial-26-statistics"],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

@@ -1,0 +1,16 @@
+{
+  "chunk_id": "workflows-concepts-chunk-001",
+  "title": "Workflows > MEG vs EEG Analysis Rules",
+  "content": "EEG: can average across runs and subjects at sensor level (standard positions cover same brain regions). MEG: do NOT average across runs (head motion) or across subjects (different head shapes = different brain regions per sensor). MEG group statistics MUST be done in source space. Elekta/MaxFilter alignment allows within-subject cross-run MEG comparison but not across subjects. Violating these rules produces scientifically invalid results.",
+  "source_tutorial": 27,
+  "tutorial_slug": "workflows",
+  "source_file": "docs/processed/tutorial-workflows-concepts.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/Workflows",
+  "citation": "Brainstorm Tutorial 27 — Workflows (https://neuroimage.usc.edu/brainstorm/Tutorials/Workflows)",
+  "difficulty": "advanced",
+  "tags": ["brainstorm", "meg", "eeg", "pipeline", "statistics"],
+  "chunk_type": "warning",
+  "cross_references": ["tutorial-22-sourceestimation"],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

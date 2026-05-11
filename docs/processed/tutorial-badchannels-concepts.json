@@ -1,0 +1,228 @@
+{
+  "tutorial_number": 11,
+  "slug": "badchannels",
+  "title": "Bad channels",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/BadChannels",
+  "medical_disclaimer": "This content is for research and education only. No output constitutes medical advice.",
+  "extraction_quality": "partial",
+  "prerequisites": [
+    "Tutorial 10: ArtifactsFilter (PSD analysis for channel quality evaluation)",
+    "Tutorial 5: ReviewRaw (viewing raw recordings)",
+    "Tutorial 6: MultipleWindows (topographic display)"
+  ],
+  "steps": [
+    {
+      "step_number": 1,
+      "step_title": "Identifying bad channels",
+      "ten_dimensions": {
+        "what": "Use PSD analysis, visual inspection of time series, and 2D topography comparison with neighboring sensors to identify channels recording unusable signals.",
+        "why": "Bad channels contaminate artifact removal (SSP/ICA) and can propagate poor signals across the data; identifying them early prevents systematic errors in all downstream analyses.",
+        "input_requirements": "Loaded MEG/EEG recordings; PSD files from previous processing; time series and topography displays.",
+        "output_produced": "A list of candidate bad channels identified by visual or spectral inspection, prior to formal marking.",
+        "key_parameters": [],
+        "common_mistakes": "Missing channels with intermittent noise (not always bad in every recording). Over-marking channels that merely show physiological variation.",
+        "clinical_relevance": "In epilepsy SEEG/EEG, a bad electrode contact near the seizure onset zone must be identified and excluded; contamination from that contact could produce spurious connectivity signatures pointing to the wrong brain region.",
+        "mathematical_basis": "N/A — visual inspection and spectral comparison step",
+        "limitations": "Visual identification is subjective; automated detection (peak-to-peak amplitude thresholding) is available as a complement but is noted as 'not always a good marker of channel quality' [source: Tutorial 12].",
+        "related_concepts": ["Power spectrum density", "Topographic map", "Signal quality", "SSP artifact cleaning"]
+      },
+      "parameters": []
+    },
+    {
+      "step_number": 2,
+      "step_title": "Selecting sensors in the display",
+      "ten_dimensions": {
+        "what": "Use single-click (one channel) or right-click-drag (multiple channels) in the topographic or time series figure to select candidate bad channels.",
+        "why": "Accurate channel selection is required before marking; incorrect selection leads to marking the wrong channels as bad.",
+        "input_requirements": "Recordings opened in time series view; topography figure with sensor labels visible.",
+        "output_produced": "A highlighted selection of one or more channels ready for bad-channel marking.",
+        "key_parameters": [],
+        "common_mistakes": "Selecting channels in time series view instead of topography (or vice versa) without recognizing which view supports multi-select via drag.",
+        "clinical_relevance": "Indirect — correct channel selection is prerequisite to all artifact exclusion steps.",
+        "mathematical_basis": "N/A — UI configuration step",
+        "limitations": "[CONTENT GAP: exact interaction mechanics for multi-select in time series vs. topography not fully described in source]",
+        "related_concepts": ["2D sensor cap", "Channel selection", "Time series display"]
+      },
+      "parameters": []
+    },
+    {
+      "step_number": 3,
+      "step_title": "Marking bad channels",
+      "ten_dimensions": {
+        "what": "Right-click selected channels and choose Mark selected as bad (or press Delete) to exclude them from the dataset.",
+        "why": "Formally marking channels as bad ensures they are excluded from all subsequent processes (filtering, SSP, averaging, source estimation) without being deleted from the file.",
+        "input_requirements": "A selection of candidate bad channels in a figure display.",
+        "output_produced": "Channels disappear from active views; magnetic field topography is interpolated for bad sensors; ChannelFlag field updated to -1 for those channels.",
+        "key_parameters": [
+          {
+            "name": "ChannelFlag value for bad",
+            "value": "-1",
+            "range": "1 (good) | -1 (bad)",
+            "notes": "Stored per-channel in each data file's ChannelFlag field"
+          }
+        ],
+        "common_mistakes": "Marking channels as bad in only one file when the same channel is bad in all files; forgetting to restore channels before certain operations (e.g., montage reset).",
+        "clinical_relevance": "In SEEG epilepsy analysis, incorrectly retained bad contacts propagate noise into functional connectivity matrices, creating spurious network edges that could mislead surgical planning.",
+        "mathematical_basis": "N/A — flag assignment step. Topographic interpolation of excluded sensors uses spatial interpolation (method not specified in source [UNCERTAIN]).",
+        "limitations": "Bad channel marking is per-file; must be propagated to all relevant files manually or via batch operations. Interpolation of excluded sensors in topographic display is for visualization only — data not actually reconstructed for analysis.",
+        "related_concepts": ["ChannelFlag", "Interpolation", "SSP cleaning", "Averaging with bad channels"]
+      },
+      "parameters": [
+        {
+          "name": "ChannelFlag",
+          "value": "1 (good) or -1 (bad)",
+          "range": "1 | -1",
+          "notes": "Stored in each data file; -1 excludes channel from analysis"
+        }
+      ]
+    },
+    {
+      "step_number": 4,
+      "step_title": "Managing bad channels from the database explorer",
+      "ten_dimensions": {
+        "what": "Right-click on individual data files or subject/condition folders in the database explorer to view and manage bad channel status across multiple files.",
+        "why": "Batch management prevents the error of marking a channel bad in one file but leaving it good in related files, which would produce inconsistent processing across sessions.",
+        "input_requirements": "Files or folders in the database explorer.",
+        "output_produced": "Consistent bad channel status applied across selected files; summary view of all bad channels.",
+        "key_parameters": [],
+        "common_mistakes": "Using single-file right-click operations when needing to apply changes across a session; not using 'View all bad channels' to audit before processing.",
+        "clinical_relevance": "Indirect — consistent bad channel management across multiple recording sessions is prerequisite for group-level epilepsy connectivity studies.",
+        "mathematical_basis": "N/A — UI configuration step",
+        "limitations": "Recursive batch operations apply to all files in a folder without per-file preview; care needed to avoid over-marking.",
+        "related_concepts": ["Database explorer", "Batch operations", "Channel flag"]
+      },
+      "parameters": []
+    },
+    {
+      "step_number": 5,
+      "step_title": "Bad channels during epoching and averaging",
+      "ten_dimensions": {
+        "what": "Understand how bad channel lists are transferred to imported epochs and how averaging handles channels that are bad in some but not all trials.",
+        "why": "Incorrect assumptions about how bad channels propagate to epochs and averages can lead to silent data quality errors in the final averaged response.",
+        "input_requirements": "Continuous recordings with bad channel flags; imported epoch files.",
+        "output_produced": "Epoch files with inherited bad channel lists; averaged files where each channel's average is computed from only the trials where that channel was marked good.",
+        "key_parameters": [],
+        "common_mistakes": "Assuming averaging excludes an entire trial because one channel is bad; in fact, only that channel is excluded from that trial's contribution to the average.",
+        "clinical_relevance": "Indirect — understanding bad channel propagation is essential for interpreting averaged ERPs and evoked responses in epilepsy stimulus studies.",
+        "mathematical_basis": "Variable trial count per channel in averaging: N_effective(ch) = count of trials where ChannelFlag(ch) = 1. Channel average = sum(x_k) / N_effective(ch) for trials k where channel is good.",
+        "limitations": "Trial-level re-definition of bad channels is possible for individual epochs but requires manual intervention per epoch.",
+        "related_concepts": ["Epoching", "Averaging", "Trial rejection", "ChannelFlag"]
+      },
+      "parameters": []
+    },
+    {
+      "step_number": 6,
+      "step_title": "Bad channel storage on the hard drive",
+      "ten_dimensions": {
+        "what": "Understand the internal data structure: ChannelFlag field in each .mat data file stores the good/bad status as 1/-1 per channel.",
+        "why": "Knowledge of the internal format enables scripting and programmatic manipulation of bad channel status outside the GUI.",
+        "input_requirements": "Any Brainstorm data file on disk.",
+        "output_produced": "Awareness of ChannelFlag field structure for scripting and quality auditing.",
+        "key_parameters": [
+          {
+            "name": "ChannelFlag (good)",
+            "value": "1",
+            "range": "N/A",
+            "notes": "Stored in mat.ChannelFlag for each data file"
+          },
+          {
+            "name": "ChannelFlag (bad)",
+            "value": "-1",
+            "range": "N/A",
+            "notes": "Stored in mat.ChannelFlag; raw data also requires mat.F.channelflag update"
+          }
+        ],
+        "common_mistakes": "Modifying only mat.ChannelFlag when working with raw files; raw data requires updating both mat.ChannelFlag and mat.F.channelflag.",
+        "clinical_relevance": "Indirect — scripted quality control pipelines for large epilepsy datasets must correctly read and write ChannelFlag fields.",
+        "mathematical_basis": "N/A — data structure documentation step",
+        "limitations": "Raw data files require updating two fields (ChannelFlag and F.channelflag); imported epoch files require only ChannelFlag.",
+        "related_concepts": ["Brainstorm .mat file structure", "Scripting", "mat.ChannelFlag", "mat.F.channelflag"]
+      },
+      "parameters": []
+    }
+  ],
+  "concepts": [
+    {
+      "term": "Bad channel",
+      "definition": "A sensor recording unusable data due to hardware malfunction, poor contact, or persistent noise, marked with ChannelFlag = -1 in Brainstorm.",
+      "category": "signal"
+    },
+    {
+      "term": "ChannelFlag",
+      "definition": "A per-channel integer field in each Brainstorm data file: 1 for good channels, -1 for bad channels.",
+      "category": "format"
+    },
+    {
+      "term": "Topographic interpolation",
+      "definition": "Visual reconstruction of the field at bad sensor locations by spatial interpolation from neighboring sensors, used for display only.",
+      "category": "visualization"
+    },
+    {
+      "term": "Batch bad channel operation",
+      "definition": "Applying bad channel marking or restoration recursively across multiple files using right-click on a folder in the database explorer.",
+      "category": "software"
+    },
+    {
+      "term": "Variable trial count per channel",
+      "definition": "In averaging, each channel is averaged over only the trials where it was marked good, resulting in different effective N values per channel.",
+      "category": "statistics"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "ChannelFlag (good)",
+      "value": "1",
+      "range": "N/A",
+      "notes": "Default flag for all channels"
+    },
+    {
+      "name": "ChannelFlag (bad)",
+      "value": "-1",
+      "range": "N/A",
+      "notes": "Excludes channel from all analysis operations"
+    }
+  ],
+  "file_formats": [".mat", ".bst"],
+  "menu_paths": [
+    "Right-click time series figure > Channels > Mark selected as bad",
+    "Right-click time series figure > Channels > Mark non-selected as bad",
+    "Right-click time series figure > Channels > Reset selection",
+    "Right-click time series figure > Channels > Mark all channels as good",
+    "Right-click time series figure > Channels > Edit good/bad channels",
+    "Right-click time series figure > View topography (Ctrl+T)",
+    "Right-click topography figure > Channels > Display sensors (Ctrl+E)",
+    "Window layout options > Tiled",
+    "Record tab montage > Bad channels",
+    "Right-click database file > View all bad channels",
+    "Right-click database folder > Restore all the good channels"
+  ],
+  "clinical_connections": [
+    "Bad electrode contacts in SEEG epilepsy recordings must be excluded to prevent spurious connectivity signatures near the seizure onset zone.",
+    "Consistent bad channel marking across sessions is prerequisite for group-level epilepsy connectivity studies.",
+    "Retained bad channels contaminate SSP/ICA decompositions, causing the artifact cleaning step to partially capture brain signals instead of artifacts."
+  ],
+  "mathematical_concepts": [
+    {
+      "concept": "Variable-N channel averaging",
+      "formula": "avg(ch) = sum(x_k | ChannelFlag_k(ch) = 1) / count(k | ChannelFlag_k(ch) = 1)",
+      "description": "Each channel is averaged only over trials where it was marked good; effective N differs per channel"
+    }
+  ],
+  "concept_connections": [
+    {"from": "Bad channel identification", "to": "PSD analysis", "relationship": "prerequisite"},
+    {"from": "ChannelFlag", "to": "Averaging", "relationship": "enables"},
+    {"from": "Bad channel marking", "to": "SSP cleaning", "relationship": "prerequisite"},
+    {"from": "Bad channel marking", "to": "Source estimation", "relationship": "prerequisite"},
+    {"from": "Topographic interpolation", "to": "Bad channel visualization", "relationship": "enables"}
+  ],
+  "uncertainty_flags": [
+    "[UNCERTAIN: interpolation method used for bad sensor topographic display not specified in source]",
+    "[CONTENT GAP: exact figure screenshots and full menu tree for Edit good/bad channels dialog not captured in partial extraction]"
+  ],
+  "content_gaps": [
+    "Exact interpolation algorithm for bad sensor topographic display not described.",
+    "Edit good/bad channels dialog details not fully captured (partial extraction).",
+    "Automated bad channel detection criteria not described in this tutorial (covered in Tutorial 12)."
+  ],
+  "extracted_at": "2026-05-04T00:00:00Z"
+}

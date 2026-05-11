@@ -1,0 +1,172 @@
+{
+  "tutorial_number": 15,
+  "slug": "epoching",
+  "title": "Tutorial 15: Import Epochs",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/Epoching",
+  "medical_disclaimer": "This content is for research and education only. No output constitutes medical advice.",
+  "extraction_quality": "full",
+  "prerequisites": [
+    "Tutorial 14: Bad Segments (bad segments must be marked before epoching)",
+    "Tutorial 13: Artifacts SSP (SSP/ICA projectors must be computed before import)",
+    "Tutorial 7: Event Markers (stimulus trigger events must be defined)"
+  ],
+  "steps": [
+    {
+      "step_number": 1,
+      "step_title": "Import Epochs into Database",
+      "ten_dimensions": {
+        "what": "Extract short time windows (epochs/trials) around event markers from a continuous raw recording and save them as individual files in the Brainstorm database.",
+        "why": "Many Brainstorm operations (averaging, source estimation, time-frequency) require fixed-length data segments rather than continuous recordings; importing epochs also applies SSP projectors and DC offset removal in a single step.",
+        "input": "Continuous raw MEG/EEG recording file with event markers (e.g., 'standard', 'deviant'); previously computed SSP/ICA projectors.",
+        "output": "A new database folder containing a channel file and individual trial files (data_*.mat) for each event occurrence, with overlapping bad-segment trials automatically tagged as bad (red dots).",
+        "key_parameters": [
+          {"name": "Epoch time", "value": "[-100, +500] ms", "notes": "Time window around each event marker; -100 ms baseline, +500 ms post-stimulus"},
+          {"name": "Events selected", "value": "standard, deviant", "notes": "Select which event types to import; parenthetical numbers show occurrence counts"},
+          {"name": "Apply SSP/ICA projectors", "value": "checked", "notes": "Applies active projectors during import for cardiac and blink artifact removal"},
+          {"name": "Remove DC Offset", "value": "checked", "notes": "Subtracts baseline mean from each channel across full epoch"},
+          {"name": "DC Offset time range", "value": "[-100, -1.7] ms", "notes": "Pre-stimulus interval used to estimate and subtract baseline mean"},
+          {"name": "Resample recordings", "value": "unchecked", "notes": "Keep unchecked unless resampling is needed"},
+          {"name": "Create separate folder per epoch type", "value": "unchecked", "notes": "Keep unchecked to save all epochs in one folder (preferred when channel files differ between runs)"}
+        ],
+        "common_mistakes": "Forgetting to apply SSP projectors during import; using too short a baseline for DC offset removal; creating separate folders per epoch type when channel files differ across runs (causes compatibility issues).",
+        "clinical_relevance": "In epilepsy research, event-related epoching is used to study interictal spike-triggered responses, auditory/visual evoked potentials in patients, and stimulus-response timing differences between patient groups.",
+        "mathematical_basis": "DC offset removal: for each channel, compute mean(channel[t_baseline_start : t_baseline_end]) then subtract this scalar from all time points in the epoch. This centers the signal relative to pre-stimulus baseline.",
+        "limitations": "Short epochs (600 ms in this tutorial) are insufficient for low-frequency time-frequency analysis; filter edge effects consume portions of the epoch; minimum ISI limits maximum analyzable post-stimulus window.",
+        "related_concepts": ["event markers", "SSP projectors", "DC offset", "baseline correction", "bad segments", "inter-stimulus interval"]
+      }
+    },
+    {
+      "step_number": 2,
+      "step_title": "Review Individual Trials",
+      "ten_dimensions": {
+        "what": "Display each imported epoch individually in butterfly view and manually inspect for remaining artifacts, tagging problematic trials as bad.",
+        "why": "Automatic bad segment detection and SSP projectors do not catch all artifacts; manual trial-by-trial review provides a final quality check before averaging.",
+        "input": "Imported epoch files in the database.",
+        "output": "Individual trials tagged as bad (red dot in database explorer), excluded from subsequent averaging.",
+        "key_parameters": [
+          {"name": "Display mode", "value": "butterfly", "notes": "All channels superimposed for rapid overview of amplitude outliers"},
+          {"name": "Navigation", "value": "F3 / Next data file", "notes": "Keyboard shortcut for moving between trials"},
+          {"name": "Reject trial shortcut", "value": "Ctrl+B", "notes": "Keyboard shortcut for marking current trial as bad"}
+        ],
+        "common_mistakes": "Reviewing in columns mode rather than butterfly mode, which is slower for artifact detection across many channels simultaneously.",
+        "clinical_relevance": "Indirect — foundational quality control step for all event-related analyses.",
+        "mathematical_basis": "N/A — UI inspection step.",
+        "limitations": "Manual review does not scale to large numbers of trials; inter-rater reliability is not guaranteed.",
+        "related_concepts": ["bad trials", "butterfly view", "averaging", "trial rejection"]
+      }
+    },
+    {
+      "step_number": 3,
+      "step_title": "Raster Plot for Trial Overview",
+      "ten_dimensions": {
+        "what": "Display all trials for a condition as a 2D image (raster plot) where rows are trials and columns are time points, colored by signal amplitude at a selected sensor.",
+        "why": "Provides a compact overview of all trials simultaneously, enabling rapid identification of systematic artifacts, response variability, and outlier trials that may be missed in sequential review.",
+        "input": "Trial group (e.g., 'deviant') in the Brainstorm database.",
+        "output": "A 2D image display in Brainstorm with trials on one axis and time on the other; already-rejected trials shown as marked.",
+        "key_parameters": [
+          {"name": "Sensor selection", "value": "dropdown in Display tab", "notes": "Select any single sensor channel for raster display"}
+        ],
+        "common_mistakes": "Only reviewing a single sensor; important artifacts may only be visible on specific sensor subsets.",
+        "clinical_relevance": "Indirect — useful for identifying response variability patterns; in epilepsy, raster plots of spike-triggered epochs can reveal trial-to-trial propagation variability.",
+        "mathematical_basis": "N/A — visualization step; each cell represents the amplitude value F[channel, time] for a single trial.",
+        "limitations": "Shows only one sensor at a time; does not replace individual trial inspection for subtle artifacts.",
+        "related_concepts": ["trial inspection", "butterfly view", "averaging", "event-related responses"]
+      }
+    },
+    {
+      "step_number": 4,
+      "step_title": "Epoch Length Considerations",
+      "ten_dimensions": {
+        "what": "Select appropriate epoch length balancing experimental design constraints (ISI, response timing), processing pipeline requirements (filter edge effects, time-frequency resolution), and baseline duration.",
+        "why": "Too-short epochs cause filter edge effects to contaminate the analysis window; too-long epochs risk capturing responses from adjacent stimuli; insufficient baseline reduces DC offset estimation accuracy.",
+        "input": "Knowledge of experimental design (ISI distribution, expected response latency) and planned analysis pipeline (filters, time-frequency methods).",
+        "output": "A chosen epoch time window applied consistently during import.",
+        "key_parameters": [
+          {"name": "Baseline duration", "value": "100 ms", "notes": "Pre-stimulus period used for DC offset and normalization; short to avoid motor contamination in this study"},
+          {"name": "Post-stimulus window", "value": "500 ms", "notes": "Sufficient for auditory evoked response in this study"},
+          {"name": "Morlet wavelet edge effect", "value": "T=1/f at lowest frequency", "notes": "At 2 Hz, discard first/last 500 ms of time-frequency map"},
+          {"name": "Buffer time for filtering", "value": "several hundred milliseconds", "notes": "Add before/after epoch of interest; cut back after processing"}
+        ],
+        "common_mistakes": "Using 600 ms epochs for low-frequency time-frequency analysis without extending the window; not accounting for Morlet wavelet edge effects at low frequencies; including motor response in baseline by using too-long pre-stimulus window.",
+        "clinical_relevance": "In epilepsy ERP studies, long epochs are needed to capture slow waves following interictal discharges; edge effects are particularly problematic for low-frequency activity relevant to seizure propagation.",
+        "mathematical_basis": "Morlet wavelet edge effects: for a wavelet of frequency f, the time-frequency estimate is unreliable within T=1/f of the signal edges. For low-pass filter edge effects: transient duration depends on filter order and transition bandwidth.",
+        "limitations": "Epoch length is always a trade-off between competing constraints; no single optimal length exists for all analyses.",
+        "related_concepts": ["Morlet wavelets", "low-pass filtering", "Hilbert transform", "baseline normalization", "inter-stimulus interval", "edge effects"]
+      }
+    },
+    {
+      "step_number": 5,
+      "step_title": "File Structure on Hard Drive",
+      "ten_dimensions": {
+        "what": "Understand the MATLAB .mat structure of imported epoch files (data_*.mat) and the brainstormstudy.mat file storing bad trial lists.",
+        "why": "Understanding the file structure enables scripting, custom analysis, and debugging; bad trial information is stored at the folder level, not in individual files.",
+        "input": "Imported epoch database folder.",
+        "output": "Knowledge of data_*.mat fields: F [Nchannels x Ntime], Time, ChannelFlag, Events, Leff, DataType, History.",
+        "key_parameters": [
+          {"name": "F matrix", "value": "[Nchannels x Ntime]", "notes": "Recording time series in Volts"},
+          {"name": "ChannelFlag", "value": "[Nchannels x 1]", "notes": "1 = good channel, -1 = bad channel"},
+          {"name": "Time", "value": "[1 x Ntime] in seconds", "notes": "Time values for each sample"},
+          {"name": "Leff", "value": "scalar", "notes": "Effective number of averages; 1 for single trials, N for averaged files"},
+          {"name": "BadTrials", "value": "cell array in brainstormstudy.mat", "notes": "Bad trial list stored at folder level, not in individual trial files"}
+        ],
+        "common_mistakes": "Looking for bad trial status inside individual data_*.mat files — it is stored in brainstormstudy.mat at the folder level.",
+        "clinical_relevance": "Indirect — enables custom scripting for research pipelines including epilepsy-specific analyses.",
+        "mathematical_basis": "N/A — file format documentation step.",
+        "limitations": "File format is MATLAB-specific; requires Brainstorm functions or knowledge of the schema for external access.",
+        "related_concepts": ["MATLAB .mat format", "database structure", "scripting", "bad trials", "Leff"]
+      }
+    }
+  ],
+  "concepts": [
+    {"term": "Epoch", "definition": "A short, fixed-length time segment extracted from a continuous recording around a specific event marker.", "category": "signal"},
+    {"term": "Trial", "definition": "Synonym for epoch in the context of event-related paradigms; one instance of a repeated stimulus-response observation.", "category": "signal"},
+    {"term": "DC offset removal", "definition": "Subtraction of the mean pre-stimulus baseline signal from all time points in an epoch to center the signal around zero.", "category": "algorithm"},
+    {"term": "Butterfly view", "definition": "A display mode where all channels are superimposed on the same axes, enabling rapid identification of amplitude outliers.", "category": "visualization"},
+    {"term": "Raster plot", "definition": "A 2D image representation where rows are trials and columns are time points, colored by signal amplitude for a single sensor.", "category": "visualization"},
+    {"term": "Leff (effective number of averages)", "definition": "A field in Brainstorm data files recording how many trials were used to compute an average; used for weighted averaging across sessions.", "category": "statistics"},
+    {"term": "ISI (inter-stimulus interval)", "definition": "The time between successive stimulus presentations, which constrains the maximum useful epoch duration.", "category": "signal"},
+    {"term": "Edge effect", "definition": "Unreliable filter or wavelet output values at the beginning and end of a signal due to finite data length.", "category": "algorithm"},
+    {"term": "ChannelFlag", "definition": "A per-channel indicator in Brainstorm data files: 1 for good, -1 for bad.", "category": "format"}
+  ],
+  "parameters": [
+    {"name": "Epoch time window", "value": "[-100, +500] ms", "range": "user-defined", "notes": "Standard for this auditory oddball study; longer needed for frequency analyses"},
+    {"name": "DC offset baseline range", "value": "[-100, -1.7] ms", "range": "user-defined", "notes": "Pre-stimulus interval for baseline mean estimation"},
+    {"name": "Sensitivity (from Tutorial 14)", "value": "3", "range": "1-5", "notes": "Referenced context from bad segment detection"},
+    {"name": "Morlet edge discard at 2 Hz", "value": "500 ms", "range": "T=1/f", "notes": "First and last 500 ms of time-frequency map should be discarded at 2 Hz"}
+  ],
+  "file_formats": [".fif", ".mat", "brainstormstudy.mat", "data_*.mat"],
+  "menu_paths": [
+    "Right-click Run#01 > Import in database",
+    "Right-click trial > Reject trial",
+    "Right-click trials group > Accept bad trials",
+    "Right-click group > Display as image > MEG",
+    "Right-click epoch > File > View file contents",
+    "Right-click epoch > File > View file history",
+    "Right-click folder > File > Show in file explorer"
+  ],
+  "clinical_connections": [
+    "Epoch length selection is critical in epilepsy ERP studies: ictal and post-ictal slow waves may require extended post-stimulus windows.",
+    "The ChannelFlag mechanism (-1 for bad) is essential for SEEG studies where individual electrode contacts may be noisy.",
+    "Butterfly view review of individual trials detects seizure contamination of single epochs even after bad segment marking."
+  ],
+  "mathematical_concepts": [
+    "DC offset removal: channel_corrected[t] = channel[t] - mean(channel[t_baseline])",
+    "Morlet wavelet edge effects: unreliable region = T = 1/f seconds from each end",
+    "Hilbert transform edge effects: similar to low-pass filter transients"
+  ],
+  "concept_connections": [
+    {"from": "bad segments (Tutorial 14)", "to": "bad trials", "relationship": "enables"},
+    {"from": "SSP projectors (Tutorial 13)", "to": "epoch import", "relationship": "prerequisite"},
+    {"from": "epochs", "to": "averaging (Tutorial 16)", "relationship": "prerequisite"},
+    {"from": "epoch length", "to": "time-frequency analysis (Tutorial 24)", "relationship": "enables"},
+    {"from": "Leff", "to": "weighted averaging", "relationship": "enables"}
+  ],
+  "uncertainty_flags": [
+    "[UNCERTAIN: exact behavior of 'Create separate folder per epoch type' option when channel files differ is described in context but mechanism not fully detailed]"
+  ],
+  "content_gaps": [
+    "[CONTENT GAP: No guidance on minimum number of trials needed for reliable averaging in different analysis contexts]",
+    "[CONTENT GAP: No description of how SEEG or LFP data epoching differs from MEG/EEG epoching in Brainstorm]"
+  ],
+  "extracted_at": "2026-05-04T00:00:00"
+}

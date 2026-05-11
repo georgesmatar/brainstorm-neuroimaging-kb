@@ -1,0 +1,16 @@
+{
+  "chunk_id": "tutorial-timefrequency-companion-003",
+  "title": "Time-Frequency Companion > HFO Analysis in Epilepsy",
+  "content": "HFO bands: ripples 80-250 Hz, fast ripples 250-500 Hz. HFOs co-localize with seizure onset zone in drug-resistant epilepsy [CITATION NEEDED: Staba et al. 2002, J Neurophysiol; Jacobs et al. 2012, Epilepsia]. Detection: TF power in HFO band, threshold by baseline. Confound: muscle EMG (150-500 Hz) overlaps fast ripple band — differentiate by spatial consistency and clinical context. Requires SEEG, high sampling rate (>=2000 Hz). Research and education only. Not medical advice.",
+  "source_tutorial": 24,
+  "tutorial_slug": "timefrequency",
+  "source_file": "docs/summaries/tutorial-24-timefrequency-companion.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/TimeFrequency",
+  "citation": "Brainstorm Tutorial 24 — Time-Frequency (https://neuroimage.usc.edu/brainstorm/Tutorials/TimeFrequency)",
+  "difficulty": "advanced",
+  "tags": ["brainstorm", "seeg", "epilepsy", "time-frequency", "seizure"],
+  "chunk_type": "clinical",
+  "cross_references": ["tutorial-10-artifactsfilter", "tutorial-22-sourceestimation"],
+  "medical_disclaimer": "Research and education only. Not medical advice.",
+  "created_at": "2026-05-09T00:00:00Z"
+}

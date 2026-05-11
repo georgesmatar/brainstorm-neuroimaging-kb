@@ -1,0 +1,16 @@
+{
+  "chunk_id": "stimdelays-guide-chunk-001",
+  "title": "Stim Delays Guide > Analog Trigger Correction",
+  "content": "Tutorial 8 guide: Visually confirm ~13 ms delay between UPPT001 digital trigger and UADC001 audio onset (set display window to 0.200 s). Run File > Detect analog triggers on UADC001 using 'standard' as reference events. Repeat for deviant tones. Delete original event groups, rename _fix groups to original names. Save. Apply to both AEF#01 and AEF#02. Net residual 1.6 ms constant delay accepted as negligible.",
+  "source_tutorial": 8,
+  "tutorial_slug": "stimdelays",
+  "source_file": "docs/labs/reduced-tutorial/tutorial-08-stimdelays-guide.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/StimDelays",
+  "citation": "Brainstorm Tutorial 8 — Stim Delays (https://neuroimage.usc.edu/brainstorm/Tutorials/StimDelays)",
+  "difficulty": "beginner",
+  "tags": ["brainstorm", "eeg", "meg", "preprocessing"],
+  "chunk_type": "procedure",
+  "cross_references": [],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

@@ -1,0 +1,16 @@
+{
+  "chunk_id": "explorerecordings-lab-chunk-001",
+  "title": "Explore Recordings Lab > Visualization and Export",
+  "content": "Lab 17 exercises: Open averaged MEG/EEG recording; display as color-coded topographic map in 3D sensor cap, 2D flat, and 2D layout views — identify dipolar field pattern of neural event. Use 2D Layout to inspect waveform morphology and spatial distribution simultaneously; find electrode with earliest and largest deflection. Select precise time window around neural peak; export to database. Capture publication-ready snapshots (Ctrl+I) and contact sheet images of temporal evolution. Right-click > Snapshot > Contact sheet and movies for time series visualization.",
+  "source_tutorial": 17,
+  "tutorial_slug": "explorerecordings",
+  "source_file": "docs/labs/exercises/tutorial-17-explorerecordings-lab.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/ExploreRecordings",
+  "citation": "Brainstorm Tutorial 17 — Explore Recordings (https://neuroimage.usc.edu/brainstorm/Tutorials/ExploreRecordings)",
+  "difficulty": "intermediate",
+  "tags": ["brainstorm", "visualization", "eeg", "meg"],
+  "chunk_type": "procedure",
+  "cross_references": [],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

@@ -1,0 +1,16 @@
+{
+  "chunk_id": "difference-guide-chunk-001",
+  "title": "Difference Guide > Computing Condition Differences Correctly",
+  "content": "Tutorial 25 guide: Use Process2 tab (FilesA = deviant, FilesB = standard). Signed data rules: Raw EEG/MEG sensor recordings — always use A-B, never absolute value. Constrained sources — use A-B for waveform differences or |A|-|B| for amplitude comparisons. Unconstrained sources (3 components per vertex) — Norm(X-Y) detects any vectorial change including orientation rotation; Norm(X)-Norm(Y) gives signed amplitude difference. TF power — always non-negative, sign problem absent. Never rectify before subtraction of sensor data: destroys polarity and introduces spectral harmonics.",
+  "source_tutorial": 25,
+  "tutorial_slug": "difference",
+  "source_file": "docs/labs/reduced-tutorial/tutorial-25-difference-guide.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/Difference",
+  "citation": "Brainstorm Tutorial 25 — Difference (https://neuroimage.usc.edu/brainstorm/Tutorials/Difference)",
+  "difficulty": "advanced",
+  "tags": ["brainstorm", "statistics", "source-localization", "eeg", "meg", "math"],
+  "chunk_type": "procedure",
+  "cross_references": ["tutorial-22-sourceestimation", "tutorial-26-statistics"],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

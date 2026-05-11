@@ -1,0 +1,16 @@
+{
+  "chunk_id": "epoching-lab-chunk-001",
+  "title": "Epoching Lab > Importing Event-Locked Epochs",
+  "content": "Lab 15 exercises: Import event-locked epochs from continuous MEG with SSP projectors applied and DC offset removed. Epoch structure: F [Nchannels x Nsamples], ChannelFlag, Leff (effective number of averaged trials), BadTrials. Reject artifact-contaminated trials via butterfly view and raster plot; record rejection rate. Edge effect constraint: epoch length must accommodate wavelet edge zone for lowest target frequency. Bad trial status stored in condition file, not individual trial files. Verify four output database folders (standard/deviant x run1/run2) with correct trial counts.",
+  "source_tutorial": 15,
+  "tutorial_slug": "epoching",
+  "source_file": "docs/labs/exercises/tutorial-15-epoching-lab.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/Epoching",
+  "citation": "Brainstorm Tutorial 15 — Epoching (https://neuroimage.usc.edu/brainstorm/Tutorials/Epoching)",
+  "difficulty": "intermediate",
+  "tags": ["brainstorm", "epoch", "meg", "preprocessing"],
+  "chunk_type": "procedure",
+  "cross_references": ["tutorial-16-averaging"],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

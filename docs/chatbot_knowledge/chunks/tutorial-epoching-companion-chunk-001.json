@@ -1,0 +1,16 @@
+{
+  "chunk_id": "tutorial-epoching-companion-001",
+  "title": "Epoching Companion > DC Offset Removal Formula",
+  "content": "Baseline correction: F_corrected[ch,t] = F[ch,t] - mu_baseline[ch], where mu_baseline[ch] = (1/N_baseline)*sum_{t=t_start}^{t_end} F[ch,t]. Removes electrode offset potentials and amplifier drift. Baseline interval choice affects ERP amplitude and cross-channel coherence at low frequencies. For SEEG: DC offsets from electrode polarization are large; aggressive baseline correction critical. Computed per-channel independently.",
+  "source_tutorial": 15,
+  "tutorial_slug": "epoching",
+  "source_file": "docs/summaries/tutorial-15-epoching-companion.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/Epoching",
+  "citation": "Brainstorm Tutorial 15 — Import Epochs (https://neuroimage.usc.edu/brainstorm/Tutorials/Epoching)",
+  "difficulty": "intermediate",
+  "tags": ["brainstorm", "epoch", "eeg", "meg", "preprocessing"],
+  "chunk_type": "concept",
+  "cross_references": ["tutorial-16-averaging"],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

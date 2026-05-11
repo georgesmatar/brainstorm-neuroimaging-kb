@@ -1,0 +1,16 @@
+{
+  "chunk_id": "colormaps-guide-chunk-002",
+  "title": "Colormaps Guide > Colormap Pitfalls in Epilepsy Neuroimaging",
+  "content": "Colormaps are not decoration — they are the final transformation between computed neural quantity and visual judgment. Jet colormap creates false hotspots due to non-linear lightness: its cyan-green peak makes equal amplitude differences appear unequal. In epilepsy source maps, a jet artifact mimicking a focal maximum can bias seizure onset zone interpretation. Use Global/Custom maximum mapping (not Local) when comparing ictal and interictal maps — Local makes both appear equally colorful regardless of amplitude. Document colormap name and bounds in methods. Research and education only. Not medical advice.",
+  "source_tutorial": 18,
+  "tutorial_slug": "colormaps",
+  "source_file": "docs/labs/reduced-tutorial/tutorial-18-colormaps-guide.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/Colormaps",
+  "citation": "Brainstorm Tutorial 18 — Colormaps (https://neuroimage.usc.edu/brainstorm/Tutorials/Colormaps)",
+  "difficulty": "advanced",
+  "tags": ["brainstorm", "visualization", "epilepsy", "source-localization"],
+  "chunk_type": "warning",
+  "cross_references": ["tutorial-22-sourceestimation"],
+  "medical_disclaimer": "Research and education only. Not medical advice.",
+  "created_at": "2026-05-09T00:00:00Z"
+}

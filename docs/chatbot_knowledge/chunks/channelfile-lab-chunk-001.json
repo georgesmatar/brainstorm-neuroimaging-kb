@@ -1,0 +1,16 @@
+{
+  "chunk_id": "channelfile-lab-chunk-001",
+  "title": "Channel File Lab > MEG-MRI Coregistration Quality Check",
+  "content": "Lab 4 exercises: Link all three CTF .ds datasets (AEF#01, AEF#02, Noise) via Review raw file; accept head shape ICP refinement. Inspect coregistration quality: CTF helmet (yellow) vs MRI head surface (grey) from four viewing angles; check head-point distance color map (green = good fit, red = poor). Identify and correct channel type errors in Edit Channel File interface — misclassified channels corrupt all downstream analysis. Dataset files: S01_AEF_20131218_01_600Hz.ds, S01_AEF_20131218_02_600Hz.ds, S01_Noise_20131218_02_600Hz.ds (each is a folder, not a single file).",
+  "source_tutorial": 4,
+  "tutorial_slug": "channelfile",
+  "source_file": "docs/labs/exercises/tutorial-04-channelfile-lab.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/ChannelFile",
+  "citation": "Brainstorm Tutorial 4 — Channel File (https://neuroimage.usc.edu/brainstorm/Tutorials/ChannelFile)",
+  "difficulty": "beginner",
+  "tags": ["brainstorm", "meg", "coregistration", "preprocessing"],
+  "chunk_type": "procedure",
+  "cross_references": [],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

@@ -1,0 +1,16 @@
+{
+  "chunk_id": "tutorial-createprotocol-companion-004",
+  "title": "Create Protocol Companion > SEEG Protocol Infrastructure for Epilepsy Research",
+  "content": "SEEG pre-surgical research requires individual anatomy at protocol level. Two-step pipeline: native contact coords (CT-MRI coregistration) → individual MRI → MNI warp. Using ICBM152 template for SEEG collapses all patients onto one anatomy, producing anatomically meaningless labels. Drug-resistant epilepsy (ILAE 2010: failure of 2 adequate ASM trials) affects ~30% of people with epilepsy. Research and education only. Not medical advice.",
+  "source_tutorial": 1,
+  "tutorial_slug": "createprotocol",
+  "source_file": "docs/summaries/tutorial-01-createprotocol-companion.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/CreateProtocol",
+  "citation": "Brainstorm Tutorial 1 — Create a New Protocol (https://neuroimage.usc.edu/brainstorm/Tutorials/CreateProtocol)",
+  "difficulty": "beginner",
+  "tags": ["brainstorm", "seeg", "epilepsy", "anatomy", "coregistration"],
+  "chunk_type": "clinical",
+  "cross_references": ["tutorial-20-headmodel", "tutorial-22-sourceestimation"],
+  "medical_disclaimer": "Research and education only. Not medical advice.",
+  "created_at": "2026-05-09T00:00:00Z"
+}

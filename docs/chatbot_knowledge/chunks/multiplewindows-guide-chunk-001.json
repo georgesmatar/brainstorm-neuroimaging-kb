@@ -1,0 +1,16 @@
+{
+  "chunk_id": "multiplewindows-guide-chunk-001",
+  "title": "Multiple Windows Guide > Layout and User Setups",
+  "content": "Tutorial 6 guide: Keep Brainstorm on one side of screen — never maximize. Select layout: Tiled (equal space), Weighted (optimal for epilepsy review with large time-series), Full area, None. Force second view of same file via right-click (not double-click). Enable Uniform amplitude scale button for direct cross-file amplitude comparison. Save desktop as User Setup (Window layout > User setups > New setup). Update graphics drivers if OpenGL rendering artifacts appear.",
+  "source_tutorial": 6,
+  "tutorial_slug": "multiplewindows",
+  "source_file": "docs/labs/reduced-tutorial/tutorial-06-multiplewindows-guide.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/MultipleWindows",
+  "citation": "Brainstorm Tutorial 6 — Multiple Windows (https://neuroimage.usc.edu/brainstorm/Tutorials/MultipleWindows)",
+  "difficulty": "beginner",
+  "tags": ["brainstorm", "visualization"],
+  "chunk_type": "procedure",
+  "cross_references": [],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

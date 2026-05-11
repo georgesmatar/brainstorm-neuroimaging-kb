@@ -1,0 +1,16 @@
+{
+  "chunk_id": "tutorial-importanatomy-companion-001",
+  "title": "Import Anatomy Companion > SCS Rigid-Body Transformation Formula",
+  "content": "r_SCS = R * r_MRI + T. Origin = (LPA+RPA)/2. x_hat = (NAS-Origin)/||NAS-Origin||. z_hat = (x_hat x (LPA-Origin))/||..||. y_hat = z_hat x x_hat. R = [x_hat|y_hat|z_hat]^T, T = -R*Origin. This 6-DOF rigid body maps MRI voxel mm space to Subject Coordinate System — the bridge between MRI anatomy and sensor space.",
+  "source_tutorial": 2,
+  "tutorial_slug": "importanatomy",
+  "source_file": "docs/summaries/tutorial-02-importanatomy-companion.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/ImportAnatomy",
+  "citation": "Brainstorm Tutorial 2 — Import the Subject Anatomy (https://neuroimage.usc.edu/brainstorm/Tutorials/ImportAnatomy)",
+  "difficulty": "beginner",
+  "tags": ["brainstorm", "mri", "anatomy", "coregistration", "math"],
+  "chunk_type": "concept",
+  "cross_references": ["tutorial-04-channelfile", "tutorial-20-headmodel"],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

@@ -1,0 +1,16 @@
+{
+  "chunk_id": "artifactsdetect-lab-chunk-001",
+  "title": "Artifact Detection Lab > Cardiac and Ocular Artifact Detection",
+  "content": "Lab 12 exercises: Visually identify cardiac artifact (QRS complex morphology, ~1Hz rate) and ocular artifact (blink = large biphasic deflection in frontal channels) before automated detection. Run three-step pipeline: heartbeat detection on cardiac channel, blink detection on EOG channel, remove simultaneous events. Verify expected event counts for both AEF#01 and AEF#02 runs. These event markers are required input for SSP cleaning in Tutorial 13. Missing/contaminated markers degrade SSP cleaning quality — misidentified QRS complexes create wrong spatial filter.",
+  "source_tutorial": 12,
+  "tutorial_slug": "artifactsdetect",
+  "source_file": "docs/labs/exercises/tutorial-12-artifactsdetect-lab.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/ArtifactsDetect",
+  "citation": "Brainstorm Tutorial 12 — Artifact Detection (https://neuroimage.usc.edu/brainstorm/Tutorials/ArtifactsDetect)",
+  "difficulty": "intermediate",
+  "tags": ["brainstorm", "artifact", "meg", "eeg", "preprocessing"],
+  "chunk_type": "procedure",
+  "cross_references": ["tutorial-13-artifactsssp"],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

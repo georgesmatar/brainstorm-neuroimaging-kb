@@ -1,0 +1,16 @@
+{
+  "chunk_id": "badchannels-guide-chunk-001",
+  "title": "Bad Channels Guide > Identifying and Marking Bad Sensors",
+  "content": "Tutorial 11 guide: Use PSD and topographic views to identify bad channels. Select channels (single-click or right-click-drag). Mark bad: right-click > Channels > Mark selected as bad (or Delete key). Verify they disappear from display. Batch-mark across files via right-click on folder. Audit with right-click > View all bad channels. Bad channels in raw files require updating both mat.ChannelFlag and mat.F.channelflag in scripts. Bad SEEG contacts near seizure onset zone produce spurious connectivity signatures.",
+  "source_tutorial": 11,
+  "tutorial_slug": "badchannels",
+  "source_file": "docs/labs/reduced-tutorial/tutorial-11-badchannels-guide.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/BadChannels",
+  "citation": "Brainstorm Tutorial 11 — Bad Channels (https://neuroimage.usc.edu/brainstorm/Tutorials/BadChannels)",
+  "difficulty": "intermediate",
+  "tags": ["brainstorm", "eeg", "meg", "seeg", "artifact", "preprocessing"],
+  "chunk_type": "procedure",
+  "cross_references": [],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

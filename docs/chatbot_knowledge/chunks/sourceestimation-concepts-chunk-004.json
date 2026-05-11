@@ -1,0 +1,16 @@
+{
+  "chunk_id": "sourceestimation-concepts-chunk-004",
+  "title": "Source Estimation > Baseline Normalization and Visualization",
+  "content": "Normalize source maps for cross-subject comparison: Process > Standardize > Baseline normalization. Z-score = (x - mean_baseline) / std_baseline; baseline interval [-100, -1.7] ms. For dSPM averaged: variance = 1/N. Average current density FIRST, then normalize — do NOT average Z-score maps across trials. Amplitude threshold: percentage of maximum. Spatial resolution ~5-10 mm. Z-scored maps enable comparison of interictal spike propagation across patients.",
+  "source_tutorial": 22,
+  "tutorial_slug": "sourceestimation",
+  "source_file": "docs/processed/tutorial-sourceestimation-concepts.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/SourceEstimation",
+  "citation": "Brainstorm Tutorial 22 — Source Estimation (https://neuroimage.usc.edu/brainstorm/Tutorials/SourceEstimation)",
+  "difficulty": "advanced",
+  "tags": ["brainstorm", "source-localization", "math", "visualization", "epilepsy"],
+  "chunk_type": "procedure",
+  "cross_references": [],
+  "medical_disclaimer": "Research and education only. Not medical advice.",
+  "created_at": "2026-05-09T00:00:00Z"
+}

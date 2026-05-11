@@ -1,0 +1,16 @@
+{
+  "chunk_id": "artifactsfilter-lab-chunk-001",
+  "title": "Artifacts Filter Lab > PSD and Notch Filtering",
+  "content": "Lab 10 exercises: Compute PSD using Welch's method; interpret spectrum to distinguish physiological oscillations from technical artifacts (powerline at 60/120/180 Hz, motion artifacts broadband). Apply notch filter at 60, 120, 180 Hz across ALL datasets including noise recording. Verify by comparing pre/post filter spectra. Notch bandwidth matters: too wide removes adjacent neural signal; too narrow leaves powerline residual. Important for HFO research: notch must not extend into HFO band (80-250 Hz). Edge effect transients at epoch boundaries corrupt spectra near epoch edges.",
+  "source_tutorial": 10,
+  "tutorial_slug": "artifactsfilter",
+  "source_file": "docs/labs/exercises/tutorial-10-artifactsfilter-lab.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/ArtifactsFilter",
+  "citation": "Brainstorm Tutorial 10 — Artifacts Filter (https://neuroimage.usc.edu/brainstorm/Tutorials/ArtifactsFilter)",
+  "difficulty": "intermediate",
+  "tags": ["brainstorm", "filter", "artifact", "preprocessing", "meg"],
+  "chunk_type": "procedure",
+  "cross_references": [],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

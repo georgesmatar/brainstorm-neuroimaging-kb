@@ -1,0 +1,16 @@
+{
+  "chunk_id": "noisecovariance-concepts-chunk-001",
+  "title": "Noise Covariance > Computation and Requirements",
+  "content": "Compute noise covariance from baseline or empty-room recordings: NoiseCov = F * F' / Nsamples. Minimum samples for full-rank matrix: N*(N+1)/2 where N = number of sensors. Source estimation algorithms require noise model to weight channels and regularize the inverse problem. Options: Compute from recordings (preferred), No noise modeling (identity matrix — last resort), Import from file/Matlab. Interictal spikes in baseline window corrupt noise estimate and degrade source localization.",
+  "source_tutorial": 21,
+  "tutorial_slug": "noisecovariance",
+  "source_file": "docs/processed/tutorial-noisecovariance-concepts.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/NoiseCovariance",
+  "citation": "Brainstorm Tutorial 21 — Noise Covariance (https://neuroimage.usc.edu/brainstorm/Tutorials/NoiseCovariance)",
+  "difficulty": "advanced",
+  "tags": ["brainstorm", "source-localization", "math", "epilepsy", "meg", "eeg"],
+  "chunk_type": "concept",
+  "cross_references": ["tutorial-22-sourceestimation"],
+  "medical_disclaimer": "Research and education only. Not medical advice.",
+  "created_at": "2026-05-09T00:00:00Z"
+}

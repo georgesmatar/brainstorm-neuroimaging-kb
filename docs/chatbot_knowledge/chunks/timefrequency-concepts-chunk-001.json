@@ -1,0 +1,16 @@
+{
+  "chunk_id": "timefrequency-concepts-chunk-001",
+  "title": "Time-Frequency > Morlet Wavelet Decomposition",
+  "content": "Morlet wavelet: psi(t,f) = exp(2*pi*i*fc*t) * exp(-t^2/(2*sigma_t^2)). TF decomposition: TF(t,f) = integral x(tau) * conj(psi(t-tau,f)) dtau. Power: |TF(t,f)|^2. Edge effect duration: FWHM_tc * fc / f / 2 seconds. Fixed time-frequency resolution tradeoff: low frequencies have poor time resolution. CRITICAL: Computing TF on averaged ERP instead of individual trials loses all induced (non-phase-locked) components. TF analysis reveals HFOs (80-500 Hz) that are biomarkers of epileptogenic tissue.",
+  "source_tutorial": 24,
+  "tutorial_slug": "timefrequency",
+  "source_file": "docs/processed/tutorial-timefrequency-concepts.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/TimeFrequency",
+  "citation": "Brainstorm Tutorial 24 — Time-Frequency (https://neuroimage.usc.edu/brainstorm/Tutorials/TimeFrequency)",
+  "difficulty": "advanced",
+  "tags": ["brainstorm", "time-frequency", "math", "eeg", "meg", "epilepsy"],
+  "chunk_type": "concept",
+  "cross_references": [],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

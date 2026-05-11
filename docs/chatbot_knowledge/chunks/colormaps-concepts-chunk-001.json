@@ -1,0 +1,16 @@
+{
+  "chunk_id": "colormaps-concepts-chunk-001",
+  "title": "Colormaps > Color Mapping Strategies",
+  "content": "Color mapping modes: Global (file-wide extrema, enables cross-time comparison), Local (current frame extrema, maximizes contrast but prevents cross-time comparison), Custom (user-defined). Formula: color_index = round((value - minimum) / (maximum - minimum) * (N-1)) + 1. In epilepsy source imaging: Global mapping ensures ictal peaks appear as true maxima; Local falsely equates background and ictal activity. Double-click colorbar to reset to defaults.",
+  "source_tutorial": 18,
+  "tutorial_slug": "colormaps",
+  "source_file": "docs/processed/tutorial-colormaps-concepts.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/Colormaps",
+  "citation": "Brainstorm Tutorial 18 — Colormaps (https://neuroimage.usc.edu/brainstorm/Tutorials/Colormaps)",
+  "difficulty": "advanced",
+  "tags": ["brainstorm", "visualization", "math"],
+  "chunk_type": "concept",
+  "cross_references": [],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

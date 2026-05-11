@@ -1,0 +1,16 @@
+{
+  "chunk_id": "reviewraw-guide-chunk-001",
+  "title": "Review Raw Guide > Recording Review Workflow",
+  "content": "Tutorial 5 guide: Open recording by right-clicking Link to Raw File > MEG > Display time series. Switch CTF epoched mode to continuous (right-click > Switch epoched/continuous). Toggle Butterfly/Column display. Select montage (Shift+A for all channels). Set resolution via CTRL+O for reproducible clinical-standard display (30 mm/s, 7 uV/mm for EEG). Apply visualization filters via Filter tab for HFO detection in epilepsy — filters are display-only and not saved.",
+  "source_tutorial": 5,
+  "tutorial_slug": "reviewraw",
+  "source_file": "docs/labs/reduced-tutorial/tutorial-05-reviewraw-guide.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/ReviewRaw",
+  "citation": "Brainstorm Tutorial 5 — Review Raw (https://neuroimage.usc.edu/brainstorm/Tutorials/ReviewRaw)",
+  "difficulty": "beginner",
+  "tags": ["brainstorm", "eeg", "meg", "seeg", "preprocessing"],
+  "chunk_type": "procedure",
+  "cross_references": [],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

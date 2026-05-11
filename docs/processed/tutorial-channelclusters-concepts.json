@@ -1,0 +1,301 @@
+{
+  "tutorial_number": 19,
+  "slug": "channelclusters",
+  "title": "Tutorial 19: Clusters of Sensors",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/ChannelClusters",
+  "medical_disclaimer": "This content is for research and education only. No output constitutes medical advice.",
+  "extraction_quality": "full",
+  "prerequisites": [
+    "Tutorial 1: CreateProtocol",
+    "Tutorial 4: ChannelFile",
+    "Tutorial 5: ReviewRaw",
+    "Tutorial 17: ExploreRecordings",
+    "Tutorial 18: Colormaps",
+    "Understanding of EEG/MEG sensor-level data",
+    "Loaded dataset with averages (standard and deviant conditions)"
+  ],
+  "steps": [
+    {
+      "step_number": 1,
+      "step_title": "Open the Cluster Tab",
+      "ten_dimensions": {
+        "what": "Adds the Cluster tab to the Brainstorm interface by clicking the [+] button next to the Scout tab and selecting 'Add: Cluster'.",
+        "why": "The Cluster tab is not visible by default; it must be explicitly added before any cluster-based analysis can be performed.",
+        "input_requirements": "Brainstorm must be running with the Scout tab visible in the interface.",
+        "output_produced": "Cluster tab appears in the Brainstorm UI panel, containing a toolbar, a list of clusters, and display options.",
+        "key_parameters": [],
+        "common_mistakes": "Confusing the Cluster tab with the Scout tab; the Cluster tab is simpler and sensor-based, while Scouts are source-space objects.",
+        "clinical_relevance": "Indirect — sensor clustering is a foundational step for grouped signal comparison that can identify condition-specific channel patterns in clinical EEG.",
+        "mathematical_basis": "N/A — UI configuration step.",
+        "limitations": "The Cluster tab is only relevant for sensor-level analysis; in MEG, source-space analysis is generally preferred.",
+        "related_concepts": ["Scout tab", "channel file", "sensor-level analysis"]
+      },
+      "parameters": []
+    },
+    {
+      "step_number": 2,
+      "step_title": "Create Clusters",
+      "ten_dimensions": {
+        "what": "Groups one or more channels into named clusters using [NEW SEL] (from graphical selection on a 2D topography) or [NEW IND] (by channel index/name/type).",
+        "why": "Clusters allow time series from multiple channels to be aggregated and compared across conditions or runs without inspecting each channel individually.",
+        "input_requirements": "A dataset must be open with a 2D topography displayed; channels must be selectable.",
+        "output_produced": "Named cluster entries (e.g., 'cmax', 'cmin') appear in the Cluster tab list and are associated with the channel file.",
+        "key_parameters": [
+          {
+            "name": "cluster_function",
+            "value": "Mean",
+            "range": "Mean and other aggregation functions (exact list [UNCERTAIN: not fully specified in source])",
+            "notes": "Function applied to aggregate multiple channels within a cluster into a single time series."
+          }
+        ],
+        "common_mistakes": "Forgetting to rename default cluster labels (e.g., 'c1') to meaningful names before saving; not saving when prompted on figure close.",
+        "clinical_relevance": "Allows grouping of electrode clusters near epileptic foci for condition-level comparison across trials.",
+        "mathematical_basis": "The cluster signal is computed as Mean(channels) across selected sensors at each time point: C(t) = (1/N) * sum_{i=1}^{N} x_i(t), where N is the number of channels in the cluster.",
+        "limitations": "Averaging multiple sensors can mask lateralized or focal effects if cluster size is too large.",
+        "related_concepts": ["channel selection", "topography", "channel file", "sensor grouping"]
+      },
+      "parameters": [
+        {
+          "name": "cluster_function",
+          "value": "Mean",
+          "range": "Mean (default); others available via Edit > Set cluster function",
+          "notes": "Determines how multi-channel clusters are collapsed to a single signal."
+        }
+      ]
+    },
+    {
+      "step_number": 3,
+      "step_title": "Display Clusters",
+      "ten_dimensions": {
+        "what": "Displays the aggregated time series for selected clusters using the [Display cluster] toolbar button, with options to overlay by cluster or by file.",
+        "why": "Visualizing cluster signals across conditions verifies that grouped channels show expected patterns and enables quick comparison between conditions.",
+        "input_requirements": "At least one cluster must be defined; at least one dataset file must be open.",
+        "output_produced": "A time series figure showing one line per cluster (Overlay: Cluster) or one graph per cluster showing multiple conditions (Overlay: Files).",
+        "key_parameters": [
+          {
+            "name": "overlay_mode",
+            "value": "Overlay: Cluster or Overlay: Files",
+            "range": "Cluster | Files",
+            "notes": "Controls whether signals are grouped by cluster or by input file/condition."
+          }
+        ],
+        "common_mistakes": "Selecting the wrong overlay mode may produce confusing graphs; Overlay: Files shows multiple conditions per cluster, while Overlay: Cluster shows multiple clusters together.",
+        "clinical_relevance": "Enables visual inspection of waveform differences between conditions (e.g., standard vs. deviant auditory response) at sensor clusters of interest.",
+        "mathematical_basis": "Display applies the cluster function (e.g., Mean) to produce one scalar time series per cluster per condition.",
+        "limitations": "Visual comparison alone is not statistically rigorous; formal testing requires the process pipeline.",
+        "related_concepts": ["time series display", "overlay", "condition comparison", "cluster function"]
+      },
+      "parameters": [
+        {
+          "name": "overlay_mode",
+          "value": "Overlay: Cluster",
+          "range": "Cluster | Files",
+          "notes": "Overlay: Cluster = one graph, multiple cluster signals. Overlay: Files = one graph per cluster, multiple condition signals."
+        }
+      ]
+    },
+    {
+      "step_number": 4,
+      "step_title": "Apply Clusters from Database Explorer",
+      "ten_dimensions": {
+        "what": "Applies saved clusters to multiple files at once via right-click > 'Clusters time series' in the database explorer.",
+        "why": "Enables batch review of cluster signals across multiple runs or files without opening each file individually.",
+        "input_requirements": "Clusters must be saved in the channel file; multiple dataset files must be selected in the database explorer.",
+        "output_produced": "A single graph showing cluster time series across all selected runs, enabling cross-run consistency verification.",
+        "key_parameters": [],
+        "common_mistakes": "Not saving clusters before attempting batch display; clusters are only retained if the user confirms saving to the channel file when closing figures.",
+        "clinical_relevance": "Useful for verifying electrode cluster behavior is consistent across multi-run clinical EEG recordings.",
+        "mathematical_basis": "N/A — UI batch display step using the pre-defined cluster function.",
+        "limitations": "Only displays; does not save computed cluster signals to the database.",
+        "related_concepts": ["database explorer", "batch processing", "channel file", "multi-run analysis"]
+      },
+      "parameters": []
+    },
+    {
+      "step_number": 5,
+      "step_title": "Extract Cluster Time Series (Process)",
+      "ten_dimensions": {
+        "what": "Runs the 'Extract > Clusters time series' process to compute cluster signals and save them as matrix files in the database.",
+        "why": "Saving cluster signals as database files enables downstream statistical analysis and scripting on reduced-dimension data.",
+        "input_requirements": "Files of interest selected in Process1; clusters defined in the channel file.",
+        "output_produced": "One matrix file per input file (or one concatenated matrix file if 'Concatenate' option selected) containing the cluster time series.",
+        "key_parameters": [
+          {
+            "name": "concatenate",
+            "value": "false (default)",
+            "range": "true | false",
+            "notes": "If true, cluster signals from all input files are saved in a single matrix file; if false, one file per input."
+          }
+        ],
+        "common_mistakes": "Not selecting Concatenate when downstream scripts expect a single combined file.",
+        "clinical_relevance": "Allows extraction of specific electrode group signals for statistical comparison in clinical research protocols.",
+        "mathematical_basis": "Applies cluster function (Mean) to produce [N_clusters x N_timepoints] matrix per input file.",
+        "limitations": "Output files are matrix format; not directly visualizable as EEG/MEG recordings.",
+        "related_concepts": ["process pipeline", "matrix file", "batch extraction", "cluster function"]
+      },
+      "parameters": [
+        {
+          "name": "concatenate",
+          "value": "false",
+          "range": "true | false",
+          "notes": "Controls whether all cluster signals are merged into a single output file."
+        }
+      ]
+    },
+    {
+      "step_number": 6,
+      "step_title": "Import Clusters via Process",
+      "ten_dimensions": {
+        "what": "Uses the 'Import > Channel file > Import clusters of channels' process to load saved cluster definitions into multiple datasets automatically.",
+        "why": "Allows the same cluster definitions to be reused across multiple datasets without manual recreation for each subject or condition.",
+        "input_requirements": "At least one data file per folder where clusters should be applied; a cluster file exported from the Cluster tab using the [Save] button.",
+        "output_produced": "Cluster definitions added to channel files for all targeted folders.",
+        "key_parameters": [],
+        "common_mistakes": "Not exporting the cluster file from the Cluster tab before attempting to import; providing a data file from only some folders.",
+        "clinical_relevance": "Ensures identical electrode groupings are applied across all subjects in a multi-subject clinical study.",
+        "mathematical_basis": "N/A — UI/database management step.",
+        "limitations": "Only adds clusters once per channel file even if multiple data files from the same folder are provided.",
+        "related_concepts": ["channel file", "batch import", "cross-subject analysis", "cluster portability"]
+      },
+      "parameters": []
+    },
+    {
+      "step_number": 7,
+      "step_title": "Scripting with db_set_clusters",
+      "ten_dimensions": {
+        "what": "Uses the MATLAB function db_set_clusters.m to programmatically add, copy, or remove clusters from channel files across the database.",
+        "why": "Enables fully automated cluster management in batch pipelines without any GUI interaction.",
+        "input_requirements": "Valid MATLAB environment with Brainstorm running; iStudy indices or channel file paths; sClusters structure.",
+        "output_produced": "Clusters added to or removed from specified channel files in the Brainstorm database.",
+        "key_parameters": [
+          {
+            "name": "ChannelFile",
+            "value": "path string or []",
+            "range": "string | []",
+            "notes": "Source channel file for copying clusters; empty [] when defining clusters programmatically."
+          },
+          {
+            "name": "target",
+            "value": "iStudy | 'AllConditions' | 'AllSubjects'",
+            "range": "integer | string",
+            "notes": "Specifies which channel files receive the clusters."
+          },
+          {
+            "name": "sClusters",
+            "value": "array of structures or []",
+            "range": "struct array | []",
+            "notes": "Cluster definitions to add; [] removes all clusters."
+          }
+        ],
+        "common_mistakes": "Calling clear or clear all in MATLAB while Brainstorm is running (corrupts internal state).",
+        "clinical_relevance": "Enables standardized cluster definitions to be applied identically across all subjects in a large-scale epilepsy EEG study.",
+        "mathematical_basis": "N/A — database management scripting step.",
+        "limitations": "Requires knowledge of Brainstorm internal database indexing (iStudy); errors in indices can overwrite wrong channel files.",
+        "related_concepts": ["MATLAB scripting", "db_set_clusters", "db_template", "panel_cluster", "batch automation"]
+      },
+      "parameters": [
+        {
+          "name": "db_set_clusters arguments",
+          "value": "(ChannelFile, target, sClusters)",
+          "range": "See function header",
+          "notes": "Read function header for full parameter documentation."
+        }
+      ]
+    }
+  ],
+  "concepts": [
+    {
+      "term": "Cluster",
+      "definition": "A named group of one or more EEG/MEG channels whose signals can be aggregated (e.g., averaged) for analysis.",
+      "category": "signal"
+    },
+    {
+      "term": "Cluster function",
+      "definition": "The mathematical operation (default: Mean) applied to aggregate multiple channel time series within a cluster into a single signal.",
+      "category": "algorithm"
+    },
+    {
+      "term": "Overlay: Cluster",
+      "definition": "A display mode that shows time series for multiple clusters on the same graph.",
+      "category": "visualization"
+    },
+    {
+      "term": "Overlay: Files",
+      "definition": "A display mode that shows one graph per cluster, with each graph overlaying signals from multiple files or conditions.",
+      "category": "visualization"
+    },
+    {
+      "term": "Cluster tab",
+      "definition": "A Brainstorm interface tab (not shown by default) used to create, edit, and display channel clusters.",
+      "category": "software"
+    },
+    {
+      "term": "Matrix file",
+      "definition": "A Brainstorm database file format storing extracted time series data (e.g., cluster signals) that is not directly formatted as EEG/MEG recordings.",
+      "category": "format"
+    },
+    {
+      "term": "db_set_clusters",
+      "definition": "A MATLAB function for programmatically adding, copying, or removing cluster definitions from Brainstorm channel files.",
+      "category": "software"
+    },
+    {
+      "term": "Scout tab",
+      "definition": "A Brainstorm interface tab for managing regions of interest in source space (analogous to the Cluster tab but for source-level analysis).",
+      "category": "software"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "cluster_function",
+      "value": "Mean",
+      "range": "Mean; others via Edit > Set cluster function",
+      "notes": "Applied to multi-channel clusters to produce a single time series."
+    },
+    {
+      "name": "overlay_mode",
+      "value": "Overlay: Cluster",
+      "range": "Cluster | Files",
+      "notes": "Controls how cluster signals are grouped in display."
+    },
+    {
+      "name": "concatenate",
+      "value": "false",
+      "range": "true | false",
+      "notes": "In Extract process: if true, all cluster signals merged into one matrix file."
+    }
+  ],
+  "file_formats": [".mat (channel file with embedded clusters)", ".mat (matrix file — extracted cluster time series)"],
+  "menu_paths": [
+    "[+] button next to Scout tab > Add: Cluster",
+    "Edit > Rename (cluster)",
+    "Edit > Set cluster function",
+    "Right-click on selected files > Clusters time series",
+    "Process1 > Extract > Clusters time series",
+    "Process1 > Import > Channel file > Import clusters of channels"
+  ],
+  "external_tools": [],
+  "clinical_connections": [
+    "Grouping electrodes near suspected epileptic foci for focused signal analysis across conditions",
+    "Comparing cluster waveforms between seizure-free and seizure-present epochs",
+    "Standardizing electrode groups across subjects in multi-subject epilepsy studies"
+  ],
+  "mathematical_concepts": [
+    "Cluster mean: C(t) = (1/N) * sum_{i=1}^{N} x_i(t) where N is the number of channels",
+    "Signal aggregation via user-selectable cluster functions (default: arithmetic mean)"
+  ],
+  "concept_connections": [
+    {"from": "Cluster tab", "to": "Scout tab", "relationship": "contrasts"},
+    {"from": "Cluster", "to": "channel file", "relationship": "is_a_type_of"},
+    {"from": "cluster_function", "to": "Cluster", "relationship": "prerequisite"},
+    {"from": "Cluster", "to": "Extract cluster time series process", "relationship": "enables"},
+    {"from": "db_set_clusters", "to": "Cluster", "relationship": "enables"}
+  ],
+  "uncertainty_flags": [
+    "[UNCERTAIN: Full list of available cluster functions beyond 'Mean' not specified in source]"
+  ],
+  "content_gaps": [
+    "[CONTENT GAP: No screenshot confirmation of what the Cluster tab looks like after creation]",
+    "[CONTENT GAP: No explicit list of all available cluster aggregation functions]"
+  ]
+}

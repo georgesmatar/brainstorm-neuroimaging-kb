@@ -1,0 +1,16 @@
+{
+  "chunk_id": "colormaps-concepts-chunk-002",
+  "title": "Colormaps > Perceptually Uniform Colormaps",
+  "content": "Recommended colormaps: viridis (blue-green-yellow, colorblind-friendly), magma (black-purple-orange-white), Turbo (improved rainbow). Non-perceptually-uniform colormaps (jet, rainbow) create false visual boundaries and perceptual hotspots — equal data differences appear as unequal visual differences. Avoid jet for quantitative comparisons. Non-uniform colormaps can create apparent 'hotspots' in epilepsy source maps that are colormap artifacts rather than true high-amplitude regions.",
+  "source_tutorial": 18,
+  "tutorial_slug": "colormaps",
+  "source_file": "docs/processed/tutorial-colormaps-concepts.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/Colormaps",
+  "citation": "Brainstorm Tutorial 18 — Colormaps (https://neuroimage.usc.edu/brainstorm/Tutorials/Colormaps)",
+  "difficulty": "advanced",
+  "tags": ["brainstorm", "visualization"],
+  "chunk_type": "warning",
+  "cross_references": [],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

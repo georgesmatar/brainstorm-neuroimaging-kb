@@ -1,0 +1,16 @@
+{
+  "chunk_id": "tutorial-artifactsdetect-companion-001",
+  "title": "Artifact Detection Companion > Threshold-Based Detection Algorithm",
+  "content": "Artifact detection algorithm: (1) bandpass filter x_f(t)=H(f_low,f_high)*x(t); (2) threshold T=N*sigma(x_f); (3) detect local maxima where |x_f(t)|>T; (4) apply refractory period to remove duplicates where delta_t < t_min. Output: event markers (not cleaned data) used as training data for SSP (Tutorial 13). Sensitivity/specificity tradeoff: lower N catches more artifacts but risks flagging neural events (spikes as ECG artifacts).",
+  "source_tutorial": 12,
+  "tutorial_slug": "artifactsdetect",
+  "source_file": "docs/summaries/tutorial-12-artifactsdetect-companion.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/ArtifactsDetect",
+  "citation": "Brainstorm Tutorial 12 — Artifact Detection (https://neuroimage.usc.edu/brainstorm/Tutorials/ArtifactsDetect)",
+  "difficulty": "intermediate",
+  "tags": ["brainstorm", "artifact", "meg", "eeg", "preprocessing"],
+  "chunk_type": "concept",
+  "cross_references": ["tutorial-13-artifactsssp"],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

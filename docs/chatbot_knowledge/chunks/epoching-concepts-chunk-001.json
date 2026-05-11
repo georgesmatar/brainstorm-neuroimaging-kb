@@ -1,0 +1,16 @@
+{
+  "chunk_id": "epoching-concepts-chunk-001",
+  "title": "Epoching > Import Epochs into Database",
+  "content": "Import epochs: right-click Run > Import in database. Parameters: epoch time [-100, +500] ms; Apply SSP: checked; Remove DC Offset: checked; DC baseline [-100, -1.7] ms. DC offset removal: channel_corrected[t] = channel[t] - mean(channel[t_baseline_start : t_baseline_end]). Trials overlapping BAD segments are automatically tagged as bad (red dots). Forgetting SSP projectors during import produces uncleaned epochs.",
+  "source_tutorial": 15,
+  "tutorial_slug": "epoching",
+  "source_file": "docs/processed/tutorial-epoching-concepts.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/Epoching",
+  "citation": "Brainstorm Tutorial 15 — Epoching (https://neuroimage.usc.edu/brainstorm/Tutorials/Epoching)",
+  "difficulty": "intermediate",
+  "tags": ["brainstorm", "eeg", "meg", "epoch", "preprocessing"],
+  "chunk_type": "procedure",
+  "cross_references": ["tutorial-13-artifactsssp", "tutorial-14-badsegments"],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

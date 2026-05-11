@@ -1,0 +1,16 @@
+{
+  "chunk_id": "tutorial-createprotocol-companion-005",
+  "title": "Create Protocol Companion > Alternatives Comparison",
+  "content": "Brainstorm: integrated GUI, MEG/EEG/SEEG, proprietary .mat format, not BIDS-native. BIDS: open standard for sharing, not an analysis environment. MNE-Python: Python, BIDS-native, SEEG less mature. SPM/FieldTrip: flexible scripting, steeper curve. EEGLAB: mature EEG only, no SEEG/MRI. Prefer Brainstorm when MEG/SEEG source modeling in one environment is the requirement.",
+  "source_tutorial": 1,
+  "tutorial_slug": "createprotocol",
+  "source_file": "docs/summaries/tutorial-01-createprotocol-companion.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/CreateProtocol",
+  "citation": "Brainstorm Tutorial 1 — Create a New Protocol (https://neuroimage.usc.edu/brainstorm/Tutorials/CreateProtocol)",
+  "difficulty": "beginner",
+  "tags": ["brainstorm", "eeg", "meg", "seeg", "python", "matlab"],
+  "chunk_type": "concept",
+  "cross_references": [],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

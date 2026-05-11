@@ -1,0 +1,16 @@
+{
+  "chunk_id": "sourceestimation-concepts-chunk-001",
+  "title": "Source Estimation > Algorithm Selection",
+  "content": "Three source estimation algorithms: Minimum Norm Imaging (MN) — minimizes ||w||^2, depth bias toward superficial sources; dSPM — MN normalized by noise covariance (z-scores); LCMV beamformer — linearly constrained minimum variance spatial filter, suppresses correlated sources; dipole modeling — cannot handle distributed generators. Algorithm choice affects ability to localize seizure onset zone. Beamforming resolves deep limbic sources better than MN.",
+  "source_tutorial": 22,
+  "tutorial_slug": "sourceestimation",
+  "source_file": "docs/processed/tutorial-sourceestimation-concepts.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/SourceEstimation",
+  "citation": "Brainstorm Tutorial 22 — Source Estimation (https://neuroimage.usc.edu/brainstorm/Tutorials/SourceEstimation)",
+  "difficulty": "advanced",
+  "tags": ["brainstorm", "source-localization", "eeg", "meg", "epilepsy", "math"],
+  "chunk_type": "concept",
+  "cross_references": ["tutorial-20-headmodel", "tutorial-21-noisecovariance"],
+  "medical_disclaimer": "Research and education only. Not medical advice.",
+  "created_at": "2026-05-09T00:00:00Z"
+}

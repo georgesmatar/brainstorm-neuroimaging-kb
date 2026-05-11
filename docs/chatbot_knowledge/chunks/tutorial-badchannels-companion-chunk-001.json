@@ -1,0 +1,16 @@
+{
+  "chunk_id": "tutorial-badchannels-companion-001",
+  "title": "Bad Channels Companion > Variable-N Channel Averaging",
+  "content": "When channels are bad in different trial subsets: avg(ch) = sum_{k: ChannelFlag_k(ch)=1} x_k(ch) / N_eff(ch), where N_eff(ch) = count of good trials for that channel. Each channel's average uses its own effective N. Prevents exclusion of entire trials when only one channel is bad on that trial. ChannelFlag = -1 marks bad; stored in mat.ChannelFlag and mat.F.channelflag fields.",
+  "source_tutorial": 11,
+  "tutorial_slug": "badchannels",
+  "source_file": "docs/summaries/tutorial-11-badchannels-companion.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/BadChannels",
+  "citation": "Brainstorm Tutorial 11 — Bad Channels (https://neuroimage.usc.edu/brainstorm/Tutorials/BadChannels)",
+  "difficulty": "intermediate",
+  "tags": ["brainstorm", "artifact", "eeg", "meg", "average"],
+  "chunk_type": "concept",
+  "cross_references": ["tutorial-16-averaging"],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

@@ -1,0 +1,16 @@
+{
+  "chunk_id": "sourceestimation-concepts-chunk-002",
+  "title": "Source Estimation > MNE Mathematical Basis",
+  "content": "MNE finds minimum total power source distribution: argmin ||w||^2 subject to Lw = d. Imaging kernel: ImagingKernel = (L'*C_n^-1*L + lambda*I)^-1 * L'*C_n^-1. Source amplitude = ImagingKernel * recordings. dSPM: source_zscore = source / sqrt(diag(ImagingKernel * NoiseCov * ImagingKernel')). Default regularization: L2 = 0.1, SNR amplitude = 3 (power SNR = 9). Kernel-only output preferred over full results (~45 MB per file). Regularization affects depth sensitivity for deep epileptic foci.",
+  "source_tutorial": 22,
+  "tutorial_slug": "sourceestimation",
+  "source_file": "docs/processed/tutorial-sourceestimation-concepts.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/SourceEstimation",
+  "citation": "Brainstorm Tutorial 22 — Source Estimation (https://neuroimage.usc.edu/brainstorm/Tutorials/SourceEstimation)",
+  "difficulty": "advanced",
+  "tags": ["brainstorm", "source-localization", "math", "eeg", "meg"],
+  "chunk_type": "concept",
+  "cross_references": ["tutorial-20-headmodel", "tutorial-21-noisecovariance"],
+  "medical_disclaimer": "Research and education only. Not medical advice.",
+  "created_at": "2026-05-09T00:00:00Z"
+}

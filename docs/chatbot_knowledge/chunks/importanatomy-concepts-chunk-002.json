@@ -1,0 +1,16 @@
+{
+  "chunk_id": "importanatomy-concepts-chunk-002",
+  "title": "Import Anatomy > Fiducial Points",
+  "content": "Set NAS (nasion), LPA (left pre-auricular), RPA (right pre-auricular) landmarks in MRI Viewer to define the Subject Coordinate System. Tutorial-specific values: NAS 127,213,139; LPA 52,113,96; RPA 202,113,91. Three fiducials define an orthogonal coordinate transformation (R [3x3] rotation + T [3x1] translation). Misidentifying ear fiducials introduces rotational errors; 5mm error degrades source localization by ~1cm.",
+  "source_tutorial": 2,
+  "tutorial_slug": "importanatomy",
+  "source_file": "docs/processed/tutorial-importanatomy-concepts.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/ImportAnatomy",
+  "citation": "Brainstorm Tutorial 2 — Import Anatomy (https://neuroimage.usc.edu/brainstorm/Tutorials/ImportAnatomy)",
+  "difficulty": "beginner",
+  "tags": ["brainstorm", "anatomy", "coregistration", "eeg", "meg"],
+  "chunk_type": "procedure",
+  "cross_references": ["tutorial-04-channelfile"],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

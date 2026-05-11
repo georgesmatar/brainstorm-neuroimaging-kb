@@ -1,0 +1,16 @@
+{
+  "chunk_id": "statistics-lab-chunk-001",
+  "title": "Statistics Lab > Parametric, Permutation, and Cluster-Based Tests",
+  "content": "Lab 26 exercises: Assess normality on individual trial values (not condition averages). Run parametric Student's t-test; apply FDR correction to produce corrected sensor-time significance map. Run nonparametric permutation test; compare output to parametric — divergence indicates normality violation. Apply FieldTrip cluster-based correction; interpret output as spatiotemporal clusters (not individual points). Select correct test for source-level data: non-rectified maps → parametric t-test; rectified/power maps → permutation test. Running t-test on power values is explicitly incorrect (chi-squared distribution).",
+  "source_tutorial": 26,
+  "tutorial_slug": "statistics",
+  "source_file": "docs/labs/exercises/tutorial-26-statistics-lab.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/Statistics",
+  "citation": "Brainstorm Tutorial 26 — Statistics (https://neuroimage.usc.edu/brainstorm/Tutorials/Statistics)",
+  "difficulty": "advanced",
+  "tags": ["brainstorm", "statistics", "eeg", "meg", "source-localization"],
+  "chunk_type": "procedure",
+  "cross_references": ["tutorial-25-difference"],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

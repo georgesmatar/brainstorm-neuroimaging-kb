@@ -1,0 +1,331 @@
+{
+  "tutorial_number": 2,
+  "tutorial_slug": "importanatomy",
+  "tutorial_title": "Tutorial 2: Import the Subject Anatomy",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/ImportAnatomy",
+  "extracted_at": "2026-05-04T00:00:00",
+  "medical_disclaimer": "This content is for research and education only. No output constitutes medical advice.",
+  "extraction_quality": "full",
+  "prerequisites": [
+    "Tutorial 1: Create a new protocol (protocol TutorialIntroduction must exist)",
+    "FreeSurfer (or compatible tool) segmentation results for subject MRI",
+    "T1-weighted MRI scan available",
+    "sample_introduction.zip dataset downloaded and extracted outside Brainstorm directories"
+  ],
+  "key_terms": [
+    {
+      "term": "T1-weighted MRI",
+      "definition": "A structural MRI acquisition providing high tissue contrast useful for identifying brain anatomy, cortical surfaces, and fiducial landmarks.",
+      "category": "format"
+    },
+    {
+      "term": "FreeSurfer",
+      "definition": "An open-source neuroimaging software package that performs cortical surface reconstruction, parcellation, and subcortical segmentation from T1 MRI.",
+      "category": "software"
+    },
+    {
+      "term": "Cortex envelope",
+      "definition": "A triangulated mesh surface representing the outer boundary of the cerebral cortex, required for MEG/EEG source estimation.",
+      "category": "anatomy"
+    },
+    {
+      "term": "Head surface",
+      "definition": "A triangulated mesh representing the outer boundary of the head, used for forward model computation and sensor-MRI coregistration.",
+      "category": "anatomy"
+    },
+    {
+      "term": "Fiducial points",
+      "definition": "Anatomical landmarks (nasion, left ear, right ear) identified on the MRI that define the Subject Coordinate System (SCS) used for MEG/EEG sensor registration.",
+      "category": "anatomy"
+    },
+    {
+      "term": "Subject Coordinate System (SCS)",
+      "definition": "A coordinate system defined by three fiducial points (NAS, LPA, RPA) used to register MEG/EEG sensors onto the subject's MRI.",
+      "category": "algorithm"
+    },
+    {
+      "term": "Neuroimaging Coordinate System (NCS)",
+      "definition": "An MRI-based coordinate system defined by anterior commissure, posterior commissure, and interhemispheric point, used for MNI normalization.",
+      "category": "algorithm"
+    },
+    {
+      "term": "MNI normalization",
+      "definition": "A spatial transformation mapping a subject's MRI to the MNI ICBM152 standard space, enabling cross-subject and cross-modality comparison.",
+      "category": "algorithm"
+    },
+    {
+      "term": "ASEG parcellation",
+      "definition": "FreeSurfer's automatic subcortical segmentation volume atlas assigning labels to subcortical structures in volumetric space.",
+      "category": "anatomy"
+    },
+    {
+      "term": "Nasion (NAS)",
+      "definition": "The midline bony landmark at the junction of the nasal and frontal bones, one of three SCS fiducial points.",
+      "category": "anatomy"
+    },
+    {
+      "term": "Left/Right Preauricular point (LPA/RPA)",
+      "definition": "Anatomical points at the ear (junction of tragus and helix), two of three SCS fiducial points used for MEG/EEG coregistration.",
+      "category": "anatomy"
+    },
+    {
+      "term": "Anterior Commissure (AC)",
+      "definition": "A white matter fiber bundle at the midline used as an NCS fiducial reference point for MNI normalization.",
+      "category": "anatomy"
+    },
+    {
+      "term": "maff8",
+      "definition": "Brainstorm's embedded MNI normalization method based on affine co-registration with the MNI ICBM152 template using SPM12 tissue probability maps.",
+      "category": "algorithm"
+    },
+    {
+      "term": "Cortex surface vertices",
+      "definition": "The number of points defining the downsampled cortical mesh surface (default 15000), balancing spatial resolution against computation speed.",
+      "category": "statistics"
+    },
+    {
+      "term": "CAT12",
+      "definition": "Computational Anatomy Toolbox for SPM12, an alternative to FreeSurfer for cortical segmentation, fully interfaced as a Brainstorm plugin.",
+      "category": "software"
+    }
+  ],
+  "menu_paths": [
+    "File > New subject",
+    "Right-click subject folder > New subject",
+    "Right-click subject folder > Import anatomy folder",
+    "Right-click MRI > MNI normalization",
+    "Right-click figure > Edit fiducials positions > MRI coordinates",
+    "Right-click MRI > Display",
+    "File > Edit preferences > Software or Disabled (OpenGL)"
+  ],
+  "file_formats": [
+    ".nii",
+    ".mgz",
+    ".mat",
+    ".zip"
+  ],
+  "external_tools": [
+    {
+      "name": "FreeSurfer",
+      "purpose": "Primary tool for cortical surface extraction and parcellation from T1 MRI; produces files imported by Brainstorm"
+    },
+    {
+      "name": "BrainSuite",
+      "purpose": "Alternative segmentation tool for cortical surface extraction"
+    },
+    {
+      "name": "BrainVISA",
+      "purpose": "Alternative segmentation tool for cortical surface extraction"
+    },
+    {
+      "name": "CAT12",
+      "purpose": "SPM12-based segmentation tool, fully interfaced as a Brainstorm plugin for cortical surface computation"
+    },
+    {
+      "name": "CIVET",
+      "purpose": "Alternative cortical surface extraction pipeline"
+    },
+    {
+      "name": "SPM12",
+      "purpose": "Provides tissue probability maps required for MNI normalization (maff8 method); Unified Segmentation method (Ashburner & Friston 2005)"
+    }
+  ],
+  "steps": [
+    {
+      "step_number": 1,
+      "step_title": "Create a new subject",
+      "ten_dimensions": {
+        "what": "Add a new subject entry to the TutorialIntroduction protocol by right-clicking the protocol folder and selecting New subject.",
+        "why": "Subjects are the containers for both anatomy and functional data; a subject must exist before any data can be imported.",
+        "data": "No data yet; subject metadata record created",
+        "formats": ".mat (brainstormsubject.mat created in anat folder)",
+        "math": "N/A — UI configuration step",
+        "failures": "Right-click may not work on some Apple trackpads due to Java/Matlab compatibility; use external two-button mouse as workaround.",
+        "verify": "Subject folder appears under protocol in anatomy view of database explorer.",
+        "epilepsy": "Indirect — required first step before importing any patient anatomy.",
+        "connectivity": "Indirect.",
+        "pipeline": "Subject creation precedes all anatomy and functional data import steps in every pipeline."
+      },
+      "parameters": []
+    },
+    {
+      "step_number": 2,
+      "step_title": "Import the FreeSurfer anatomy folder",
+      "ten_dimensions": {
+        "what": "Import the FreeSurfer segmentation output folder into Brainstorm, specifying the cortex surface vertex count and file format.",
+        "why": "Brain source estimation requires a cortex mesh and head surface that Brainstorm cannot generate from raw MRI; FreeSurfer provides these pre-computed surfaces.",
+        "data": "FreeSurfer output directory containing MRI volume, pial surfaces, white matter surfaces, subcortical labels, and atlases",
+        "formats": ".nii (or .mgz), FreeSurfer surface files, ASEG volume atlas",
+        "math": "Surface downsampling uses mesh decimation algorithms to reduce vertex count from ~336,000 to 15,000 while preserving topology.",
+        "failures": "Incorrect folder selection; importing FreeSurfer folder with incomplete segmentation; selecting wrong format (e.g., basic FreeSurfer vs. FreeSurfer + Volume atlases); insufficient disk space for ASEG import.",
+        "verify": "Anatomy folder populates with MRI, cortex surfaces (high and low resolution), head mask, white/mid surfaces, and subcortical structures; 3D cortex and scalp visualization available.",
+        "epilepsy": "Direct — cortical surface quality directly affects SEEG/MEG source localization accuracy for seizure onset zone mapping.",
+        "connectivity": "Direct — the cortical mesh defines the source space used in all connectivity analyses; vertex count determines spatial resolution of connectivity maps.",
+        "pipeline": "Anatomy import is the anatomical foundation step; all forward modeling, source estimation, and connectivity pipelines depend on this output."
+      },
+      "parameters": [
+        {
+          "name": "Cortex surface vertices",
+          "value": "15000",
+          "range": "Typically 5000-75000",
+          "notes": "Default 15000 balances accuracy and computation speed; higher values increase source estimation precision but slow computation"
+        },
+        {
+          "name": "File format",
+          "value": "FreeSurfer + Volume atlases",
+          "range": "FreeSurfer | FreeSurfer + Volume atlases | FreeSurfer + cortical thickness",
+          "notes": "Volume atlases option imports ASEG parcellation (slower, larger); cortical thickness option imports thickness as source files"
+        }
+      ]
+    },
+    {
+      "step_number": 3,
+      "step_title": "Set fiducial points in MRI Viewer",
+      "ten_dimensions": {
+        "what": "Identify and mark the nasion (NAS), left ear (LPA), and right ear (RPA) anatomical landmarks in the MRI Viewer to define the Subject Coordinate System.",
+        "why": "The SCS fiducials are required to register MEG/EEG sensor positions onto the MRI; errors in fiducial placement propagate directly into source localization accuracy.",
+        "data": "T1 MRI volume displayed in axial/coronal/sagittal views",
+        "formats": ".mat (SCS coordinates saved in subjectimage_*.mat)",
+        "math": "The three fiducial points define an orthogonal coordinate transformation (rotation matrix R [3x3] and translation vector T [3x1]) from MRI voxel space to SCS millimeter space.",
+        "failures": "Misidentifying ear fiducials (tragus vs. helix vs. canal) introduces rotational errors; nasion misplacement affects anterior-posterior axis; errors of even 5mm can degrade source localization by 1cm or more.",
+        "verify": "MRI Viewer shows fiducial markers at correct anatomical locations; marker visible on left cheek; coordinate values appear in viewer.",
+        "epilepsy": "Direct — SCS accuracy determines how well SEEG/MEG source estimates co-register with the implanted electrode locations visible on post-implant CT.",
+        "connectivity": "Direct — SCS defines the coordinate system in which connectivity results are expressed and compared across subjects.",
+        "pipeline": "Fiducial accuracy is the single most important quality determinant for source-level connectivity and seizure onset zone localization."
+      },
+      "parameters": [
+        {
+          "name": "NAS MRI coordinates",
+          "value": "127, 213, 139",
+          "range": "Subject-specific",
+          "notes": "Tutorial dataset specific coordinates; must be re-identified for each subject"
+        },
+        {
+          "name": "LPA MRI coordinates",
+          "value": "52, 113, 96",
+          "range": "Subject-specific",
+          "notes": "Left preauricular point"
+        },
+        {
+          "name": "RPA MRI coordinates",
+          "value": "202, 113, 91",
+          "range": "Subject-specific",
+          "notes": "Right preauricular point"
+        },
+        {
+          "name": "AC MRI coordinates",
+          "value": "127, 119, 149",
+          "range": "Subject-specific",
+          "notes": "Optional; set automatically by MNI normalization"
+        },
+        {
+          "name": "PC MRI coordinates",
+          "value": "128, 93, 141",
+          "range": "Subject-specific",
+          "notes": "Optional; set automatically by MNI normalization"
+        },
+        {
+          "name": "IH MRI coordinates",
+          "value": "131, 114, 206",
+          "range": "Subject-specific",
+          "notes": "Optional interhemispheric point; set automatically by MNI normalization"
+        }
+      ]
+    },
+    {
+      "step_number": 4,
+      "step_title": "Compute MNI normalization",
+      "ten_dimensions": {
+        "what": "Compute the affine transformation mapping the subject's MRI to the MNI ICBM152 standard space using the maff8 method embedded in Brainstorm.",
+        "why": "MNI coordinates enable comparison of source localization results with published literature, atlases, and other subjects; they are also required for volume parcellation-based source models.",
+        "data": "T1 MRI volume, SPM12 tissue probability maps (downloaded automatically)",
+        "formats": ".mat (NCS fields saved in subjectimage_*.mat including R [3x3], T [3x1] for linear, or y/iy deformation fields for non-linear)",
+        "math": "Affine co-registration minimizes voxel intensity difference between subject MRI and ICBM152 template using SPM12's unified segmentation framework (Ashburner & Friston, NeuroImage 2005); produces 12-parameter affine transformation.",
+        "failures": "Offline Brainstorm cannot download SPM12 tissue probability maps; macOS may block mexmaci64 files requiring security override; incorrect AC/PC/IH points after automatic setting should be manually verified.",
+        "verify": "New information line appears in MRI Viewer showing MNI coordinates; AC, PC, IH points auto-populated and visible in correct anatomical locations.",
+        "epilepsy": "Direct — MNI coordinates allow reporting seizure onset zone locations in standard space for comparison with published epilepsy cohorts.",
+        "connectivity": "Direct — MNI space is required for group-level connectivity analyses and comparison of epileptic networks across patients.",
+        "pipeline": "MNI normalization enables atlas-based parcellation of connectivity results and is prerequisite for any group-level or normative comparison analysis."
+      },
+      "parameters": [
+        {
+          "name": "Normalization method",
+          "value": "maff8",
+          "range": "maff8 (affine) | segment (SPM12, non-linear)",
+          "notes": "maff8 embedded in Brainstorm; does not require SPM12 installation but requires tissue probability map download"
+        }
+      ]
+    }
+  ],
+  "concept_connections": [
+    {
+      "from": "Fiducial points (NAS/LPA/RPA)",
+      "to": "Subject Coordinate System (SCS)",
+      "relationship": "prerequisite"
+    },
+    {
+      "from": "Subject Coordinate System (SCS)",
+      "to": "MEG/EEG sensor coregistration",
+      "relationship": "prerequisite"
+    },
+    {
+      "from": "FreeSurfer cortex mesh",
+      "to": "Source estimation",
+      "relationship": "prerequisite"
+    },
+    {
+      "from": "MNI normalization",
+      "to": "Group-level connectivity analysis",
+      "relationship": "prerequisite"
+    },
+    {
+      "from": "ASEG parcellation",
+      "to": "Subcortical source modeling",
+      "relationship": "enables"
+    },
+    {
+      "from": "maff8",
+      "to": "SPM12 Unified Segmentation",
+      "relationship": "is_a_type_of"
+    },
+    {
+      "from": "FreeSurfer",
+      "to": "CAT12",
+      "relationship": "contrasts"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "Cortex surface vertices",
+      "value": "15000",
+      "range": "5000-75000 [APPROX]",
+      "notes": "Downsampled from FreeSurfer's ~336,000 vertex pial surface"
+    },
+    {
+      "name": "MNI normalization method",
+      "value": "maff8",
+      "range": "maff8 | segment",
+      "notes": "maff8 is affine (linear); segment is SPM12 non-linear"
+    }
+  ],
+  "file_formats": [
+    ".nii",
+    ".mgz",
+    ".mat"
+  ],
+  "clinical_connections": [
+    "Fiducial point accuracy directly determines source localization precision for seizure onset zone mapping",
+    "MNI normalization enables reporting epileptic source locations in standard coordinates for surgical planning research",
+    "Cortex surface resolution (vertex count) affects spatial precision of interictal discharge source mapping"
+  ],
+  "mathematical_concepts": [
+    "Affine transformation: R [3x3] rotation matrix + T [3x1] translation vector for MRI-to-SCS and MRI-to-MNI coordinate transforms",
+    "Mesh decimation: reduction of cortex surface from ~336,000 to 15,000 vertices preserving topology",
+    "SPM12 Unified Segmentation (Ashburner & Friston 2005): simultaneous tissue classification and spatial normalization"
+  ],
+  "uncertainty_flags": [],
+  "content_gaps": [
+    "[CONTENT GAP: No quantitative guidance on acceptable fiducial placement error thresholds for clinical research]",
+    "[CONTENT GAP: Non-linear MNI normalization (segment method) not detailed; y/iy deformation field structure mentioned but not explained]"
+  ]
+}

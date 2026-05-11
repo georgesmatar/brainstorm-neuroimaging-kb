@@ -1,0 +1,16 @@
+{
+  "chunk_id": "tutorial-statistics-companion-001",
+  "title": "Statistics Companion > Multiple Comparisons Problem",
+  "content": "K simultaneous tests at alpha=0.05: probability of at least one false positive = 1-(1-0.05)^K. For K=32000 (64 channels x 500 time points): P(any false positive) ~1, expected false positives = 1600. Bonferroni: alpha_corrected = alpha/K (conservative). FDR (Benjamini-Hochberg): controls expected fraction of false discoveries — less conservative. Permutation: non-parametric, controls familywise error, valid for non-normal data (TF power, source maps).",
+  "source_tutorial": 26,
+  "tutorial_slug": "statistics",
+  "source_file": "docs/summaries/tutorial-26-statistics-companion.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/Statistics",
+  "citation": "Brainstorm Tutorial 26 — Statistics (https://neuroimage.usc.edu/brainstorm/Tutorials/Statistics)",
+  "difficulty": "advanced",
+  "tags": ["brainstorm", "statistics", "math", "eeg", "meg"],
+  "chunk_type": "concept",
+  "cross_references": ["tutorial-25-difference"],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

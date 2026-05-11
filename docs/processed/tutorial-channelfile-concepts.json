@@ -1,0 +1,477 @@
+{
+  "tutorial_number": 4,
+  "tutorial_slug": "channelfile",
+  "tutorial_title": "Tutorial 4: Channel File / MEG-MRI Coregistration",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/ChannelFile",
+  "extracted_at": "2026-05-04T00:00:00",
+  "medical_disclaimer": "This content is for research and education only. No output constitutes medical advice.",
+  "extraction_quality": "full",
+  "prerequisites": [
+    "Tutorial 1: Create Protocol",
+    "Tutorial 2: Import Anatomy",
+    "Tutorial 3: Display the Anatomy",
+    "MRI fiducial points (Nasion, LPA, RPA) marked in MRI viewer",
+    "Raw MEG/EEG dataset files available on disk"
+  ],
+  "key_terms": [
+    {
+      "term": "Channel file",
+      "definition": "A Brainstorm .mat file (channel_*.mat) defining channel types, names, sensor positions, head shape, and acquisition metadata for a recording session.",
+      "category": "format"
+    },
+    {
+      "term": "Subject Coordinate System (SCS)",
+      "definition": "A coordinate frame defined by three fiducial points (Nasion, LPA, RPA) used to align sensor positions with MRI anatomy.",
+      "category": "anatomy"
+    },
+    {
+      "term": "Fiducial points",
+      "definition": "Three anatomical landmarks (Nasion, Left Pre-Auricular, Right Pre-Auricular) used as the basis for MEG-MRI coregistration.",
+      "category": "anatomy"
+    },
+    {
+      "term": "Head shape refinement",
+      "definition": "An iterative algorithm that improves fiducial-based MEG-MRI registration by fitting digitized head points to the MRI head surface.",
+      "category": "algorithm"
+    },
+    {
+      "term": "Polhemus FastTrak",
+      "definition": "An electromagnetic 3D digitizer used to record head shape points and fiducial positions before MEG acquisition.",
+      "category": "software"
+    },
+    {
+      "term": "CTF 275 system",
+      "definition": "A whole-head MEG system with 275 axial gradiometer channels used to acquire the tutorial dataset.",
+      "category": "software"
+    },
+    {
+      "term": "Review raw file",
+      "definition": "Brainstorm operation that links to an original continuous recording file without copying data, reading only header and event information.",
+      "category": "algorithm"
+    },
+    {
+      "term": "Import MEG/EEG",
+      "definition": "Brainstorm operation that extracts and copies epochs from an external file into the database.",
+      "category": "algorithm"
+    },
+    {
+      "term": "SSP projector",
+      "definition": "Signal Space Projection operator stored in the channel file for artifact suppression.",
+      "category": "algorithm"
+    },
+    {
+      "term": "MegRefCoef",
+      "definition": "Noise compensation matrix for CTF and 4D MEG recordings, stored in the channel file.",
+      "category": "algorithm"
+    },
+    {
+      "term": "Head localization coils",
+      "definition": "Small electromagnetic coils placed on the subject's head to track head position during MEG acquisition.",
+      "category": "anatomy"
+    },
+    {
+      "term": "Axial gradiometer",
+      "definition": "MEG sensor type that measures the gradient of the magnetic field along the axis perpendicular to the sensor coil.",
+      "category": "signal"
+    },
+    {
+      "term": "IntraElectrodes",
+      "definition": "Channel file field storing iEEG (SEEG/ECOG) device definitions including electrode geometry.",
+      "category": "format"
+    },
+    {
+      "term": "Defaced MRI",
+      "definition": "An MRI with facial features removed for subject de-identification, requiring special handling during head-shape-based coregistration.",
+      "category": "anatomy"
+    },
+    {
+      "term": "CTF gradient compensation",
+      "definition": "A noise reduction technique using reference sensors to subtract environmental magnetic noise from MEG recordings.",
+      "category": "algorithm"
+    }
+  ],
+  "menu_paths": [
+    "Right-click subject folder > Review raw file",
+    "Right-click channel file > Display > CTF Helmet",
+    "Right-click channel file > Display > CTF coils (MEG)",
+    "Right-click channel file > Display > CTF coils (ALL)",
+    "Right-click channel file > Display > MEG",
+    "Right-click channel file > MRI Registration > Check",
+    "Right-click channel file > MRI Registration > Edit",
+    "Right-click channel file > MRI Registration > Refine using head points",
+    "Right-click channel file > Edit channel file",
+    "Right-click channel file > File > View file contents",
+    "Right-click channel file > File > Export to Matlab",
+    "Right-click figure > Channels > Color head points by distance",
+    "Process > Standardize > Co-register MEG runs"
+  ],
+  "file_formats": [
+    ".ds",
+    ".mat",
+    ".pos"
+  ],
+  "external_tools": [
+    {
+      "name": "Polhemus FastTrak / Patriot",
+      "purpose": "3D digitization of head shape points and fiducial positions prior to MEG acquisition"
+    },
+    {
+      "name": "CTF MEG system",
+      "purpose": "Whole-head MEG acquisition with 275 axial gradiometers and built-in head localization"
+    },
+    {
+      "name": "Matlab Psychophysics toolbox",
+      "purpose": "Auditory stimulus generation for the experimental paradigm"
+    }
+  ],
+  "steps": [
+    {
+      "step_number": 1,
+      "step_title": "Presentation of the Experiment",
+      "ten_dimensions": {
+        "what": "Review the experimental design: auditory oddball paradigm with 200 standard and 40 deviant beeps across two MEG runs.",
+        "why": "Understanding the paradigm is required to correctly interpret event markers, epoching choices, and expected neural responses.",
+        "data": "Experimental protocol documentation; two 6-minute MEG runs with 340 channels at 600 Hz (downsampled from 2400 Hz).",
+        "formats": ".ds (CTF dataset folder)",
+        "math": "N/A — experimental design description step",
+        "failures": "Misunderstanding the stimulus structure (standard vs. deviant, timing) leads to incorrect epoching and wrong condition comparisons.",
+        "verify": "Dataset files S01_AEF_20131218_01_600Hz.ds, S01_AEF_20131218_02_600Hz.ds, and S01_Noise_20131218_02_600Hz.ds exist in sample_introduction/data.",
+        "epilepsy": "Indirect — auditory oddball paradigm is not epilepsy-specific, but the data management workflow applies to epilepsy recordings.",
+        "connectivity": "Indirect — foundational dataset understanding step.",
+        "pipeline": "Prerequisite for all analysis steps; paradigm knowledge required for event marker interpretation."
+      },
+      "parameters": [
+        {
+          "name": "Sampling rate",
+          "value": "600 Hz",
+          "range": "Original: 2400 Hz",
+          "notes": "Downsampled from 2400 Hz for tutorial accessibility"
+        },
+        {
+          "name": "Standard beep frequency",
+          "value": "440 Hz",
+          "range": "N/A",
+          "notes": "Reference auditory stimulus"
+        },
+        {
+          "name": "Deviant beep frequency",
+          "value": "554.4 Hz",
+          "range": "N/A",
+          "notes": "4 semitones higher than standard; target for mismatch negativity response"
+        },
+        {
+          "name": "Inter-stimulus interval",
+          "value": "0.7-1.7 s",
+          "range": "Uniformly distributed",
+          "notes": "Random jitter to prevent anticipatory responses"
+        },
+        {
+          "name": "Standard events per run",
+          "value": "200",
+          "range": "N/A",
+          "notes": "Non-target auditory stimuli"
+        },
+        {
+          "name": "Deviant events per run",
+          "value": "40",
+          "range": "N/A",
+          "notes": "Target stimuli (4:1 ratio with standards)"
+        }
+      ]
+    },
+    {
+      "step_number": 2,
+      "step_title": "Link Raw Files to Database",
+      "ten_dimensions": {
+        "what": "Create database links to the raw CTF .ds files without copying recording data, using 'Review raw file' with automatic coregistration.",
+        "why": "Linking preserves the original raw file while allowing Brainstorm to store metadata, events, and artifacts separately; avoids duplicating large datasets.",
+        "data": "Raw CTF .ds folders; existing subject anatomy with marked fiducials.",
+        "formats": ".ds, .mat (created link files)",
+        "math": "N/A — file linking and database registration step",
+        "failures": "Wrong file format selection prevents successful import; saying 'NO' to refine registration skips the head shape fitting step.",
+        "verify": "Three new folders appear in database: S01_AEF_20131218_01_600Hz, S01_AEF_20131218_02_600Hz, S01_Noise_20131218_02_600Hz, each containing a channel file and link to raw file.",
+        "epilepsy": "Indirect — same workflow applies to linking SEEG or scalp EEG raw files in epilepsy monitoring.",
+        "connectivity": "Indirect — foundational data import step.",
+        "pipeline": "First step in the functional data analysis pipeline; must precede all preprocessing and source analysis."
+      },
+      "parameters": [
+        {
+          "name": "File format",
+          "value": "MEG/EEG: CTF (*.ds...)",
+          "range": "Many formats supported",
+          "notes": "Must match actual acquisition system"
+        },
+        {
+          "name": "Refine registration",
+          "value": "YES",
+          "range": "YES/NO",
+          "notes": "Enables head shape fitting after fiducial-based alignment"
+        },
+        {
+          "name": "Percentage of head points to ignore",
+          "value": "0",
+          "range": "0-100%",
+          "notes": "0 = use all points; increase to exclude outliers (e.g., for defaced MRI)"
+        }
+      ]
+    },
+    {
+      "step_number": 3,
+      "step_title": "Automatic Registration — Fiducials",
+      "ten_dimensions": {
+        "what": "Align MEG sensor positions to MRI anatomy using three fiducial points (Nasion, LPA, RPA) as corresponding landmarks.",
+        "why": "MEG sensors record magnetic fields in helmet coordinates; brain sources must be expressed in MRI coordinates for anatomical interpretation and source modeling.",
+        "data": "Fiducial coordinates from MRI viewer (marked in Tutorial 2); digitized fiducial positions from Polhemus .pos file embedded in CTF dataset.",
+        "formats": ".ds (contains digitized fiducials), .mat (channel file with transformation)",
+        "math": "Rigid body transformation: find R (rotation) and T (translation) minimizing Euclidean distance between three MRI fiducials and three digitized fiducials.",
+        "failures": "Tracking system imprecision or difficulty identifying fiducials on MRI can introduce errors of 1 cm or more; error propagates through all source analysis.",
+        "verify": "Sensors visible in approximately correct position relative to head surface; yellow MEG helmet visible in 3D figure.",
+        "epilepsy": "Direct — accurate MEG-MRI coregistration is required for localizing epileptic sources to specific brain regions for surgical planning.",
+        "connectivity": "Direct — coregistration accuracy affects the spatial precision of source-level connectivity analyses.",
+        "pipeline": "Required before head model computation; coregistration error directly limits source localization precision."
+      },
+      "parameters": []
+    },
+    {
+      "step_number": 4,
+      "step_title": "Automatic Registration — Head Shape Refinement",
+      "ten_dimensions": {
+        "what": "Refine fiducial-based registration by iteratively fitting digitized head surface points (green dots) to the MRI head surface (grey surface).",
+        "why": "Fiducial-only registration has ~1 cm error; head shape fitting significantly improves accuracy by using ~150 additional constraints.",
+        "data": "~150 digitized head points from Polhemus device; MRI-derived head surface mesh.",
+        "formats": ".mat (channel file HeadPoints field), .mat (head surface tess_*.mat)",
+        "math": "Iterative Closest Point (ICP) algorithm minimizing sum of squared distances between digitized points and MRI head surface; optional outlier rejection by distance threshold.",
+        "failures": "Head points on soft tissue (nose, ears) can bias fit; defaced MRI lacks facial surface, requiring removal of head points below nasion; large movements produce poor fits.",
+        "verify": "Distance window displays mm distances between scalp and head points; color-coded head points (Ctrl+H) show distance map; no major outliers expected for successful registration.",
+        "epilepsy": "Direct — improved registration accuracy directly benefits epileptic source localization.",
+        "connectivity": "Indirect — registration accuracy affects connectivity analysis spatial precision.",
+        "pipeline": "Replaces or follows fiducial alignment; result stored in channel file TransfMeg field."
+      },
+      "parameters": [
+        {
+          "name": "Percentage of head points to ignore",
+          "value": "0",
+          "range": "0-100%",
+          "notes": "Allows iterative outlier removal if some points are poorly positioned"
+        }
+      ]
+    },
+    {
+      "step_number": 5,
+      "step_title": "Display Sensors",
+      "ten_dimensions": {
+        "what": "Visualize MEG sensor positions, helmet geometry, and coil orientations in 3D relative to the head surface.",
+        "why": "Visual verification of sensor-anatomy alignment is the primary quality check for coregistration.",
+        "data": "Channel file with sensor positions and head surface.",
+        "formats": ".mat (channel_*.mat)",
+        "math": "N/A — visualization step; sensor positions plotted in SCS coordinates.",
+        "failures": "Grey head surface intersecting yellow helmet surface indicates failed registration; this is the key visual failure indicator.",
+        "verify": "Yellow helmet surface outside grey head surface; MEG sensors (white dots) distributed appropriately over head; no helmet-head intersection.",
+        "epilepsy": "Indirect — sensor visualization confirms readiness for subsequent analysis.",
+        "connectivity": "Indirect — foundational verification step.",
+        "pipeline": "Quality control gate after automatic registration."
+      },
+      "parameters": []
+    },
+    {
+      "step_number": 6,
+      "step_title": "Manual Registration",
+      "ten_dimensions": {
+        "what": "Manually adjust MEG helmet position relative to the head surface when automatic registration is insufficient.",
+        "why": "Some datasets have poor digitization or unusual head positions that automatic algorithms cannot correct.",
+        "data": "Channel file; head surface; MEG helmet position.",
+        "formats": ".mat (channel_*.mat)",
+        "math": "N/A — manual rigid body adjustment via UI; applies rotation and translation to MEG sensor positions.",
+        "failures": "Manual registration cannot correct for actual subject positioning errors inside the helmet (only apparent misalignment); over-correction can worsen fit.",
+        "verify": "Head surface and helmet visually aligned after adjustment; head points distance distribution improved.",
+        "epilepsy": "Indirect — foundational preprocessing step.",
+        "connectivity": "Indirect — foundational preprocessing step.",
+        "pipeline": "Alternative to automatic registration when digitization is insufficient."
+      },
+      "parameters": []
+    },
+    {
+      "step_number": 7,
+      "step_title": "Multiple Runs and Head Positions",
+      "ten_dimensions": {
+        "what": "Assess and handle head movement between MEG acquisition runs by evaluating sensor displacement and choosing an analysis strategy.",
+        "why": "Subject movement between runs means sensor positions differ relative to the brain, violating assumptions of combined analysis.",
+        "data": "Channel files from multiple runs; head localization coil positions.",
+        "formats": ".mat (channel_*.mat for each run)",
+        "math": "Rigid displacement measured as Euclidean distance between head coil positions across runs; acceptable threshold ~1 cm (Method 2) or ~2 cm (Method 3).",
+        "failures": "Method 3 (co-register MEG runs) is not fully evaluated and does not work correctly with different SSP projectors across runs.",
+        "verify": "Selecting both run channel files and displaying MEG sensors shows visual displacement between run sensor positions.",
+        "epilepsy": "Indirect — multi-run analysis applies to extended epilepsy monitoring sessions.",
+        "connectivity": "Indirect — run co-registration affects data quality for connectivity analysis.",
+        "pipeline": "Decision point determining whether runs are processed separately (Method 1) or combined (Methods 2-3)."
+      },
+      "parameters": [
+        {
+          "name": "Displacement threshold (ignore movements)",
+          "value": "< 1 cm",
+          "range": "< 1 cm acceptable",
+          "notes": "Method 2: ignore movements if displacement is minimal"
+        },
+        {
+          "name": "Displacement threshold (co-register)",
+          "value": "< 2 cm",
+          "range": "< 2 cm",
+          "notes": "Method 3: co-register MEG runs for displacements under 2 cm"
+        }
+      ]
+    },
+    {
+      "step_number": 8,
+      "step_title": "Edit Channel File",
+      "ten_dimensions": {
+        "what": "View and edit channel properties (type, name, group, location, orientation) in a tabular interface.",
+        "why": "Incorrect channel type classifications (e.g., EOG saved as EEG) affect how channels are treated in preprocessing and source modeling.",
+        "data": "Channel file with all 340 channels; channel types, names, groups, positions.",
+        "formats": ".mat (channel_*.mat)",
+        "math": "N/A — UI configuration step",
+        "failures": "Editing MEG sensor positions or orientations (Loc, Orient fields) invalidates the forward model; SEEG group assignments are critical for correct electrode labeling.",
+        "verify": "Channel table displays all channels with correct types; changed types persist when file is saved.",
+        "epilepsy": "Direct — SEEG electrode groups (one group per depth electrode) are configured here; critical for iEEG contact labeling and network analysis.",
+        "connectivity": "Direct — channel groups define the electrode-level organization used in SEEG connectivity analyses.",
+        "pipeline": "Must be completed before bad channel marking, artifact removal, and source modeling."
+      },
+      "parameters": [
+        {
+          "name": "Channel type options",
+          "value": "MEG, EEG, EOG, ECG, EMG, Stim, Other, Delete",
+          "range": "Enumerated list",
+          "notes": "Determines how channel is treated in preprocessing and display"
+        }
+      ]
+    }
+  ],
+  "concepts": [
+    {
+      "name": "MEG-MRI Coregistration",
+      "description": "The process of aligning MEG sensor positions to MRI anatomy using fiducial points and head shape fitting, enabling anatomically-referenced source analysis.",
+      "category": "algorithm"
+    },
+    {
+      "name": "Review vs. Import workflow",
+      "description": "Brainstorm's two data access modes: Review (link to raw, no data copy) for preprocessing, and Import (copy epochs to database) for post-processing analysis.",
+      "category": "algorithm"
+    },
+    {
+      "name": "Head shape fitting (ICP)",
+      "description": "Iterative Closest Point algorithm improving fiducial-based registration using ~150 digitized head surface points.",
+      "category": "algorithm"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "Sampling rate (tutorial dataset)",
+      "value": "600 Hz",
+      "range": "Original: 2400 Hz",
+      "notes": "Downsampled from 2400 Hz for tutorial accessibility"
+    },
+    {
+      "name": "Refine registration using head points",
+      "value": "YES",
+      "range": "YES/NO",
+      "notes": "Enables ICP head shape fitting after fiducial alignment"
+    },
+    {
+      "name": "Percentage of head points to ignore",
+      "value": "0",
+      "range": "0-100%",
+      "notes": "0 = use all points for ICP fitting"
+    },
+    {
+      "name": "CTF gradient compensation order",
+      "value": "3rd order",
+      "range": "0-3",
+      "notes": "Anti-aliasing gradient compensation applied during acquisition"
+    },
+    {
+      "name": "Anti-aliasing low-pass filter",
+      "value": "600 Hz",
+      "range": "N/A",
+      "notes": "Applied during acquisition; separate from analysis filters"
+    }
+  ],
+  "file_formats": [
+    ".ds",
+    ".mat",
+    ".pos"
+  ],
+  "menu_paths": [
+    "Right-click subject folder > Review raw file",
+    "Right-click channel file > Display > CTF Helmet",
+    "Right-click channel file > Display > CTF coils (MEG)",
+    "Right-click channel file > Display > CTF coils (ALL)",
+    "Right-click channel file > Display > MEG",
+    "Right-click channel file > MRI Registration > Check",
+    "Right-click channel file > MRI Registration > Edit",
+    "Right-click channel file > MRI Registration > Refine using head points",
+    "Right-click channel file > Edit channel file",
+    "Right-click channel file > File > View file contents",
+    "Right-click channel file > File > Export to Matlab",
+    "Right-click figure > Channels > Color head points by distance",
+    "Process > Standardize > Co-register MEG runs"
+  ],
+  "clinical_connections": [
+    "Accurate MEG-MRI coregistration is required for reliable source localization of epileptic discharges for surgical planning.",
+    "SEEG channel groups in the channel file define electrode organization critical for iEEG network analysis.",
+    "Head shape refinement reduces coregistration error, directly impacting the precision of epileptic zone localization.",
+    "Multiple run head position handling applies to extended interictal or ictal recording sessions."
+  ],
+  "mathematical_concepts": [
+    {
+      "name": "Fiducial-based rigid body registration",
+      "formula": "minimize sum_i ||R * f_MEG_i + T - f_MRI_i||^2 over R (rotation), T (translation)",
+      "description": "Find rotation and translation aligning three digitized fiducial points to their MRI counterparts."
+    },
+    {
+      "name": "Iterative Closest Point (ICP)",
+      "formula": "minimize sum_i ||R * p_i + T - q_i||^2, iterating point correspondences",
+      "description": "Iterative algorithm fitting digitized head points to MRI head surface by alternating correspondence finding and transformation estimation."
+    },
+    {
+      "name": "Anti-aliasing delay correction",
+      "formula": "Delay = 4 samples / 2400 Hz = 1.67 ms",
+      "description": "CTF systems introduce a constant 4-sample lag between analog (MEG/EEG) and digital (stim) channels due to anti-aliasing filter."
+    }
+  ],
+  "concept_connections": [
+    {
+      "from": "Fiducial points",
+      "to": "Head shape refinement",
+      "relationship": "prerequisite"
+    },
+    {
+      "from": "MEG-MRI coregistration",
+      "to": "Head model computation",
+      "relationship": "prerequisite"
+    },
+    {
+      "from": "Channel file",
+      "to": "Source estimation",
+      "relationship": "prerequisite"
+    },
+    {
+      "from": "Review raw file",
+      "to": "Import MEG/EEG",
+      "relationship": "contrasts"
+    },
+    {
+      "from": "SEEG channel groups",
+      "to": "iEEG connectivity analysis",
+      "relationship": "enables"
+    },
+    {
+      "from": "Head shape fitting",
+      "to": "Fiducial-only registration",
+      "relationship": "contrasts"
+    }
+  ],
+  "uncertainty_flags": [],
+  "content_gaps": [
+    "[CONTENT GAP: No quantitative accuracy benchmark for head shape fitting beyond visual inspection guidance]",
+    "[CONTENT GAP: CTF sensor map image referenced but not extractable from raw source]"
+  ]
+}

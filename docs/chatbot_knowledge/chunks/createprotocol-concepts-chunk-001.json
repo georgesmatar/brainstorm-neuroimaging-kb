@@ -1,0 +1,16 @@
+{
+  "chunk_id": "createprotocol-concepts-chunk-001",
+  "title": "Create Protocol > Directory Structure Setup",
+  "content": "Brainstorm requires three separate directories: brainstorm3 (program files), brainstorm_db (database), and .brainstorm (user preferences). Keep them separate to prevent data loss during updates. Paths with special characters or spaces cause startup errors. Placing original data inside brainstorm_db breaks GUI management.",
+  "source_tutorial": 1,
+  "tutorial_slug": "createprotocol",
+  "source_file": "docs/processed/tutorial-createprotocol-concepts.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/CreateProtocol",
+  "citation": "Brainstorm Tutorial 1 — Create Protocol (https://neuroimage.usc.edu/brainstorm/Tutorials/CreateProtocol)",
+  "difficulty": "beginner",
+  "tags": ["brainstorm", "pipeline"],
+  "chunk_type": "procedure",
+  "cross_references": [],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

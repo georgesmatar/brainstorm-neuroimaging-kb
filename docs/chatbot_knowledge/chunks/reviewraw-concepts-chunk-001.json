@@ -1,0 +1,16 @@
+{
+  "chunk_id": "reviewraw-concepts-chunk-001",
+  "title": "Review Raw > Opening and Navigating Recordings",
+  "content": "Open recordings by right-clicking the Link to Raw File node and selecting a channel type. Navigate with keyboard shortcuts, mouse, and time panel controls. Time index arithmetic: sample = round(time_seconds * sampling_frequency). CTF files stored as 1-second epochs can be converted to continuous via right-click > Switch epoched/continuous. Essential for reviewing ictal or interictal activity spanning epoch boundaries.",
+  "source_tutorial": 5,
+  "tutorial_slug": "reviewraw",
+  "source_file": "docs/processed/tutorial-reviewraw-concepts.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/ReviewRaw",
+  "citation": "Brainstorm Tutorial 5 — Review Raw (https://neuroimage.usc.edu/brainstorm/Tutorials/ReviewRaw)",
+  "difficulty": "beginner",
+  "tags": ["brainstorm", "eeg", "meg", "seeg", "preprocessing"],
+  "chunk_type": "procedure",
+  "cross_references": [],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

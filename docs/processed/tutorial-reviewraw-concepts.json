@@ -1,0 +1,352 @@
+{
+  "tutorial_number": 5,
+  "slug": "reviewraw",
+  "title": "Tutorial 5: Review Continuous Recordings",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/ReviewRaw",
+  "extracted_at": "2026-05-04T00:00:00",
+  "medical_disclaimer": "This content is for research and education only. No output constitutes medical advice.",
+  "extraction_quality": "full",
+  "prerequisites": [
+    "Tutorial 1: Create Protocol",
+    "Tutorial 2: Import Anatomy",
+    "Tutorial 3: Explore Anatomy",
+    "Tutorial 4: Channel File"
+  ],
+  "key_terms": [
+    {
+      "term": "Link to Raw File",
+      "definition": "A .mat file in the Brainstorm database containing extracted header information from a raw recording file, without copying the full recording data.",
+      "category": "software"
+    },
+    {
+      "term": "Epoched file",
+      "definition": "A recording file organized as discrete, fixed-length time blocks rather than a single continuous stream.",
+      "category": "signal"
+    },
+    {
+      "term": "Continuous file",
+      "definition": "A recording viewed or treated as an uninterrupted time series, even if internally stored as contiguous epochs.",
+      "category": "signal"
+    },
+    {
+      "term": "Butterfly display",
+      "definition": "A display mode in which all channel traces are overlaid on the same axes, showing the overall signal envelope.",
+      "category": "visualization"
+    },
+    {
+      "term": "Column display",
+      "definition": "A display mode in which each channel trace is shown in a separate row, allowing individual channel inspection.",
+      "category": "visualization"
+    },
+    {
+      "term": "Montage",
+      "definition": "A predefined or custom selection and grouping of channels used to display a subset of sensors.",
+      "category": "software"
+    },
+    {
+      "term": "DC offset removal",
+      "definition": "Subtraction of the mean signal value computed over the current time window from each channel, removing slow drifts.",
+      "category": "algorithm"
+    },
+    {
+      "term": "MEG axial gradiometer",
+      "definition": "A type of magnetometer sensor that measures the spatial gradient of the magnetic field, used in CTF MEG systems.",
+      "category": "signal"
+    },
+    {
+      "term": "CTF compensation",
+      "definition": "A noise-reduction algorithm applied by the CTF MEG system using reference sensors to suppress environmental magnetic interference.",
+      "category": "algorithm"
+    },
+    {
+      "term": "Auto-scale amplitude",
+      "definition": "A display option that automatically adjusts the vertical scale to fit the maximum amplitude of the currently displayed data.",
+      "category": "visualization"
+    },
+    {
+      "term": "Axis resolution",
+      "definition": "The explicit setting of time-per-pixel (horizontal) and amplitude-per-pixel (vertical) for reproducible figure display.",
+      "category": "visualization"
+    },
+    {
+      "term": "Absolute time",
+      "definition": "Display of the recording x-axis as real-world clock timestamps (HH:MM:SS) when a timestamp is embedded in the file metadata.",
+      "category": "visualization"
+    },
+    {
+      "term": "Relative time",
+      "definition": "Display of the recording x-axis with 0 s marking the beginning of the file or epoch.",
+      "category": "visualization"
+    },
+    {
+      "term": "Visualization filter",
+      "definition": "A band-pass or notch filter applied transiently to the currently displayed time window for exploration; results are not saved.",
+      "category": "algorithm"
+    },
+    {
+      "term": "FitErr",
+      "definition": "A CTF MEG channel recording the fitting error when localizing the three head-position coils (NAS, LPA, RPA).",
+      "category": "signal"
+    },
+    {
+      "term": "HLU (Head Localizing Unit)",
+      "definition": "CTF MEG channels recording displacement in x, y, z for the three head-localization coils, used to track head movement.",
+      "category": "signal"
+    }
+  ],
+  "menu_paths": [
+    "Right-click on Link to raw file > MEG > Display time series",
+    "Right-click on Link to raw file > Switch epoched/continuous",
+    "Record toolbar > Display mode button",
+    "Record toolbar > Montage drop-down menu",
+    "Right-click on figure > Montage",
+    "Display menu (right side of figure) > Amplitude > Set axis resolution",
+    "Display menu (right side of figure) > Time > Display time as absolute time",
+    "Display menu (right side of figure) > Time > Display time as relative time",
+    "Filter tab > High-pass / Low-pass / Notch",
+    "File > Edit preferences > Software (OpenGL)"
+  ],
+  "file_formats": [".ds", ".mat"],
+  "external_tools": [
+    {
+      "name": "CTF MEG system",
+      "purpose": "Acquisition hardware that records MEG data, applies 3rd-order gradient compensation, and stores data in .ds format."
+    }
+  ],
+  "steps": [
+    {
+      "step_number": 1,
+      "step_title": "Open the recordings",
+      "ten_dimensions": {
+        "what": "Right-click the Link to Raw File node and select a channel type to open the time-series viewer for that recording.",
+        "why": "Provides access to raw signal data for visual inspection; without opening the file no quality assessment or navigation is possible.",
+        "input_requirements": "A Link to Raw File node must exist in the Brainstorm database (created by importing or linking a .ds file).",
+        "output_produced": "A time-series figure window displaying the selected channel type (e.g., MEG, EOG, ECG).",
+        "key_parameters": [
+          "Channel type selection (MEG, EOG, ECG, Stim, etc.)"
+        ],
+        "common_mistakes": [
+          "Maximizing the Brainstorm window, which interferes with automatic figure positioning.",
+          "Double-clicking in a multi-epoch file without first converting to continuous, causing fragmented navigation."
+        ],
+        "clinical_relevance": "First step in reviewing any neurophysiology recording, including clinical EEG/SEEG; visual inspection is essential before any automated analysis.",
+        "mathematical_basis": "N/A — UI configuration step.",
+        "limitations": "Images from the tutorial (screenshots) are not extractable from the raw file.",
+        "related_concepts": ["Link to Raw File", "Montage", "Epoch"]
+      },
+      "parameters": []
+    },
+    {
+      "step_number": 2,
+      "step_title": "Navigate in time",
+      "ten_dimensions": {
+        "what": "Use keyboard shortcuts, mouse interactions, and the time panel controls to scroll through the recording in time.",
+        "why": "Enables systematic review of long recordings to identify artifacts, events, or patterns of interest.",
+        "input_requirements": "An open time-series figure.",
+        "output_produced": "Updated display showing a different time segment; time cursor repositioned.",
+        "key_parameters": [
+          "Page duration (seconds)",
+          "Start time (seconds)",
+          "Epoch selector"
+        ],
+        "common_mistakes": [
+          "Clicking on a signal trace instead of blank space, which selects a channel rather than moving the time cursor.",
+          "Using arrow keys without understanding the 10x or epoch-jump modifiers."
+        ],
+        "clinical_relevance": "Efficient time navigation is critical for epilepsy spike review, sleep staging, and any long-duration EEG monitoring.",
+        "mathematical_basis": "Time index arithmetic: sample = round(time_seconds × sampling_frequency).",
+        "limitations": "Navigation speed depends on file size and disk I/O; very large files may be slow to seek.",
+        "related_concepts": ["Epoched file", "Continuous file", "Sampling frequency"]
+      },
+      "parameters": [
+        {
+          "name": "Duration",
+          "value": "1 s (default epoch length for this dataset)",
+          "range": "user-defined",
+          "notes": "Length of the displayed time window; tutorial recommends 3 s for continuous review."
+        }
+      ]
+    },
+    {
+      "step_number": 3,
+      "step_title": "Switch epoched/continuous mode",
+      "ten_dimensions": {
+        "what": "Convert a file stored as contiguous 1-second epochs into a single continuous recording by right-clicking and selecting Switch epoched/continuous.",
+        "why": "The CTF system stores continuous recordings as fixed-length epoch blocks; switching to continuous mode removes artificial epoch boundaries and shows all events at once.",
+        "input_requirements": "Link to Raw File node for a CTF .ds file stored as contiguous epochs.",
+        "output_produced": "The file is re-interpreted as continuous; the Epoch selector is disabled and all events display without interruption.",
+        "key_parameters": [],
+        "common_mistakes": [
+          "Forgetting to apply the switch to all files in the study (AEF#01, AEF#02, Noise).",
+          "Assuming the switch modifies the original .ds file — it only modifies the database link."
+        ],
+        "clinical_relevance": "Essential for reviewing ictal or interictal activity in clinical EEG/SEEG where events span epoch boundaries.",
+        "mathematical_basis": "N/A — metadata flag change; no signal transformation occurs.",
+        "limitations": "Only applicable to files where epochs are contiguous with no gaps; files with genuine discontinuities should remain epoched.",
+        "related_concepts": ["Epoched file", "Continuous file", "Link to Raw File"]
+      },
+      "parameters": []
+    },
+    {
+      "step_number": 4,
+      "step_title": "Select display mode (Butterfly / Column)",
+      "ten_dimensions": {
+        "what": "Toggle between Butterfly mode (all traces overlaid) and Column mode (traces stacked) using the Display mode button in the Record toolbar.",
+        "why": "Butterfly mode shows global amplitude patterns and outliers; Column mode allows individual channel inspection, especially with a montage subset.",
+        "input_requirements": "Open time-series figure.",
+        "output_produced": "Redrawn figure in the selected display layout.",
+        "key_parameters": [],
+        "common_mistakes": [
+          "Attempting to read individual channel labels in Butterfly mode with 274 sensors — the display is unreadable without first selecting a montage."
+        ],
+        "clinical_relevance": "Column display is the standard layout for clinical EEG reading; Butterfly display is useful for detecting channels with anomalous amplitude.",
+        "mathematical_basis": "N/A — visualization layout selection.",
+        "limitations": "Column mode with many sensors (e.g., 274 MEG) is still unreadable without montage filtering.",
+        "related_concepts": ["Montage", "Channel selection"]
+      },
+      "parameters": []
+    },
+    {
+      "step_number": 5,
+      "step_title": "Montage selection",
+      "ten_dimensions": {
+        "what": "Select a predefined or custom channel group from the Montage drop-down menu to display only a relevant sensor subset.",
+        "why": "Reduces visual clutter from 274 MEG sensors to a manageable subset; enables region-specific review (e.g., left temporal sensors).",
+        "input_requirements": "Open time-series figure; channel file loaded.",
+        "output_produced": "Figure updates to show only channels in the selected montage (e.g., CTF LT = Left Temporal sensors).",
+        "key_parameters": [
+          "Montage name (e.g., CTF LT, CTF RF, All channels)"
+        ],
+        "common_mistakes": [
+          "Not switching montages when inspecting different brain regions.",
+          "Confusing Brainstorm montage groups with EEG re-referencing montages."
+        ],
+        "clinical_relevance": "Region-specific montage review is standard practice in epilepsy localization; clinicians review temporal, frontal, and occipital montages separately.",
+        "mathematical_basis": "N/A — channel index selection; no signal transformation in basic montage.",
+        "limitations": "Custom montages for re-referencing (e.g., bipolar) require the Montage Editor (separate tutorial).",
+        "related_concepts": ["Channel selection", "Montage Editor", "CTF MEG"]
+      },
+      "parameters": [
+        {
+          "name": "Montage",
+          "value": "All channels",
+          "range": "Predefined groups + custom",
+          "notes": "Keyboard shortcut Shift+A for All channels; Shift+B, C... for custom montages."
+        }
+      ]
+    },
+    {
+      "step_number": 6,
+      "step_title": "Amplitude scale adjustment",
+      "ten_dimensions": {
+        "what": "Adjust the vertical (amplitude) scale of the time-series display using gain buttons, auto-scale, flip Y, or manual entry.",
+        "why": "Correct amplitude scaling is essential for detecting subtle signals and for visually consistent comparisons across files.",
+        "input_requirements": "Open time-series figure.",
+        "output_produced": "Vertically rescaled figure; signal morphology appears at the desired amplitude resolution.",
+        "key_parameters": [
+          "Gain (+/-)",
+          "Auto-scale (AS) on/off",
+          "DC offset removal on/off",
+          "Flip Y axis on/off",
+          "Amplitude value (manual entry)"
+        ],
+        "common_mistakes": [
+          "Leaving Auto-scale (AS) enabled while scrolling, causing the scale to change unpredictably.",
+          "Forgetting to enable DC offset removal for unprocessed MEG recordings without a high-pass filter.",
+          "Enabling Flip Y and forgetting it, leading to inverted waveform interpretations."
+        ],
+        "clinical_relevance": "Amplitude scaling directly affects the visual detectability of epileptic spikes; clinical EEG standards require specific amplitude resolutions (e.g., 7 µV/mm).",
+        "mathematical_basis": "Linear scaling: displayed_amplitude = raw_amplitude × gain_factor. DC removal: x_display(t) = x(t) - mean(x over window).",
+        "limitations": "DC offset removal is window-dependent; changing the window length changes the subtracted value.",
+        "related_concepts": ["Axis resolution", "Normalize signals", "CTF compensation"]
+      },
+      "parameters": [
+        {
+          "name": "DC offset removal",
+          "value": "Enabled (recommended)",
+          "range": "on/off",
+          "notes": "Subtract mean over current window from each channel; disable if using high-pass filter."
+        }
+      ]
+    },
+    {
+      "step_number": 7,
+      "step_title": "Set axis resolution",
+      "ten_dimensions": {
+        "what": "Explicitly define the time-per-pixel and amplitude-per-pixel display resolution using CTRL+O or the Display menu.",
+        "why": "Reproducible axis resolution is required for visual spike detection in epilepsy; the shapes of spike waveforms are altered by varying axis scales.",
+        "input_requirements": "Open time-series figure.",
+        "output_produced": "Figure resized/rescaled so that the specified time and amplitude resolutions per pixel are achieved.",
+        "key_parameters": [
+          "Time resolution (ms/pixel or s/pixel)",
+          "Amplitude resolution (amplitude unit/pixel)"
+        ],
+        "common_mistakes": [
+          "Resizing the figure or enabling AS after setting resolution, which immediately destroys the set resolution.",
+          "Setting resolution and then scrolling, which may lose the calibrated scale."
+        ],
+        "clinical_relevance": "Standard clinical EEG is displayed at 30 mm/s and 7 µV/mm; matching these values in Brainstorm enables direct comparison with clinical reads.",
+        "mathematical_basis": "pixel_time = figure_width_pixels / (time_window_duration); pixel_amplitude = figure_height_pixels / amplitude_range.",
+        "limitations": "Values are not stored; must be re-applied after any figure resize or scroll.",
+        "related_concepts": ["Amplitude scale", "Epilepsy spike detection", "Visualization"]
+      },
+      "parameters": [
+        {
+          "name": "Axis resolution shortcut",
+          "value": "CTRL+O",
+          "range": "N/A",
+          "notes": "Opens the Set axis resolution dialog."
+        }
+      ]
+    },
+    {
+      "step_number": 8,
+      "step_title": "Visualization filters",
+      "ten_dimensions": {
+        "what": "Apply a band-pass, high-pass, low-pass, or notch filter to the currently displayed time window for on-the-fly visualization.",
+        "why": "Allows rapid assessment of signal content in specific frequency bands (e.g., gamma, alpha) or removal of power-line noise without permanently modifying data.",
+        "input_requirements": "Open time-series figure; Filter tab accessible.",
+        "output_produced": "Filtered display of the current time window; original data on disk is unchanged.",
+        "key_parameters": [
+          "High-pass cutoff (Hz)",
+          "Low-pass cutoff (Hz)",
+          "Notch frequencies (Hz, e.g., 50 or 60 Hz)"
+        ],
+        "common_mistakes": [
+          "Forgetting to uncheck filters after exploration, causing them to persist across sessions until Brainstorm is restarted.",
+          "Applying filters to very short windows where the filter length exceeds the window length, producing inaccurate results.",
+          "Confusing visualization filters with permanent Process1 filters."
+        ],
+        "clinical_relevance": "High-pass filtering at 1 Hz and notch at 50/60 Hz are standard for EEG review; gamma-band filters are used in high-frequency oscillation (HFO) research relevant to epileptogenic zone localization.",
+        "mathematical_basis": "Digital FIR or IIR band-pass filter applied to the windowed signal; accuracy depends on window duration relative to filter order.",
+        "limitations": "Results are for visualization only; too-short windows produce edge artifacts. Permanent filtering requires Process1.",
+        "related_concepts": ["Band-pass filter", "Notch filter", "Process1 tab", "High-frequency oscillations"]
+      },
+      "parameters": [
+        {
+          "name": "Filter all results",
+          "value": "off",
+          "range": "on/off",
+          "notes": "Advanced option described in later tutorials; not needed at this stage."
+        }
+      ]
+    }
+  ],
+  "concept_connections": [
+    {"from": "Epoched file", "to": "Continuous file", "relationship": "contrasts"},
+    {"from": "Link to Raw File", "to": "Epoched file", "relationship": "is_a_type_of"},
+    {"from": "Montage", "to": "Channel selection", "relationship": "enables"},
+    {"from": "DC offset removal", "to": "Visualization filter", "relationship": "contrasts"},
+    {"from": "Butterfly display", "to": "Column display", "relationship": "contrasts"},
+    {"from": "Axis resolution", "to": "Epilepsy spike detection", "relationship": "enables"},
+    {"from": "CTF compensation", "to": "MEG axial gradiometer", "relationship": "prerequisite"},
+    {"from": "Visualization filter", "to": "Process1 tab", "relationship": "contrasts"}
+  ],
+  "uncertainty_flags": [
+    "[UNCERTAIN: Exact default page duration may differ from 1 s in non-CTF datasets — source states 1 s is specific to this tutorial's CTF dataset.]"
+  ],
+  "content_gaps": [
+    "[CONTENT GAP: Tutorial screenshots referenced but not available in raw text; visual confirmation of UI elements cannot be provided.]",
+    "[CONTENT GAP: Montage editor details deferred to a separate tutorial (MontageEditor).]"
+  ]
+}

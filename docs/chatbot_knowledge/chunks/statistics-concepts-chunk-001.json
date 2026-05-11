@@ -1,0 +1,16 @@
+{
+  "chunk_id": "statistics-concepts-chunk-001",
+  "title": "Statistics > Test Selection and Multiple Comparisons",
+  "content": "Parametric t-test: t = (mean_A - mean_B) / sqrt(var_A/N_A + var_B/N_B). Test normality first (Shapiro-Wilk, Q-Q plots) — power/HFO distributions are non-normal. Multiple comparisons correction: Bonferroni (alpha/Ntest, very conservative) or FDR Benjamini-Hochberg: reject p(i) <= (i/m)*alpha (recommended). Without correction, epileptogenic zone localization has unacceptably high false-positive rates. Statistical significance does NOT imply clinical suitability for surgical resection.",
+  "source_tutorial": 26,
+  "tutorial_slug": "statistics",
+  "source_file": "docs/processed/tutorial-statistics-concepts.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/Statistics",
+  "citation": "Brainstorm Tutorial 26 — Statistics (https://neuroimage.usc.edu/brainstorm/Tutorials/Statistics)",
+  "difficulty": "advanced",
+  "tags": ["brainstorm", "statistics", "math", "epilepsy"],
+  "chunk_type": "concept",
+  "cross_references": [],
+  "medical_disclaimer": "Research and education only. Not medical advice.",
+  "created_at": "2026-05-09T00:00:00Z"
+}

@@ -1,0 +1,468 @@
+{
+  "tutorial_number": 28,
+  "slug": "scripting",
+  "title": "Tutorial 28: Scripting",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/Scripting",
+  "medical_disclaimer": "This content is for research and education only. No output constitutes medical advice.",
+  "extraction_quality": "partial",
+  "prerequisites": [
+    "Tutorials 1-27 (full Brainstorm tutorial series)",
+    "MATLAB programming knowledge",
+    "Understanding of the Brainstorm process pipeline (Tutorial 9: PipelineEditor)",
+    "Familiarity with Brainstorm database structure (subjects, studies, conditions, files)"
+  ],
+  "steps": [
+    {
+      "step_number": 1,
+      "step_title": "Start Brainstorm in Appropriate Mode",
+      "ten_dimensions": {
+        "what": "Launches Brainstorm in the appropriate mode: regular GUI, silent GUI (nogui), headless server mode, or direct script execution.",
+        "why": "Different execution contexts (interactive, batch, HPC cluster) require different startup modes; wrong mode may fail or produce no output.",
+        "input_requirements": "MATLAB installation; Brainstorm installation; optional: compiled Brainstorm with MATLAB Runtime for cluster use.",
+        "output_produced": "Brainstorm instance running in the selected mode, ready for scripted operations.",
+        "key_parameters": [
+          {
+            "name": "startup_mode",
+            "value": "brainstorm",
+            "range": "brainstorm | brainstorm nogui | brainstorm server | brainstorm <script.m> | brainstorm <script.m> <params>",
+            "notes": "nogui: hidden interface; server: headless for cluster; script: execute and quit."
+          }
+        ],
+        "common_mistakes": "Running interactive GUI mode on a headless compute node; using regular mode when batch processing hundreds of subjects.",
+        "clinical_relevance": "Cluster execution enables large-scale epilepsy cohort processing that is infeasible manually.",
+        "mathematical_basis": "N/A — startup configuration step.",
+        "limitations": "Cluster mode requires compiled Brainstorm with MATLAB Runtime; licensing considerations apply.",
+        "related_concepts": ["MATLAB Runtime", "HPC cluster", "batch processing", "headless mode"]
+      },
+      "parameters": [
+        {
+          "name": "startup_mode",
+          "value": "brainstorm",
+          "range": "brainstorm | brainstorm nogui | brainstorm server | brainstorm <script.m>",
+          "notes": "Select based on execution context: interactive, batch, or cluster."
+        }
+      ]
+    },
+    {
+      "step_number": 2,
+      "step_title": "Generate Script Template from Process Pipeline",
+      "ten_dimensions": {
+        "what": "Uses the Process1/Process2 tabs to select files and processes, then clicks 'Generate .m script' to produce a MATLAB script template.",
+        "why": "Manually writing Brainstorm scripts from scratch is error-prone; the generator produces syntactically correct templates with the exact process names and parameter structures needed.",
+        "input_requirements": "Files selected in Process1 or Process2; desired process pipeline configured in the pipeline editor.",
+        "output_produced": "A .m MATLAB script file containing a template with correct process calls for the selected pipeline.",
+        "key_parameters": [],
+        "common_mistakes": "Treating the generated script as final without customizing it for multi-subject looping and file selection logic.",
+        "clinical_relevance": "Script generation from a manually validated pipeline ensures the automated pipeline matches the verified manual analysis.",
+        "mathematical_basis": "N/A — code generation step.",
+        "limitations": "[CONTENT GAP: Exact UI steps for Generate .m script not fully captured in raw source due to WebFetch summarization]",
+        "related_concepts": ["pipeline editor", "Process1", "Process2", "bst_process", "script template"]
+      },
+      "parameters": []
+    },
+    {
+      "step_number": 3,
+      "step_title": "Understand Script Structure (Header, Body, Footer)",
+      "ten_dimensions": {
+        "what": "Organizes a Brainstorm script into three mandatory sections: header (define inputs, start reporting), body (process calls), and footer (save and export report).",
+        "why": "The structured format ensures consistent reporting, reproducibility, and proper report generation for quality control.",
+        "input_requirements": "MATLAB scripting environment with Brainstorm running.",
+        "output_produced": "A structured .m script that executes an analysis pipeline and saves an HTML report.",
+        "key_parameters": [
+          {
+            "name": "report_start",
+            "value": "bst_report('Start', sFiles)",
+            "range": "Called in header",
+            "notes": "Initializes the reporting system before any process calls."
+          },
+          {
+            "name": "report_save",
+            "value": "bst_report('Save', sFiles)",
+            "range": "Called in footer",
+            "notes": "Saves the report after all process calls."
+          },
+          {
+            "name": "report_export",
+            "value": "bst_report('Export', ReportFile, 'path/to/report.html')",
+            "range": "Called in footer",
+            "notes": "Exports the report as an HTML file."
+          },
+          {
+            "name": "process_call_syntax",
+            "value": "bst_process('CallProcess', process_name, input_files_A, input_files_B, options_list)",
+            "range": "Core body syntax",
+            "notes": "Returns output file structures; for single input: bst_process('CallProcess', process_name, input_files, options_list)."
+          }
+        ],
+        "common_mistakes": "Forgetting to start the reporting system before process calls; not exporting the report to an accessible path.",
+        "clinical_relevance": "Automated reporting enables audit trails for quality control in clinical research pipelines.",
+        "mathematical_basis": "N/A — script architecture step.",
+        "limitations": "Script must be run with Brainstorm already started in appropriate mode.",
+        "related_concepts": ["bst_report", "bst_process", "CallProcess", "HTML report", "quality control"]
+      },
+      "parameters": [
+        {
+          "name": "bst_report_start",
+          "value": "bst_report('Start', sFiles)",
+          "range": "Header section",
+          "notes": "Initialize reporting before process calls."
+        },
+        {
+          "name": "bst_process_call",
+          "value": "bst_process('CallProcess', process_name, input_files_A, input_files_B, options_list)",
+          "range": "Body section; single-input variant omits input_files_B",
+          "notes": "Core function for executing any Brainstorm process programmatically."
+        },
+        {
+          "name": "bst_report_save_export",
+          "value": "bst_report('Save', sFiles); bst_report('Export', ReportFile, path)",
+          "range": "Footer section",
+          "notes": "Save and export the analysis report."
+        }
+      ]
+    },
+    {
+      "step_number": 4,
+      "step_title": "Query and Modify the Database",
+      "ten_dimensions": {
+        "what": "Uses bst_get() and bst_set() functions to query protocol information, retrieve study/subject structures, and modify database configuration.",
+        "why": "Scripted pipelines must navigate the database to find files, select subjects/studies, and configure settings without the GUI.",
+        "input_requirements": "Brainstorm database with protocols, subjects, and studies already initialized.",
+        "output_produced": "MATLAB structures (ProtocolInfo, sStudy, sSubject) containing database metadata for navigation.",
+        "key_parameters": [
+          {
+            "name": "bst_get_protocol",
+            "value": "ProtocolInfo = bst_get('ProtocolInfo')",
+            "range": "Query syntax",
+            "notes": "Returns current protocol metadata."
+          },
+          {
+            "name": "bst_get_study",
+            "value": "sStudy = bst_get('Study', iStudy)",
+            "range": "Query by index",
+            "notes": "Returns study structure by database index."
+          },
+          {
+            "name": "bst_get_subject",
+            "value": "sSubject = bst_get('Subject', SubjectName)",
+            "range": "Query by name",
+            "notes": "Returns subject structure by name string."
+          }
+        ],
+        "common_mistakes": "Calling clear or clear all in MATLAB while Brainstorm is running (destroys internal state); using string arrays instead of character vectors for names.",
+        "clinical_relevance": "Database queries enable automated subject/session selection in large epilepsy cohort scripts.",
+        "mathematical_basis": "N/A — database API step.",
+        "limitations": "Database state must be consistent; errors in index-based lookup can select wrong subjects or studies.",
+        "related_concepts": ["bst_get", "bst_set", "ProtocolInfo", "iStudy", "iSubject", "sStudy", "sSubject"]
+      },
+      "parameters": [
+        {
+          "name": "bst_get_ProtocolInfo",
+          "value": "bst_get('ProtocolInfo')",
+          "range": "Returns struct",
+          "notes": "Current protocol metadata."
+        },
+        {
+          "name": "bst_get_Study",
+          "value": "bst_get('Study', iStudy)",
+          "range": "iStudy = integer index",
+          "notes": "Study structure by index."
+        },
+        {
+          "name": "bst_get_Subject",
+          "value": "bst_get('Subject', SubjectName)",
+          "range": "SubjectName = char vector",
+          "notes": "Subject structure by name."
+        }
+      ]
+    },
+    {
+      "step_number": 5,
+      "step_title": "Understand File Structure Variables",
+      "ten_dimensions": {
+        "what": "Interprets the output structures returned by bst_process(), which contain database references, file types, comments, conditions, and channel information.",
+        "why": "Correct file structure interpretation is required to chain process steps and select the right output files as inputs to subsequent steps.",
+        "input_requirements": "bst_process() calls executed; output sFiles structures available.",
+        "output_produced": "Understanding of sFiles structure fields for pipeline chaining.",
+        "key_parameters": [
+          {
+            "name": "sFiles_FileType",
+            "value": "FileType",
+            "range": "'raw' | 'data' | 'results' | 'timefreq' | 'matrix'",
+            "notes": "Identifies what type of file this structure represents."
+          },
+          {
+            "name": "sFiles_iStudy",
+            "value": "iStudy",
+            "range": "Integer database index",
+            "notes": "Database index for the study containing this file."
+          },
+          {
+            "name": "sFiles_Comment",
+            "value": "Comment",
+            "range": "String",
+            "notes": "File name/description as displayed in database explorer."
+          },
+          {
+            "name": "sFiles_Condition",
+            "value": "Condition",
+            "range": "String",
+            "notes": "Folder/condition the file belongs to."
+          },
+          {
+            "name": "sFiles_SubjectName",
+            "value": "SubjectName",
+            "range": "String",
+            "notes": "Name of the subject associated with this file."
+          }
+        ],
+        "common_mistakes": "Using iItem instead of iStudy incorrectly; not refining file selections after processing to avoid unintended re-processing.",
+        "clinical_relevance": "Correct file structure navigation prevents mixing files from different subjects or conditions in automated epilepsy pipelines.",
+        "mathematical_basis": "N/A — data structure reference step.",
+        "limitations": "Structure fields can change between Brainstorm versions [UNCERTAIN: version stability of sFiles fields].",
+        "related_concepts": ["sFiles", "iStudy", "FileType", "Condition", "SubjectName", "ChannelFile"]
+      },
+      "parameters": [
+        {
+          "name": "FileType",
+          "value": "'data' (typical)",
+          "range": "raw | data | results | timefreq | matrix",
+          "notes": "Identifies the processing stage of the file."
+        }
+      ]
+    },
+    {
+      "step_number": 6,
+      "step_title": "Follow Naming Conventions",
+      "ten_dimensions": {
+        "what": "Applies Brainstorm's codebase naming conventions for variables, indices, counts, graphic handles, filenames, and sub-functions.",
+        "why": "Consistent naming conventions make scripts readable, maintainable, and compatible with Brainstorm's internal codebase conventions.",
+        "input_requirements": "MATLAB scripting environment.",
+        "output_produced": "Consistently named variables and functions in the script.",
+        "key_parameters": [
+          {
+            "name": "structures_prefix",
+            "value": "s",
+            "range": "e.g., sFiles, sStudy",
+            "notes": "All structure variables start with 's'."
+          },
+          {
+            "name": "indices_prefix",
+            "value": "i",
+            "range": "e.g., iSubject, iStudy",
+            "notes": "All index variables start with 'i'."
+          },
+          {
+            "name": "counts_prefix",
+            "value": "n",
+            "range": "e.g., nAvg, nTrials",
+            "notes": "All count variables start with 'n'."
+          },
+          {
+            "name": "graphic_handles_prefix",
+            "value": "h",
+            "range": "e.g., hFig, hAxes",
+            "notes": "All graphic handle variables start with 'h'."
+          },
+          {
+            "name": "filenames_convention",
+            "value": "lowercase_with_underscores",
+            "range": "e.g., process_fft, bst_get",
+            "notes": "Function filenames use lowercase with underscores."
+          },
+          {
+            "name": "subfunctions_convention",
+            "value": "CamelCase",
+            "range": "e.g., CallProcess, Start",
+            "notes": "Sub-function names use CamelCase."
+          }
+        ],
+        "common_mistakes": "Using string arrays (\"text\") instead of character vectors ('text') — always use single quotes in Brainstorm scripts.",
+        "clinical_relevance": "Indirect — consistent naming reduces human error in large clinical cohort scripting.",
+        "mathematical_basis": "N/A — coding conventions step.",
+        "limitations": "Applies to Brainstorm codebase conventions; custom analysis functions may follow different conventions.",
+        "related_concepts": ["MATLAB coding conventions", "character vectors", "CamelCase", "variable naming"]
+      },
+      "parameters": [
+        {
+          "name": "text_representation",
+          "value": "Character vectors ('like this')",
+          "range": "NOT string arrays (\"like this\")",
+          "notes": "Always use single-quoted character vectors in Brainstorm scripts."
+        }
+      ]
+    },
+    {
+      "step_number": 7,
+      "step_title": "Implement Advanced Script Features",
+      "ten_dimensions": {
+        "what": "Adds looping over subjects and runs, parallel processing, cluster execution, email reporting, quality control checks, and output file tagging to the script.",
+        "why": "Large-scale neuroimaging studies require batch automation, HPC cluster use, and quality control to be practically feasible.",
+        "input_requirements": "Basic script structure from Steps 3-6; list of subjects and acquisition runs.",
+        "output_produced": "A production-ready script capable of processing multiple subjects in parallel with reporting and QC.",
+        "key_parameters": [
+          {
+            "name": "email_reporting",
+            "value": "bst_report('Email', ...)",
+            "range": "Called in footer",
+            "notes": "Sends analysis results via email automatically."
+          },
+          {
+            "name": "server_mode",
+            "value": "brainstorm server",
+            "range": "For headless HPC execution",
+            "notes": "Requires compiled Brainstorm with MATLAB Runtime."
+          },
+          {
+            "name": "file_tagging",
+            "value": "Tag output files for later retrieval",
+            "range": "Prevents unintended re-processing",
+            "notes": "Explicitly tag output files to distinguish from other files in subsequent selections."
+          }
+        ],
+        "common_mistakes": "Not tagging output files — leads to processing wrong files in subsequent steps; not refining file selections explicitly.",
+        "clinical_relevance": "Parallel cluster processing makes large epilepsy cohort studies (tens to hundreds of subjects) computationally feasible.",
+        "mathematical_basis": "N/A — software engineering step.",
+        "limitations": "Parallel processing adds complexity; race conditions possible if database writes are not properly serialized [UNCERTAIN: Brainstorm's handling of parallel database writes].",
+        "related_concepts": ["parallel processing", "HPC cluster", "MATLAB Runtime", "email reporting", "file tagging", "QC pipeline"]
+      },
+      "parameters": [
+        {
+          "name": "parallel_subjects",
+          "value": "Supported",
+          "range": "Multiple subjects simultaneously",
+          "notes": "Improves efficiency for large cohorts."
+        },
+        {
+          "name": "cluster_mode",
+          "value": "brainstorm server",
+          "range": "Headless, compiled Brainstorm",
+          "notes": "Requires MATLAB Runtime on HPC."
+        },
+        {
+          "name": "email_notification",
+          "value": "bst_report('Email', ...)",
+          "range": "Optional",
+          "notes": "Automated results notification."
+        }
+      ]
+    }
+  ],
+  "concepts": [
+    {
+      "term": "bst_process",
+      "definition": "The core Brainstorm MATLAB function for executing any analysis process programmatically using the syntax: bst_process('CallProcess', process_name, inputs, options).",
+      "category": "software"
+    },
+    {
+      "term": "bst_get",
+      "definition": "A Brainstorm MATLAB function for querying the database to retrieve protocol information, study structures, and subject structures by name or index.",
+      "category": "software"
+    },
+    {
+      "term": "bst_set",
+      "definition": "A Brainstorm MATLAB function for modifying database configuration and settings programmatically.",
+      "category": "software"
+    },
+    {
+      "term": "bst_report",
+      "definition": "A Brainstorm MATLAB function for managing analysis reports: Start (initialize), Save (save report), Export (export HTML), Email (send by email).",
+      "category": "software"
+    },
+    {
+      "term": "sFiles",
+      "definition": "A MATLAB structure (or array of structures) returned by bst_process() containing database references (iStudy, iItem), FileType, Comment, Condition, SubjectName, and ChannelFile for processed files.",
+      "category": "software"
+    },
+    {
+      "term": "Script template",
+      "definition": "A MATLAB script generated by Brainstorm's 'Generate .m script' function from a Process1/Process2 pipeline, providing a correctly formatted starting point for customization.",
+      "category": "software"
+    },
+    {
+      "term": "Server mode",
+      "definition": "Brainstorm startup mode (brainstorm server) for headless execution on HPC clusters using compiled Brainstorm with MATLAB Runtime.",
+      "category": "software"
+    },
+    {
+      "term": "FileType",
+      "definition": "A field in the sFiles structure identifying the processing stage of a file: 'raw', 'data', 'results', 'timefreq', or 'matrix'.",
+      "category": "software"
+    },
+    {
+      "term": "Character vector",
+      "definition": "A MATLAB text representation using single quotes ('like this'), required in Brainstorm scripts instead of string arrays (\"like this\").",
+      "category": "software"
+    },
+    {
+      "term": "iStudy",
+      "definition": "An integer database index in Brainstorm scripts identifying a specific study (condition folder) within the database.",
+      "category": "software"
+    },
+    {
+      "term": "Naming convention",
+      "definition": "Brainstorm's coding standard: structures prefix 's', indices prefix 'i', counts prefix 'n', handles prefix 'h', filenames lowercase_underscores, sub-functions CamelCase.",
+      "category": "software"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "startup_mode",
+      "value": "brainstorm",
+      "range": "brainstorm | brainstorm nogui | brainstorm server | brainstorm <script.m>",
+      "notes": "Select based on execution context."
+    },
+    {
+      "name": "bst_process_syntax",
+      "value": "bst_process('CallProcess', process_name, input_A, input_B, options)",
+      "range": "Single-input: bst_process('CallProcess', process_name, input, options)",
+      "notes": "Core function for all scripted process execution."
+    },
+    {
+      "name": "text_type",
+      "value": "Character vectors ('single quotes')",
+      "range": "NOT string arrays",
+      "notes": "Always use single-quoted character vectors in Brainstorm scripts."
+    },
+    {
+      "name": "clear_command",
+      "value": "PROHIBITED while Brainstorm running",
+      "range": "Never call clear, clear functions, clear classes, clear all",
+      "notes": "Destroys Brainstorm's internal state."
+    }
+  ],
+  "file_formats": [".m (MATLAB script)", ".html (bst_report export)"],
+  "menu_paths": [
+    "Process1 tab > (select files and processes) > Generate .m script",
+    "Process2 tab > (select files and processes) > Generate .m script"
+  ],
+  "external_tools": [
+    {"name": "MATLAB Runtime", "purpose": "Enables running compiled Brainstorm on HPC clusters without a full MATLAB license"}
+  ],
+  "clinical_connections": [
+    "Batch scripting enables processing of large epilepsy patient cohorts (tens to hundreds of subjects) that is infeasible manually",
+    "Automated QC within scripts provides audit trails for clinical research reproducibility",
+    "Cluster execution enables large-scale multi-center epilepsy study analysis",
+    "Email reporting notifies investigators when batch processing of patient cohorts completes"
+  ],
+  "mathematical_concepts": [],
+  "concept_connections": [
+    {"from": "bst_process", "to": "bst_report", "relationship": "enables"},
+    {"from": "Script template", "to": "bst_process", "relationship": "enables"},
+    {"from": "bst_get", "to": "bst_set", "relationship": "contrasts"},
+    {"from": "sFiles", "to": "bst_process", "relationship": "is_a_type_of"},
+    {"from": "Server mode", "to": "MATLAB Runtime", "relationship": "prerequisite"},
+    {"from": "Pipeline editor (Tutorial 9)", "to": "Script generation", "relationship": "prerequisite"},
+    {"from": "Character vector", "to": "string array", "relationship": "contrasts"}
+  ],
+  "uncertainty_flags": [
+    "[UNCERTAIN: sFiles structure field stability across Brainstorm versions not verified]",
+    "[UNCERTAIN: Brainstorm's handling of parallel database writes in concurrent execution not documented in source]"
+  ],
+  "content_gaps": [
+    "[CONTENT GAP: Full step-by-step process instructions with exact menu paths not captured due to WebFetch summarization of raw file]",
+    "[CONTENT GAP: Complete MATLAB code listings for looping over subjects and runs not captured]",
+    "[CONTENT GAP: Exact parameter tables for all bst_report sub-commands not specified in source]",
+    "[CONTENT GAP: Detailed examples of output file tagging syntax not captured]"
+  ]
+}

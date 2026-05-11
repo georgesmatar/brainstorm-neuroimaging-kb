@@ -1,0 +1,16 @@
+{
+  "chunk_id": "glossary-chunk-004",
+  "title": "Glossary > Common Average Reference (CAR)",
+  "content": "Common Average Reference (CAR): A re-referencing scheme where the mean of all good channels is subtracted from each channel: x_c^CAR[n] = x_c[n] - (1/C) * sum of x_k[n]. Introduces spurious zero-lag coherence of ~1/C between all channel pairs (C = number of channels). Must be computed AFTER bad channel exclusion — including bad channels distributes their artifact across all channels. Applied in Brainstorm via Re-reference process; bad channel marking must precede CAR in pipeline order.",
+  "source_tutorial": 9,
+  "tutorial_slug": "pipelineeditor",
+  "source_file": "docs/glossary/master-glossary.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/PipelineEditor",
+  "citation": "Brainstorm Master Glossary — Common Average Reference (Tutorial 9: https://neuroimage.usc.edu/brainstorm/Tutorials/PipelineEditor)",
+  "difficulty": "intermediate",
+  "tags": ["brainstorm", "eeg", "preprocessing", "connectivity", "math"],
+  "chunk_type": "glossary",
+  "cross_references": [],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

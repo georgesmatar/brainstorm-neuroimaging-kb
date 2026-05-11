@@ -1,0 +1,16 @@
+{
+  "chunk_id": "noisecovariance-lab-chunk-001",
+  "title": "Noise Covariance Lab > Computing Noise and Data Covariance",
+  "content": "Lab 21 exercises: Compute noise covariance from clean baseline segment; verify noisecov_*.mat dimensions [Nchannels x Nchannels] and sufficient sample count (>=N*(N+1)/2). Compute data covariance from active signal window; verify it is numerically distinct from noise covariance. Explain why IED-contaminated baseline silently degrades source localization without error message: spike in baseline biases noise estimate for channels near epileptogenic zone, causing inverse solver to suppress signal from exactly that region. Verify diagonal values non-zero and variable (not identical, which would indicate identity matrix fallback).",
+  "source_tutorial": 21,
+  "tutorial_slug": "noisecovariance",
+  "source_file": "docs/labs/exercises/tutorial-21-noisecovariance-lab.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/NoiseCovariance",
+  "citation": "Brainstorm Tutorial 21 — Noise Covariance (https://neuroimage.usc.edu/brainstorm/Tutorials/NoiseCovariance)",
+  "difficulty": "advanced",
+  "tags": ["brainstorm", "source-localization", "epilepsy", "math", "meg"],
+  "chunk_type": "procedure",
+  "cross_references": ["tutorial-22-sourceestimation"],
+  "medical_disclaimer": "Research and education only. Not medical advice.",
+  "created_at": "2026-05-09T00:00:00Z"
+}

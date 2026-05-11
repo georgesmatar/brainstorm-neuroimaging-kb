@@ -1,0 +1,335 @@
+{
+  "tutorial_number": 1,
+  "tutorial_slug": "createprotocol",
+  "tutorial_title": "Tutorial 1: Create a New Protocol",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/CreateProtocol",
+  "extracted_at": "2026-05-04T00:00:00",
+  "medical_disclaimer": "This content is for research and education only. No output constitutes medical advice.",
+  "extraction_quality": "full",
+  "prerequisites": [
+    "Brainstorm installation (see https://neuroimage.usc.edu/brainstorm/Installation)",
+    "Matlab installation or access to compiled Brainstorm executable",
+    "Understanding of basic file system navigation"
+  ],
+  "key_terms": [
+    {
+      "term": "Protocol",
+      "definition": "A Brainstorm organizational unit grouping one or more subjects' datasets and analyses processed or displayed together; analogous to an experiment.",
+      "category": "software"
+    },
+    {
+      "term": "Subject",
+      "definition": "A participant within a protocol, containing both anatomy (MRI and surfaces) and functional data (MEG/EEG files).",
+      "category": "software"
+    },
+    {
+      "term": "brainstorm_db",
+      "definition": "The Brainstorm database directory managed exclusively by the application, storing all protocol, subject, and analysis files in .mat format.",
+      "category": "software"
+    },
+    {
+      "term": "brainstorm3",
+      "definition": "The Brainstorm program directory containing Matlab scripts, compiled binaries, and templates; contains no user data.",
+      "category": "software"
+    },
+    {
+      "term": ".brainstorm",
+      "definition": "The hidden user directory created at startup storing preferences, plugins, mex files, reports, and the temporary folder.",
+      "category": "software"
+    },
+    {
+      "term": "Default anatomy",
+      "definition": "The ICBM152 template anatomy from the Montreal Neurological Institute (MNI) used when no individual MRI is available.",
+      "category": "anatomy"
+    },
+    {
+      "term": "Sub-folder",
+      "definition": "A single level of organizational folder within a subject's functional data, representing recording sessions or experimental conditions.",
+      "category": "software"
+    },
+    {
+      "term": "Channel file",
+      "definition": "A Brainstorm database file defining sensor types, names, positions, and acquisition details for a recording run.",
+      "category": "software"
+    },
+    {
+      "term": "SSP projector",
+      "definition": "Signal Space Projection artifact cleaning operator stored in the channel file; must be computed per-run when runs are processed separately.",
+      "category": "algorithm"
+    },
+    {
+      "term": "ICBM152",
+      "definition": "The International Consortium for Brain Mapping 152-subject average MRI template used as Brainstorm default anatomy.",
+      "category": "anatomy"
+    },
+    {
+      "term": "Auditory oddball paradigm",
+      "definition": "An experimental paradigm presenting frequent standard tones and rare deviant tones to elicit mismatch negativity and auditory evoked responses.",
+      "category": "signal"
+    },
+    {
+      "term": "CTF MEG system",
+      "definition": "A MEG acquisition system using 275 axial gradiometers manufactured by CTF Systems Inc., used for the tutorial dataset.",
+      "category": "software"
+    },
+    {
+      "term": "Temporary folder",
+      "definition": "The directory ($HOME/.brainstorm/tmp/) used by Brainstorm processes to stage intermediate files before moving them to the database.",
+      "category": "software"
+    }
+  ],
+  "menu_paths": [
+    "File > New protocol",
+    "File > Edit preferences",
+    "File > Export protocol > Copy raw files to database",
+    "File > Export protocol > Export as zip file",
+    "File > Load protocol > Load from zip file",
+    "File > Load protocol > Load from folder",
+    "File > Load protocol > Import subject from zip",
+    "File > Delete protocol > Only detach from database",
+    "Right-click subject > File > Export subject"
+  ],
+  "file_formats": [
+    ".mat",
+    ".zip",
+    ".bst"
+  ],
+  "external_tools": [
+    {
+      "name": "FreeSurfer",
+      "purpose": "Cortical surface extraction and parcellation from T1 MRI (version 5.3 used for tutorial dataset)"
+    }
+  ],
+  "steps": [
+    {
+      "step_number": 1,
+      "step_title": "Set up Brainstorm directory structure",
+      "ten_dimensions": {
+        "what": "Create and identify three separate directories: the program folder (brainstorm3), the database folder (brainstorm_db), and the user preferences folder (.brainstorm).",
+        "why": "Separating program, database, and user files prevents accidental data loss when updating the software and allows database portability across machines.",
+        "data": "File system directories; no neuroimaging data yet",
+        "formats": "N/A — directory creation step",
+        "math": "N/A — UI configuration step",
+        "failures": "Paths containing special characters or spaces may cause Brainstorm startup errors; placing original data inside brainstorm_db breaks GUI management.",
+        "verify": "Brainstorm launches without errors; startup messages confirm version, OpenGL, and protocol loading.",
+        "epilepsy": "Indirect — foundational setup step required before any epilepsy data analysis.",
+        "connectivity": "Indirect — foundational setup step required before connectivity analysis.",
+        "pipeline": "This is the first step in any Brainstorm pipeline; a correctly configured directory structure is a prerequisite for all surgery outcome or drug resistance prediction workflows."
+      },
+      "parameters": [
+        {
+          "name": "Program directory location",
+          "value": "Documents/brainstorm3",
+          "range": "Any path without special characters",
+          "notes": "Windows: Documents\\brainstorm3; Linux/Mac: ~/brainstorm3"
+        },
+        {
+          "name": "Database directory location",
+          "value": "Documents/brainstorm_db",
+          "range": "Any path without special characters",
+          "notes": "Must not overlap with program or original data directories"
+        }
+      ]
+    },
+    {
+      "step_number": 2,
+      "step_title": "Start Brainstorm and accept license",
+      "ten_dimensions": {
+        "what": "Launch Brainstorm from Matlab or compiled executable, accept the license agreement, and select the database directory.",
+        "why": "License acceptance and database selection are required one-time initialization steps; the database path is saved to user preferences.",
+        "data": "No neuroimaging data; software initialization only",
+        "formats": "N/A — UI configuration step",
+        "math": "N/A — UI configuration step",
+        "failures": "Selecting a brainstorm_db path that overlaps with brainstorm3 or .brainstorm directories causes conflicts; typing 'brainstorm reset' in Matlab reinitializes if misconfigured.",
+        "verify": "Main interface window appears; no error dialogs; startup messages show successful OpenGL and plugin loading.",
+        "epilepsy": "Indirect — foundational setup step.",
+        "connectivity": "Indirect — foundational setup step.",
+        "pipeline": "Required first step in all pipelines; 'brainstorm reset' is the recovery command if startup fails."
+      },
+      "parameters": []
+    },
+    {
+      "step_number": 3,
+      "step_title": "Create a new protocol",
+      "ten_dimensions": {
+        "what": "Create a named protocol (TutorialIntroduction) via File > New protocol, selecting default anatomy and channel file options.",
+        "why": "The protocol is the top-level organizational container; its anatomy and channel file settings determine how all subjects within it handle MRI and sensor data.",
+        "data": "No data yet; metadata and folder structure created",
+        "formats": ".mat (brainstorm_db/protocol_name/anat/ and /data/ folders created)",
+        "math": "N/A — UI configuration step",
+        "failures": "Choosing 'one channel file per subject' when head positions vary between runs causes sensor registration errors in MEG; using 'global channel file' with individual anatomy causes source reconstruction inconsistencies.",
+        "verify": "Protocol appears as top node in database explorer; anatomy view shows Default anatomy node with ICBM152; functional data view is empty.",
+        "epilepsy": "Protocol-level settings directly affect SEEG/EEG channel grouping and source reconstruction options used in epilepsy mapping.",
+        "connectivity": "Channel file sharing policy affects whether connectivity computed across runs reflects true sensor geometry.",
+        "pipeline": "Protocol configuration is a one-time pipeline decision; incorrect settings require re-importing all data."
+      },
+      "parameters": [
+        {
+          "name": "Default anatomy",
+          "value": "No, use individual anatomy",
+          "range": "No, use individual anatomy | Yes, use default anatomy",
+          "notes": "Select 'individual anatomy' when subjects have T1 MRI scans; use 'default anatomy' for template-only studies"
+        },
+        {
+          "name": "Default channel file",
+          "value": "No, use one channel file per acquisition run",
+          "range": "No, use one channel file per acquisition run | Yes, use one channel file per subject | Yes, use only one global channel file",
+          "notes": "Per-run is default and safest for MEG; per-subject acceptable for EEG with consistent electrode positions"
+        }
+      ]
+    },
+    {
+      "step_number": 4,
+      "step_title": "Configure backup strategy",
+      "ten_dimensions": {
+        "what": "Set up automatic daily or weekly backup of the brainstorm_db folder to prevent data loss.",
+        "why": "Brainstorm has no undo button; software bugs, crashes, and accidental deletions can irreversibly destroy months of processed data.",
+        "data": "Entire brainstorm_db directory",
+        "formats": ".mat, .zip, .bst",
+        "math": "N/A — UI configuration step",
+        "failures": "No backup means any corruption or accidental deletion is permanent; database structure corruption can cause explorer/disk mismatches requiring Reload.",
+        "verify": "Automated backup system confirms scheduled backups; manual check that backup location is accessible.",
+        "epilepsy": "Indirect — data safety infrastructure critical for long-term epilepsy research projects.",
+        "connectivity": "Indirect.",
+        "pipeline": "Backup must be established before any long computation (source modeling, connectivity) begins."
+      },
+      "parameters": [
+        {
+          "name": "Backup frequency",
+          "value": "daily or weekly [APPROX]",
+          "range": "User-defined",
+          "notes": "No built-in backup tool; use OS or third-party backup software"
+        }
+      ]
+    },
+    {
+      "step_number": 5,
+      "step_title": "Configure temporary folder",
+      "ten_dimensions": {
+        "what": "Optionally redirect the temporary folder from $HOME/.brainstorm/tmp/ to a local disk with more storage via File > Edit preferences.",
+        "why": "Some processes (e.g., epoching large MEG files) create large temporary files; insufficient space causes crashes before files are moved to the database.",
+        "data": "Intermediate processing files (e.g., import_yymmdd_hhmmss folders during epoching)",
+        "formats": ".mat (temporary epoch files)",
+        "math": "N/A — UI configuration step",
+        "failures": "Running out of disk space during epoching or source modeling causes process crashes; leftover tmp files offer to be deleted at next Brainstorm startup.",
+        "verify": "Preferences show updated tmp path; sufficient free space on target drive.",
+        "epilepsy": "Indirect — large SEEG datasets with many channels require careful tmp space management.",
+        "connectivity": "Indirect — connectivity computation on long recordings generates large intermediary files.",
+        "pipeline": "Tmp folder configuration should precede any large-scale data import or source modeling run."
+      },
+      "parameters": [
+        {
+          "name": "Temporary folder path",
+          "value": "$HOME/.brainstorm/tmp/",
+          "range": "Any valid path with sufficient disk space",
+          "notes": "Change to local drive on networked systems with disk quotas"
+        }
+      ]
+    },
+    {
+      "step_number": 6,
+      "step_title": "Move or export a protocol",
+      "ten_dimensions": {
+        "what": "Export a protocol as a zip file or copy it to a new location using File > Export protocol / File > Load protocol workflows.",
+        "why": "Sharing protocols between computers or backing up to a new location requires explicit export rather than manual file copying, since internal paths and database structure files must be updated.",
+        "data": "Complete protocol folder (anat/ and data/ subdirectories) plus raw recordings",
+        "formats": ".zip, .bst, .mat",
+        "math": "N/A — UI configuration step",
+        "failures": "Manually copying brainstorm_db folders without using the Brainstorm GUI breaks internal path references; zip export crashes or takes excessive time for databases larger than a few GB.",
+        "verify": "Imported protocol appears correctly in database explorer on destination machine with all subjects and studies intact.",
+        "epilepsy": "Indirect — enabling multisite data sharing is important for epilepsy research consortia.",
+        "connectivity": "Indirect.",
+        "pipeline": "Protocol portability is required when distributing pre-processed data to collaborators."
+      },
+      "parameters": [
+        {
+          "name": "Export file size limit",
+          "value": "A few GB [APPROX]",
+          "range": "Smaller databases only",
+          "notes": "Larger databases require manual folder copy + load from folder approach"
+        }
+      ]
+    }
+  ],
+  "concept_connections": [
+    {
+      "from": "Protocol",
+      "to": "Subject",
+      "relationship": "is_a_type_of"
+    },
+    {
+      "from": "Protocol",
+      "to": "brainstorm_db",
+      "relationship": "is_a_type_of"
+    },
+    {
+      "from": "Default anatomy (ICBM152)",
+      "to": "MNI coordinate system",
+      "relationship": "enables"
+    },
+    {
+      "from": "Channel file (per run)",
+      "to": "SSP projector",
+      "relationship": "prerequisite"
+    },
+    {
+      "from": "brainstorm3 program directory",
+      "to": "brainstorm_db database directory",
+      "relationship": "contrasts"
+    },
+    {
+      "from": "Protocol creation",
+      "to": "Subject creation",
+      "relationship": "prerequisite"
+    },
+    {
+      "from": "Protocol creation",
+      "to": "Anatomy import",
+      "relationship": "prerequisite"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "Default anatomy setting",
+      "value": "No, use individual anatomy",
+      "range": "No, use individual anatomy | Yes, use default anatomy",
+      "notes": "Protocol-level default applied to all new subjects unless overridden"
+    },
+    {
+      "name": "Default channel file setting",
+      "value": "No, use one channel file per acquisition run",
+      "range": "3 options",
+      "notes": "Per-run recommended for MEG; per-subject acceptable for EEG with stable electrode positions"
+    }
+  ],
+  "file_formats_detail": [
+    {
+      "format": ".mat",
+      "purpose": "All Brainstorm database files (anatomy, functional data, channel files)",
+      "notes": "Loadable in Matlab as structures"
+    },
+    {
+      "format": ".zip",
+      "purpose": "Protocol export/import archive",
+      "notes": "Avoid spaces and special characters in filename"
+    },
+    {
+      "format": ".bst",
+      "purpose": "Local copy of raw files imported to database",
+      "notes": "Created by 'Copy raw files to database' operation"
+    }
+  ],
+  "clinical_connections": [
+    "Protocol organization mirrors clinical study design; each subject's anatomy/functional pairing supports patient-level analysis",
+    "SEEG electrode grouping in channel files (by depth electrode) is a clinical-facing feature configured at protocol level",
+    "Data portability (zip export) enables sharing of de-identified research datasets for multisite epilepsy studies"
+  ],
+  "mathematical_concepts": [
+    "No mathematical operations performed in this tutorial; all steps are organizational/configuration"
+  ],
+  "uncertainty_flags": [],
+  "content_gaps": [
+    "[CONTENT GAP: No explicit instructions on how to handle BIDS-format datasets at the protocol level]",
+    "[CONTENT GAP: No guidance on recommended protocol naming conventions for multi-session epilepsy studies]"
+  ]
+}

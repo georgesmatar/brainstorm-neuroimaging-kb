@@ -1,0 +1,16 @@
+{
+  "chunk_id": "artifactsfilter-concepts-chunk-003",
+  "title": "Artifacts Filter > Filter Types and When to Apply",
+  "content": "Preferred: filter continuous files before epoching. FIR band-pass: Kaiser window design, 60 dB stopband attenuation, 15% transition width. IIR notch: 2nd order. IIR band-stop: 4th order Butterworth. High-pass warnings: severe edge effects, not suitable for epoched data. Filter identical parameters to noise recordings. Do not apply notch above a low-pass cutoff (redundant). For epilepsy: avoid suppressing ripples (80-250 Hz) or fast ripples (250-500 Hz).",
+  "source_tutorial": 10,
+  "tutorial_slug": "artifactsfilter",
+  "source_file": "docs/processed/tutorial-artifactsfilter-concepts.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/ArtifactsFilter",
+  "citation": "Brainstorm Tutorial 10 — Artifacts Filter (https://neuroimage.usc.edu/brainstorm/Tutorials/ArtifactsFilter)",
+  "difficulty": "intermediate",
+  "tags": ["brainstorm", "eeg", "meg", "filter", "epilepsy"],
+  "chunk_type": "warning",
+  "cross_references": [],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

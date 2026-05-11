@@ -1,0 +1,16 @@
+{
+  "chunk_id": "createprotocol-concepts-chunk-004",
+  "title": "Create Protocol > Key Concepts",
+  "content": "Protocol: Brainstorm unit grouping subjects' datasets and analyses. Subject: participant within a protocol. brainstorm_db: database directory managed exclusively by Brainstorm. brainstorm3: program directory with Matlab scripts. .brainstorm: hidden user directory with preferences and plugins. Default anatomy: ICBM152 MNI template when no individual MRI is available. Channel file: database file defining sensor types, names, and positions.",
+  "source_tutorial": 1,
+  "tutorial_slug": "createprotocol",
+  "source_file": "docs/processed/tutorial-createprotocol-concepts.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/CreateProtocol",
+  "citation": "Brainstorm Tutorial 1 — Create Protocol (https://neuroimage.usc.edu/brainstorm/Tutorials/CreateProtocol)",
+  "difficulty": "beginner",
+  "tags": ["brainstorm", "anatomy"],
+  "chunk_type": "concept",
+  "cross_references": [],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

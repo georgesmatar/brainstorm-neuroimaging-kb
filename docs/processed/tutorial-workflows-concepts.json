@@ -1,0 +1,687 @@
+{
+  "tutorial_number": 27,
+  "slug": "workflows",
+  "title": "Tutorial 27: Workflows",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/Workflows",
+  "medical_disclaimer": "This content is for research and education only. No output constitutes medical advice.",
+  "extraction_quality": "full",
+  "prerequisites": [
+    "Tutorials 1-26 (full Brainstorm tutorial series)",
+    "Understanding of MEG/EEG preprocessing, source estimation, averaging, statistics",
+    "Tutorial 22: SourceEstimation",
+    "Tutorial 23: Scouts",
+    "Tutorial 24: TimeFrequency",
+    "Tutorial 25: Difference",
+    "Tutorial 26: Statistics"
+  ],
+  "steps": [
+    {
+      "step_number": 1,
+      "step_title": "Define the Research Question",
+      "ten_dimensions": {
+        "what": "Determines the appropriate analysis pipeline by specifying: what dimension to analyze (sensors vs. sources vs. TF), experiment type (single subject vs. group), level of precision (difference of averages vs. statistics), and statistical test (A=B vs. Power(A)=Power(B)).",
+        "why": "The correct workflow depends entirely on the research question; the wrong pipeline produces misleading results even from correct data.",
+        "input_requirements": "Experimental design documentation specifying conditions, subjects, and analysis goals.",
+        "output_produced": "An analysis plan specifying: data dimension, experimental design type, statistical hypothesis, and correction method.",
+        "key_parameters": [
+          {
+            "name": "statistical_test",
+            "value": "A = B or Power(A) = Power(B)",
+            "range": "A=B | Power(A)=Power(B)",
+            "notes": "A=B detects when/where conditions differ (sign ambiguous); Power test detects which condition is stronger."
+          },
+          {
+            "name": "multiple_comparisons_correction",
+            "value": "FDR",
+            "range": "FDR recommended",
+            "notes": "False Discovery Rate is recommended for correcting multiple comparisons."
+          }
+        ],
+        "common_mistakes": "Applying between-subject statistics without a within-subject design; choosing Power test when sign differences are meaningful.",
+        "clinical_relevance": "Correct statistical design is critical for group-level epilepsy studies comparing patient and control populations.",
+        "mathematical_basis": "H0: A=B vs. H1: A≠B for standard test. H0: Power(A)=Power(B) where Power(x) = |x|^2. For unconstrained sources, |A| = sqrt(Ax^2 + Ay^2 + Az^2).",
+        "limitations": "The tutorial only covers event-related analyses; resting-state and steady-state pipelines are noted as not yet covered.",
+        "related_concepts": ["null hypothesis", "FDR correction", "within-subject design", "between-subject design", "sign ambiguity"]
+      },
+      "parameters": [
+        {
+          "name": "statistical_test",
+          "value": "A = B",
+          "range": "A=B | Power(A)=Power(B)",
+          "notes": "A=B: detects where/when conditions differ but cannot identify which is stronger. Power: identifies which condition has higher values."
+        },
+        {
+          "name": "multiple_comparisons_correction",
+          "value": "FDR",
+          "range": "FDR (recommended)",
+          "notes": "False Discovery Rate recommended for correcting multiple comparisons."
+        }
+      ]
+    },
+    {
+      "step_number": 2,
+      "step_title": "Common Preprocessing Pipeline",
+      "ten_dimensions": {
+        "what": "Applies the standard event-related preprocessing pipeline: import anatomy, link recordings, prepare channel file, edit events, filter signals, identify bad data, correct artifacts, and epoch around markers of interest.",
+        "why": "All subsequent analysis quality depends on the quality of preprocessing; skipping or incorrectly performing these steps propagates errors through the entire pipeline.",
+        "input_requirements": "Raw continuous recordings; subject anatomy or template; event markers.",
+        "output_produced": "Cleaned, epoched data ready for averaging or statistical analysis.",
+        "key_parameters": [
+          {
+            "name": "trials_single_subject",
+            "value": "All good trials",
+            "range": "Include all unless very few",
+            "notes": "For single-subject analyses, include all good trials."
+          },
+          {
+            "name": "trials_group_analysis",
+            "value": "Similar number per subject",
+            "range": "No need to be strictly equal",
+            "notes": "Reject subjects with substantially fewer good trials than others."
+          }
+        ],
+        "common_mistakes": "Including subjects with very low trial counts in group analyses; skipping PSD quality check before filtering.",
+        "clinical_relevance": "Preprocessing quality directly affects the reliability of epilepsy biomarker extraction from MEG/EEG.",
+        "mathematical_basis": "N/A — pipeline coordination step referencing previously covered preprocessing methods.",
+        "limitations": "Tutorial covers event-related studies only; resting-state pipelines not yet documented.",
+        "related_concepts": ["PSD quality check", "frequency filtering", "bad channels", "bad segments", "SSP/ICA", "epoching"]
+      },
+      "parameters": [
+        {
+          "name": "trials_single_subject",
+          "value": "All good trials",
+          "range": "All unless very few",
+          "notes": "See averaging tutorial for guidance."
+        },
+        {
+          "name": "trials_group_analysis",
+          "value": "Similar number per subject",
+          "range": "Not strictly equal required",
+          "notes": "Reject subjects with substantially fewer good trials."
+        }
+      ]
+    },
+    {
+      "step_number": 3,
+      "step_title": "EEG Recordings — Averaging and Statistics",
+      "ten_dimensions": {
+        "what": "Defines the correct averaging and statistical approach for EEG sensor-level data across single-subject, within-group, and between-group designs.",
+        "why": "EEG electrodes are in standard positions (e.g., 10-20 system), allowing valid averaging across runs and subjects, unlike MEG where sensors have variable brain region coverage between subjects.",
+        "input_requirements": "Epoched EEG data; standard electrode positions (e.g., 10-20).",
+        "output_produced": "EEG sensor averages or statistical maps depending on design.",
+        "key_parameters": [
+          {
+            "name": "sensor_averaging_across_subjects",
+            "value": "OK for EEG",
+            "range": "OK for EEG; not recommended for MEG",
+            "notes": "EEG electrodes are standardized; same electrode represents same brain region across subjects."
+          },
+          {
+            "name": "absolute_value_for_sensor_averaging",
+            "value": "Never",
+            "range": "Prohibited",
+            "notes": "Never use absolute value when averaging or contrasting sensor-level data."
+          },
+          {
+            "name": "single_subject_stat",
+            "value": "Independent t-test, two-tailed",
+            "range": "Parametric or non-parametric",
+            "notes": "A=B test for single subject."
+          },
+          {
+            "name": "group_within_subject_second_level",
+            "value": "Paired t-test, two-tailed",
+            "range": "Parametric or non-parametric",
+            "notes": "Each subject contributes one average per condition; paired test compares across subjects."
+          },
+          {
+            "name": "group_between_subjects_second_level",
+            "value": "Independent t-test, two-tailed",
+            "range": "Parametric or non-parametric",
+            "notes": "One average per subject per condition; independent test compares groups."
+          }
+        ],
+        "common_mistakes": "Using absolute values for sensor-level averaging; applying MEG recommendations to EEG data.",
+        "clinical_relevance": "Standardized EEG electrode positions enable cross-site and cross-subject comparisons in multicenter epilepsy studies.",
+        "mathematical_basis": "Parametric t-test or non-parametric equivalent comparing condition means across sensor channels.",
+        "limitations": "Group-level EEG statistics require standard electrode positions; clinical or non-standard montages may not be directly comparable.",
+        "related_concepts": ["10-20 system", "paired t-test", "independent t-test", "sensor-level statistics"]
+      },
+      "parameters": [
+        {
+          "name": "absolute_value_for_sensor_averaging",
+          "value": "Never",
+          "range": "Prohibited",
+          "notes": "Never use absolute value when averaging or contrasting sensor-level data."
+        },
+        {
+          "name": "single_subject_test",
+          "value": "Independent t-test, two-tailed",
+          "range": "Parametric | Non-parametric",
+          "notes": "A=B hypothesis."
+        },
+        {
+          "name": "within_subject_group_test",
+          "value": "Paired t-test, two-tailed",
+          "range": "Parametric | Non-parametric",
+          "notes": "Second-level: compares subject-level averages."
+        },
+        {
+          "name": "between_subject_group_test",
+          "value": "Independent t-test, two-tailed",
+          "range": "Parametric | Non-parametric",
+          "notes": "Second-level: compares two groups."
+        }
+      ]
+    },
+    {
+      "step_number": 4,
+      "step_title": "MEG Recordings — Averaging and Statistics",
+      "ten_dimensions": {
+        "what": "Defines the correct averaging and statistical approach for MEG sensor-level data, including strict restrictions on cross-run and cross-subject averaging.",
+        "why": "MEG sensor positions are fixed in device space; different subjects or runs have different head-sensor geometries, making the same sensor correspond to different brain regions across subjects.",
+        "input_requirements": "Epoched MEG data; per-run head position data.",
+        "output_produced": "Per-run MEG averages or single-subject statistics.",
+        "key_parameters": [
+          {
+            "name": "cross_run_averaging",
+            "value": "Not advised",
+            "range": "Only with Elekta/MaxFilter head alignment",
+            "notes": "Head may move between runs; different relative positions mean sensor signals are not comparable."
+          },
+          {
+            "name": "cross_subject_averaging",
+            "value": "Strongly discouraged",
+            "range": "Prohibited for formal analysis",
+            "notes": "Different head shapes mean the same MEG sensor picks up signals from different brain regions across subjects."
+          },
+          {
+            "name": "group_meg_statistics",
+            "value": "Not recommended",
+            "range": "Do in source space",
+            "notes": "Group analysis should be done in source space, not at MEG sensor level."
+          }
+        ],
+        "common_mistakes": "Averaging MEG data across subjects at sensor level; performing group statistics in MEG sensor space.",
+        "clinical_relevance": "MEG group epilepsy studies require source space analysis to achieve valid cross-subject comparisons.",
+        "mathematical_basis": "N/A — sensor-level MEG cross-subject comparison is physiologically invalid due to individual head geometry variability.",
+        "limitations": "Elekta/MaxFilter users can align runs to a reference run for within-subject cross-run comparison but this is not recommended across subjects.",
+        "related_concepts": ["head position", "MaxFilter", "Elekta", "source space analysis", "sensor ambiguity"]
+      },
+      "parameters": [
+        {
+          "name": "cross_run_averaging_MEG",
+          "value": "Not advised",
+          "range": "With MaxFilter alignment only",
+          "notes": "Head motion between runs invalidates direct sensor comparison."
+        },
+        {
+          "name": "cross_subject_averaging_MEG",
+          "value": "Strongly discouraged",
+          "range": "Prohibited for formal analysis",
+          "notes": "Variable head shapes mean sensors do not correspond to same brain regions."
+        },
+        {
+          "name": "group_MEG_statistics",
+          "value": "Not recommended at sensor level",
+          "range": "Perform in source space instead",
+          "notes": "Source space removes the sensor-anatomy ambiguity."
+        }
+      ]
+    },
+    {
+      "step_number": 5,
+      "step_title": "Constrained Cortical Sources — Single Subject Average",
+      "ten_dimensions": {
+        "what": "Computes constrained source maps for each acquisition run, averages across runs at source level, optionally low-pass filters, and normalizes using Z-score relative to baseline.",
+        "why": "Source-level averaging accounts for run-to-run head position variability by projecting each run's data into a common source space before averaging.",
+        "input_requirements": "Sensor-level averages per run and condition; computed head model per run; noise covariance.",
+        "output_produced": "One normalized source map per subject per condition: Z(A_subject), Z(B_subject).",
+        "key_parameters": [
+          {
+            "name": "normalization",
+            "value": "Z-score wrt baseline",
+            "range": "No absolute value",
+            "notes": "Normalizes amplitude range across subjects due to anatomical/experimental differences."
+          },
+          {
+            "name": "rectification_single_subject",
+            "value": "Do not rectify",
+            "range": "Display as absolute value only if needed",
+            "notes": "Do not apply absolute value to single-subject source maps."
+          },
+          {
+            "name": "filter_before_normalize",
+            "value": "Caution required",
+            "range": "Optional; apply after source estimation",
+            "notes": "Filtering before normalization wrt baseline can underestimate baseline variance, especially if baseline < 200 timepoints; filter increases autocorrelation biasing variance estimation."
+          }
+        ],
+        "common_mistakes": "Filtering the average before normalizing with a short baseline (< 200 timepoints) — causes overestimation of Z-scores; rectifying single-subject source maps before group averaging.",
+        "clinical_relevance": "Single-subject source maps are the basis for epilepsy source localization research using evoked responses.",
+        "mathematical_basis": "Z-score normalization: Z(t) = (x(t) - mean_baseline) / std_baseline. Weighted source average across runs: weight each run by its number of trials.",
+        "limitations": "Sign of Z-scored source maps is meaningful within a subject but ambiguous across subjects; must rectify before cross-subject comparison.",
+        "related_concepts": ["Z-score normalization", "source averaging", "baseline normalization", "low-pass filter edge effects"]
+      },
+      "parameters": [
+        {
+          "name": "source_normalization",
+          "value": "Z-score wrt baseline",
+          "range": "No absolute value at single-subject stage",
+          "notes": "Removes amplitude variability between subjects."
+        },
+        {
+          "name": "low_pass_filter",
+          "value": "Optional",
+          "range": "Apply after source estimation",
+          "notes": "Filtering before normalization with short baseline biases Z-score estimation."
+        },
+        {
+          "name": "weighted_average",
+          "value": "Yes (for across-run average)",
+          "range": "Weight by trial count per run",
+          "notes": "Balances contribution of runs with different numbers of trials."
+        }
+      ]
+    },
+    {
+      "step_number": 6,
+      "step_title": "Constrained Cortical Sources — Group Analysis",
+      "ten_dimensions": {
+        "what": "Rectifies single-subject source maps (applies absolute value), optionally projects to a template anatomy, computes grand average across subjects, and optionally smooths spatially.",
+        "why": "Cortical source maps have subject-specific sign ambiguities due to individual cortical folding patterns; rectification removes sign before cross-subject averaging.",
+        "input_requirements": "Normalized single-subject source maps (from Step 5).",
+        "output_produced": "Group-level average source map: avg(|Z(A_i)|).",
+        "key_parameters": [
+          {
+            "name": "rectify_for_group",
+            "value": "Yes (apply absolute value)",
+            "range": "Required before group averaging",
+            "notes": "Cortical maps have subject-specific sign ambiguity due to variable cortical folding."
+          },
+          {
+            "name": "project_to_template",
+            "value": "Only when using individual brains",
+            "range": "Required for individual anatomy; not needed for template anatomy",
+            "notes": "Projects individual source maps onto a common template anatomy for valid comparison."
+          },
+          {
+            "name": "group_average_weighting",
+            "value": "Equal weights",
+            "range": "Do not use weighted average",
+            "notes": "All subjects should have the same weight in the group average."
+          },
+          {
+            "name": "spatial_smoothing",
+            "value": "Optional",
+            "range": "After projection for non-parametric statistics; equivalent before/after for simple average",
+            "notes": "Smooth after step #3 (projection) when computing non-parametric statistics."
+          }
+        ],
+        "common_mistakes": "Using weighted averages for group analysis (all subjects should have equal weight); not rectifying before group averaging (sign ambiguity causes cancellation).",
+        "clinical_relevance": "Group cortical source maps enable identification of population-level epilepsy network patterns across patients.",
+        "mathematical_basis": "Rectification: |Z| = absolute value of Z-scored source map. Group average: avg(|Z(A_i)|) for i=1..Nsubjects.",
+        "limitations": "Rectification before group averaging means the group difference cannot detect cases where A and B have opposite signs within subjects.",
+        "related_concepts": ["rectification", "sign ambiguity", "template anatomy", "spatial smoothing", "group average"]
+      },
+      "parameters": [
+        {
+          "name": "rectify_for_group",
+          "value": "Yes",
+          "range": "Required before group averaging",
+          "notes": "Apply absolute value to remove sign ambiguity across subjects."
+        },
+        {
+          "name": "project_to_template",
+          "value": "Required when using individual anatomy",
+          "range": "Not needed for template anatomy",
+          "notes": "Groups subjects onto a common anatomical space."
+        },
+        {
+          "name": "group_average_weighting",
+          "value": "Equal weights (not weighted)",
+          "range": "All subjects equal weight",
+          "notes": "Contrast with within-subject across-run averaging which uses trial-count weighting."
+        }
+      ]
+    },
+    {
+      "step_number": 7,
+      "step_title": "Constrained Cortical Sources — Statistics",
+      "ten_dimensions": {
+        "what": "Applies the appropriate statistical tests for single-subject or group-level cortical source analysis, including parametric and non-parametric t-tests, Chi2 tests, and F-tests.",
+        "why": "Statistics are required to distinguish true condition differences from noise at source level; different designs require different test structures.",
+        "input_requirements": "Individual trial source maps (for single-subject) or subject-level averages (for group).",
+        "output_produced": "Statistical maps at the source level (p-values, t-statistics, F-statistics).",
+        "key_parameters": [
+          {
+            "name": "single_subject_test",
+            "value": "Two-sample t-test, independent, two-tailed",
+            "range": "Parametric | Non-parametric",
+            "notes": "Compute source maps per trial; A=B test identifies where/when conditions differ."
+          },
+          {
+            "name": "group_within_subject_chi2",
+            "value": "One-sample Chi2-test",
+            "range": "Parametric",
+            "notes": "Power(A-B)=0: sum(|Ai-Bi|^2) ~ Chi2(Nsubj). Very sensitive; risk of many false positives."
+          },
+          {
+            "name": "group_between_subjects_f_test",
+            "value": "Two-sample power F-test",
+            "range": "Parametric",
+            "notes": "F(N1,N2) = (PowerG1/N1) / (PowerG2/N2) where PowerG1 = sum(Ai^2)."
+          }
+        ],
+        "common_mistakes": "Using Chi2 test for group within-subject analysis without acknowledging its high sensitivity and risk of false positives across the whole brain.",
+        "clinical_relevance": "Source-level group statistics enable identification of which cortical regions show significant evoked response differences in epilepsy patient vs. control research studies.",
+        "mathematical_basis": "Power(A-B)=0: Power = sum(|Ai-Bi|^2) ~ Chi2(Nsubj). Power F-test: F(N1,N2) = (PowerG1/N1)/(PowerG2/N2). |mean(A)| test: T = (|mean(A)|-|mean(B)|) / sqrt(|var(A)|/NA + |var(B)|/NB).",
+        "limitations": "Chi2 test is very sensitive; can produce false positives across the entire brain. Sign information lost after rectification.",
+        "related_concepts": ["Chi2 test", "F-test", "t-test", "false positive", "source statistics"]
+      },
+      "parameters": [
+        {
+          "name": "single_subject_source_test",
+          "value": "Two-sample t-test, independent, two-tailed",
+          "range": "Parametric | Non-parametric",
+          "notes": "Per-trial source maps as input."
+        },
+        {
+          "name": "group_within_chi2",
+          "value": "Power(A-B) ~ Chi2(Nsubj)",
+          "range": "Parametric; very sensitive",
+          "notes": "Warning: high false positive rate across whole brain."
+        },
+        {
+          "name": "group_between_f_test",
+          "value": "F(N1,N2) = (PowerG1/N1)/(PowerG2/N2)",
+          "range": "Parametric",
+          "notes": "Compares power between two independent subject groups."
+        }
+      ]
+    },
+    {
+      "step_number": 8,
+      "step_title": "Unconstrained Cortical Sources",
+      "ten_dimensions": {
+        "what": "Adapts the constrained source analysis workflow for unconstrained sources (3 values per grid point) by replacing 'Rectify' with 'Flatten' (process: Sources > Unconstrained to flat map) and adjusting Chi2 degrees of freedom.",
+        "why": "Unconstrained sources have three orientation components per point; a single scalar statistic per grid point requires reducing three values to one using the vector norm.",
+        "input_requirements": "Unconstrained source maps from source estimation.",
+        "output_produced": "Flattened source maps (|A| = sqrt(Ax^2 + Ay^2 + Az^2)) suitable for group comparison and statistics.",
+        "key_parameters": [
+          {
+            "name": "flatten_operator",
+            "value": "sqrt(Ax^2 + Ay^2 + Az^2)",
+            "range": "Applied via Process: Sources > Unconstrained to flat map",
+            "notes": "Replaces rectification step from constrained workflow."
+          },
+          {
+            "name": "chi2_degrees_freedom_unconstrained",
+            "value": "3 * Nsubj",
+            "range": "Instead of Nsubj for constrained",
+            "notes": "Unconstrained Chi2: Power = sum(|Ai|^2) = sum(Aix^2+Aiy^2+Aiz^2) ~ Chi2(3*Nsubj)."
+          },
+          {
+            "name": "f_test_unconstrained",
+            "value": "F(3*N1, 3*N2)",
+            "range": "Degrees of freedom tripled vs. constrained",
+            "notes": "F = (PowerG1/N1)/(PowerG2/N2) ~ F(3*N1, 3*N2)."
+          }
+        ],
+        "common_mistakes": "Using constrained Chi2 degrees of freedom (Nsubj) for unconstrained sources — must use 3*Nsubj.",
+        "clinical_relevance": "Unconstrained sources avoid orientation bias when individual anatomy is unavailable; useful in epilepsy studies using template anatomy.",
+        "mathematical_basis": "|A| = sqrt(Ax^2 + Ay^2 + Az^2). Chi2(3*Nsubj) for group within-subject. F(3*N1, 3*N2) for group between-subjects.",
+        "limitations": "Flattening loses orientation information; cannot determine direction of source dipole.",
+        "related_concepts": ["flatten", "norm", "unconstrained sources", "degrees of freedom", "orientation constraint"]
+      },
+      "parameters": [
+        {
+          "name": "flatten_process",
+          "value": "Sources > Unconstrained to flat map",
+          "range": "Replaces Rectify for unconstrained",
+          "notes": "|A| = sqrt(Ax^2 + Ay^2 + Az^2)"
+        },
+        {
+          "name": "chi2_df_unconstrained",
+          "value": "3 * Nsubj",
+          "range": "Instead of Nsubj",
+          "notes": "Three orientation components per grid point triple the degrees of freedom."
+        }
+      ]
+    },
+    {
+      "step_number": 9,
+      "step_title": "Regions of Interest (Scouts) — Statistics",
+      "ten_dimensions": {
+        "what": "Recommends performing subject-wise averaging/contrast before computing scout time series, and optionally using PCA instead of mean averaging to mitigate sign ambiguity within scouts.",
+        "why": "Even within-subject cortical source maps have sign ambiguities due to MEG/EEG spatial resolution limits and opposing sulcal/gyral source orientations; naive averaging within a scout region causes signal cancellation.",
+        "input_requirements": "Source maps for individual trials or averages; scout definitions on the cortex surface.",
+        "output_produced": "Scout time series with mitigated sign ambiguity.",
+        "key_parameters": [
+          {
+            "name": "averaging_strategy",
+            "value": "Subject-wise contrast before scout averaging",
+            "range": "Or PCA across all files from a subject",
+            "notes": "PCA applied across all epochs and conditions for a subject ensures the same component is used everywhere."
+          }
+        ],
+        "common_mistakes": "Averaging scout time series across conditions before contrasting within subjects — leads to sign cancellation.",
+        "clinical_relevance": "Scout analysis enables region-specific epilepsy network analysis but requires careful handling of sign ambiguity.",
+        "mathematical_basis": "Brainstorm uses algorithms to change polarity of individual source time series before averaging across a scout; polarity remains statistically but not physiologically determined.",
+        "limitations": "For group analysis across subjects, there are no clear recommendations for sign ambiguity in scouts; may need to rectify before comparing across subjects.",
+        "related_concepts": ["scouts", "PCA", "sign ambiguity", "region of interest", "source polarity"]
+      },
+      "parameters": [
+        {
+          "name": "scout_averaging_strategy",
+          "value": "Subject-wise contrast before scout averaging, or PCA across all files",
+          "range": "Mean with polarity correction | PCA",
+          "notes": "PCA across all epochs and conditions ensures consistent component selection."
+        }
+      ]
+    },
+    {
+      "step_number": 10,
+      "step_title": "Time-Frequency Maps — Averaging and Statistics",
+      "ten_dimensions": {
+        "what": "Computes time-frequency maps per trial using magnitude (not power), averages across trials, normalizes (ERD/ERS or Z-score), and applies parametric or non-parametric t-tests for statistics.",
+        "why": "Time-frequency values are strictly positive (no sign ambiguity), allowing direct subtraction and comparison between conditions without rectification.",
+        "input_requirements": "Single trial epoched data; time-frequency analysis parameters.",
+        "output_produced": "Averaged and normalized time-frequency maps; statistical maps comparing conditions.",
+        "key_parameters": [
+          {
+            "name": "tf_values_type",
+            "value": "Magnitude (not power)",
+            "range": "Magnitude = sqrt(power)",
+            "notes": "More standard to take square root of power before t-test."
+          },
+          {
+            "name": "tf_normalization",
+            "value": "ERD/ERS or Z-score wrt baseline",
+            "range": "ERD/ERS | Z-score",
+            "notes": "Applied at subject level before group averaging."
+          },
+          {
+            "name": "tf_sign_ambiguity",
+            "value": "None",
+            "range": "N/A",
+            "notes": "TF values are strictly positive — can directly subtract averages and interpret sign of difference."
+          }
+        ],
+        "common_mistakes": "Applying absolute value or rectification to time-frequency data (unnecessary since values are already positive).",
+        "clinical_relevance": "Time-frequency analysis of epileptiform activity (e.g., gamma oscillations, HFO) benefits from this workflow for group-level comparison.",
+        "mathematical_basis": "Magnitude = sqrt(power) = |complex_tf|. ERD/ERS normalization. Group: avg(Normalized_TF_i) for i=1..Nsubj. Chi2 and F-tests as for sources.",
+        "limitations": "Same limitations as sensor-level averaging apply when TF is computed on sensor-level data (MEG cross-subject not recommended at sensor level).",
+        "related_concepts": ["ERD/ERS", "Z-score", "time-frequency analysis", "magnitude", "oscillations"]
+      },
+      "parameters": [
+        {
+          "name": "tf_computation_values",
+          "value": "Magnitude",
+          "range": "Magnitude (= sqrt(power))",
+          "notes": "More standard before t-test than raw power."
+        },
+        {
+          "name": "tf_normalization",
+          "value": "ERD/ERS or Z-score",
+          "range": "ERD/ERS | Z-score",
+          "notes": "Subject-level normalization before group averaging."
+        },
+        {
+          "name": "tf_save_averaged",
+          "value": "Optional during computation",
+          "range": "Option 'Save averaged time-frequency maps' in process",
+          "notes": "Can average automatically during TF decomposition."
+        }
+      ]
+    }
+  ],
+  "concepts": [
+    {
+      "term": "Within-subject design",
+      "definition": "An experimental design where two conditions A and B are collected from each subject, enabling individual-level contrasts before group comparison.",
+      "category": "statistics"
+    },
+    {
+      "term": "Between-subject design",
+      "definition": "An experimental design comparing two groups of subjects (G1, G2) for the same condition.",
+      "category": "statistics"
+    },
+    {
+      "term": "First-level statistic",
+      "definition": "A subject-level computation (e.g., computing a subject average or contrast) performed before the group-level statistical test.",
+      "category": "statistics"
+    },
+    {
+      "term": "Second-level statistic",
+      "definition": "A group-level statistical test applied to subject-level statistics (first-level outputs).",
+      "category": "statistics"
+    },
+    {
+      "term": "FDR correction",
+      "definition": "False Discovery Rate correction for multiple comparisons, recommended by Brainstorm for correcting p-values across many spatial/temporal tests.",
+      "category": "statistics"
+    },
+    {
+      "term": "Sign ambiguity",
+      "definition": "The problem that reconstructed cortical source maps may have opposite signs across subjects due to individual cortical folding geometry, making direct averaging invalid without rectification.",
+      "category": "signal"
+    },
+    {
+      "term": "Rectification",
+      "definition": "The application of absolute value to cortical source maps to remove sign ambiguity before group averaging.",
+      "category": "algorithm"
+    },
+    {
+      "term": "Flatten",
+      "definition": "The operation applied to unconstrained source maps to compute the vector norm across three orientations: |A| = sqrt(Ax^2 + Ay^2 + Az^2), analogous to rectification for constrained sources.",
+      "category": "algorithm"
+    },
+    {
+      "term": "ERD/ERS",
+      "definition": "Event-Related Desynchronization/Synchronization — a baseline normalization method for time-frequency maps expressing changes relative to a pre-stimulus baseline.",
+      "category": "algorithm"
+    },
+    {
+      "term": "Chi2 test",
+      "definition": "A parametric statistical test used for testing Power(A-B)=0 at group level; for constrained sources: sum(|Ai-Bi|^2) ~ Chi2(Nsubj); for unconstrained: Chi2(3*Nsubj).",
+      "category": "statistics"
+    },
+    {
+      "term": "Power F-test",
+      "definition": "A parametric test comparing power between two subject groups: F(N1,N2) = (PowerG1/N1)/(PowerG2/N2).",
+      "category": "statistics"
+    },
+    {
+      "term": "Z-score normalization",
+      "definition": "Normalization of source amplitude relative to baseline: Z(t) = (x(t) - mean_baseline) / std_baseline, used to remove amplitude variability between subjects.",
+      "category": "algorithm"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "absolute_value_sensor_level",
+      "value": "Never",
+      "range": "Prohibited",
+      "notes": "Never use for averaging or contrasting sensor-level EEG or MEG data."
+    },
+    {
+      "name": "MEG_cross_subject_averaging",
+      "value": "Strongly discouraged",
+      "range": "Prohibited for formal analysis",
+      "notes": "Different head shapes mean sensors correspond to different brain regions."
+    },
+    {
+      "name": "MEG_cross_run_averaging",
+      "value": "Not advised",
+      "range": "With MaxFilter alignment only (not across subjects)",
+      "notes": "Head motion between runs invalidates direct sensor comparison."
+    },
+    {
+      "name": "source_normalization",
+      "value": "Z-score wrt baseline",
+      "range": "No absolute value at single-subject stage",
+      "notes": "Removes amplitude variability across subjects."
+    },
+    {
+      "name": "rectification_for_group",
+      "value": "Required before group averaging",
+      "range": "Applied to single-subject normalized maps",
+      "notes": "Removes sign ambiguity due to cortical folding."
+    },
+    {
+      "name": "group_average_weighting",
+      "value": "Equal weights",
+      "range": "Not weighted (all subjects equal weight)",
+      "notes": "Weighted average appropriate only for within-subject across-run averaging."
+    },
+    {
+      "name": "tf_values_type",
+      "value": "Magnitude",
+      "range": "sqrt(power)",
+      "notes": "More standard for t-tests; strictly positive."
+    }
+  ],
+  "file_formats": [],
+  "menu_paths": [
+    "Process > Pre-process > Absolute value",
+    "Process > Sources > Unconstrained to flat map"
+  ],
+  "external_tools": [],
+  "clinical_connections": [
+    "Correct statistical design for epilepsy group studies comparing patients vs. controls at source level",
+    "Z-score normalization enables multi-site epilepsy MEG/EEG studies by normalizing amplitude across subjects",
+    "Scout analysis of epileptogenic network regions requires careful sign ambiguity handling",
+    "Time-frequency workflow applicable to epileptiform oscillation analysis (HFO, gamma)"
+  ],
+  "mathematical_concepts": [
+    "H0: A=B vs H1: A≠B for standard test",
+    "Power(x) = |x|^2; |x| = absolute value (scalar) or norm (vector)",
+    "For unconstrained: |A| = sqrt(Ax^2 + Ay^2 + Az^2)",
+    "Z-score: Z(t) = (x(t) - mean_baseline) / std_baseline",
+    "Group within-subject constrained Chi2: Power = sum(|Ai-Bi|^2) ~ Chi2(Nsubj)",
+    "Group within-subject unconstrained Chi2: Power = sum(|Ai-Bi|^2) ~ Chi2(3*Nsubj)",
+    "Group between-subjects F-test constrained: F(N1,N2) = (PowerG1/N1)/(PowerG2/N2)",
+    "Group between-subjects F-test unconstrained: F(3*N1,3*N2) = (PowerG1/N1)/(PowerG2/N2)",
+    "Absolute mean test: T = (|mean(A)|-|mean(B)|) / sqrt(|var(A)|/NA + |var(B)|/NB)"
+  ],
+  "concept_connections": [
+    {"from": "Within-subject design", "to": "Between-subject design", "relationship": "contrasts"},
+    {"from": "First-level statistic", "to": "Second-level statistic", "relationship": "prerequisite"},
+    {"from": "Sign ambiguity", "to": "Rectification", "relationship": "enables"},
+    {"from": "Rectification", "to": "Flatten", "relationship": "contrasts"},
+    {"from": "Constrained sources", "to": "Unconstrained sources", "relationship": "contrasts"},
+    {"from": "Z-score normalization", "to": "Rectification", "relationship": "prerequisite"},
+    {"from": "Chi2 test", "to": "F-test", "relationship": "contrasts"},
+    {"from": "FDR correction", "to": "Multiple comparisons", "relationship": "enables"},
+    {"from": "Template anatomy", "to": "Group analysis", "relationship": "enables"},
+    {"from": "ERD/ERS", "to": "Z-score normalization", "relationship": "contrasts"}
+  ],
+  "uncertainty_flags": [
+    "[UNCERTAIN: Specific Brainstorm menu paths for 'Absolute value' and 'Unconstrained to flat map' processes not verified from this source alone]"
+  ],
+  "content_gaps": [
+    "[CONTENT GAP: Resting-state and steady-state analysis pipelines explicitly noted as not yet covered in source]",
+    "[CONTENT GAP: Detailed group analysis coregistration steps referenced but not fully described in this tutorial]"
+  ]
+}

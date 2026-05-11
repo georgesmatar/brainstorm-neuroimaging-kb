@@ -1,0 +1,16 @@
+{
+  "chunk_id": "tutorial-createprotocol-companion-003",
+  "title": "Create Protocol Companion > brainstorm_db Directory Architecture",
+  "content": "Three separate trees: brainstorm3 (code), brainstorm_db (data), ~/.brainstorm (prefs). brainstorm_db contains anat/ (surfaces, BEM, atlases) and data/ (epochs, source maps, connectivity). Temporary folder default: ~/.brainstorm/tmp/. A 4-hr 256-channel 2048 Hz SEEG generates ~30 GB temp files. Cloud-synced folders (OneDrive, Dropbox) cause .mat write locking conflicts.",
+  "source_tutorial": 1,
+  "tutorial_slug": "createprotocol",
+  "source_file": "docs/summaries/tutorial-01-createprotocol-companion.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/CreateProtocol",
+  "citation": "Brainstorm Tutorial 1 — Create a New Protocol (https://neuroimage.usc.edu/brainstorm/Tutorials/CreateProtocol)",
+  "difficulty": "beginner",
+  "tags": ["brainstorm", "pipeline", "seeg", "scripting"],
+  "chunk_type": "concept",
+  "cross_references": [],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

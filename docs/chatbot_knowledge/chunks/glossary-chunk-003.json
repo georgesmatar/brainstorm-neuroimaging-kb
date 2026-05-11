@@ -1,0 +1,16 @@
+{
+  "chunk_id": "glossary-chunk-003",
+  "title": "Glossary > Pipeline (Neuroimaging)",
+  "content": "Pipeline (neuroimaging): An ordered composition of mathematical operators applied sequentially to neuroimaging data, defining a function mapping raw recordings to processed output. Because most EEG/SEEG preprocessing operators are non-commutative, the application order is a scientific decision equal in importance to individual parameter values. Two pipelines with the same operators in different orders produce scientifically distinct outputs. Mathematical basis: y = f_n(f_{n-1}(...f_1(x)...)). Implemented in Brainstorm via Process1/Process2 panels; saved as .mat file or executable .m script.",
+  "source_tutorial": 9,
+  "tutorial_slug": "pipelineeditor",
+  "source_file": "docs/glossary/master-glossary.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/PipelineEditor",
+  "citation": "Brainstorm Master Glossary — Pipeline (Tutorial 9: https://neuroimage.usc.edu/brainstorm/Tutorials/PipelineEditor)",
+  "difficulty": "intermediate",
+  "tags": ["brainstorm", "pipeline", "preprocessing", "scripting"],
+  "chunk_type": "glossary",
+  "cross_references": [],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

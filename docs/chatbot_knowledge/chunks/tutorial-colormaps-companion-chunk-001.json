@@ -1,0 +1,16 @@
+{
+  "chunk_id": "tutorial-colormaps-companion-001",
+  "title": "Colormaps Companion > Colormap Data Structure and Mapping",
+  "content": "Colormap C is N×3 matrix: C[i]=[R_i,G_i,B_i] in [0,1]. Scalar v mapped to index k by: k = round((v - v_min)/(v_max - v_min) * (N-1)) + 1. Global amplitude: same v_min/v_max across all figures (recommended for comparing conditions). Local amplitude: per-figure normalization (misleads: equal colors mean different values across figures). Perceptually uniform colormaps (viridis, cividis) avoid false spatial structure from non-linear hue transitions.",
+  "source_tutorial": 18,
+  "tutorial_slug": "colormaps",
+  "source_file": "docs/summaries/tutorial-18-colormaps-companion.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/Colormaps",
+  "citation": "Brainstorm Tutorial 18 — Colormaps (https://neuroimage.usc.edu/brainstorm/Tutorials/Colormaps)",
+  "difficulty": "advanced",
+  "tags": ["brainstorm", "visualization", "source-localization", "statistics"],
+  "chunk_type": "concept",
+  "cross_references": ["tutorial-22-sourceestimation"],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

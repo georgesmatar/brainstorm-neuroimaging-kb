@@ -1,0 +1,16 @@
+{
+  "chunk_id": "eventmarkers-concepts-chunk-003",
+  "title": "Event Markers > Non-Destructive Saving",
+  "content": "All event modifications are stored in the database link file (data_0raw_*.mat), never in the original raw recording file. Save via File > Save modifications. Events not visible in original .ds files in other protocols or external programs. The data_0raw_*.mat structure contains: F (sFile structure), ChannelFlag [Nchannels x 1] good (+1) / bad (-1), Time, DataType ('raw'), History. Brainstorm prompts when closing with unsaved changes.",
+  "source_tutorial": 7,
+  "tutorial_slug": "eventmarkers",
+  "source_file": "docs/processed/tutorial-eventmarkers-concepts.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/EventMarkers",
+  "citation": "Brainstorm Tutorial 7 — Event Markers (https://neuroimage.usc.edu/brainstorm/Tutorials/EventMarkers)",
+  "difficulty": "beginner",
+  "tags": ["brainstorm", "eeg", "meg"],
+  "chunk_type": "concept",
+  "cross_references": [],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

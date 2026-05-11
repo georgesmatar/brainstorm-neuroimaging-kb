@@ -1,0 +1,16 @@
+{
+  "chunk_id": "tutorial-artifactsssp-companion-002",
+  "title": "Artifacts SSP Companion > SSP vs. ICA Comparison",
+  "content": "SSP: supervised (needs artifact event markers), linear projector, fast, stored in channel file, rank-reducing. ICA: unsupervised, non-linear mixing model, requires stationarity and N>>components, component labeling is subjective. For MEG: SSP preferred (cardiac/ocular topographies are stable and easily detected). For SEEG/EEG with multiple overlapping artifact types: ICA may separate more sources but risks removing epileptiform components mislabeled as artifacts.",
+  "source_tutorial": 13,
+  "tutorial_slug": "artifactsssp",
+  "source_file": "docs/summaries/tutorial-13-artifactsssp-companion.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/ArtifactsSsp",
+  "citation": "Brainstorm Tutorial 13 — Artifact Cleaning with SSP (https://neuroimage.usc.edu/brainstorm/Tutorials/ArtifactsSsp)",
+  "difficulty": "intermediate",
+  "tags": ["brainstorm", "artifact", "meg", "eeg", "seeg"],
+  "chunk_type": "concept",
+  "cross_references": ["tutorial-12-artifactsdetect"],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

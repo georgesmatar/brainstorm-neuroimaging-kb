@@ -1,0 +1,16 @@
+{
+  "chunk_id": "pipelineeditor-lab-chunk-001",
+  "title": "Pipeline Editor Lab > Building and Saving Analysis Pipelines",
+  "content": "Lab 9 exercises: Select files in Process1 using drag-and-drop and Filter tool; verify file count in bracket display. Assemble multi-step preprocessing pipeline in correct order; save as .mat file; reload in fresh session; generate MATLAB .m script. Read Brainstorm HTML pipeline report to identify warnings/errors and match processed file count. Write Boolean database search queries to retrieve specific files. Run two pipeline variants with distinct tags and confirm output files are unambiguously distinguishable. Processing order matters: filtering before epoching, bad channels before referencing.",
+  "source_tutorial": 9,
+  "tutorial_slug": "pipelineeditor",
+  "source_file": "docs/labs/exercises/tutorial-09-pipelineeditor-lab.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/PipelineEditor",
+  "citation": "Brainstorm Tutorial 9 — Pipeline Editor (https://neuroimage.usc.edu/brainstorm/Tutorials/PipelineEditor)",
+  "difficulty": "beginner",
+  "tags": ["brainstorm", "pipeline", "scripting", "matlab"],
+  "chunk_type": "procedure",
+  "cross_references": [],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

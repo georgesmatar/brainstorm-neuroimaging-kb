@@ -1,0 +1,16 @@
+{
+  "chunk_id": "headmodel-lab-chunk-001",
+  "title": "Head Model Lab > Computing and Verifying the Forward Model",
+  "content": "Lab 20 exercises: Compute head model (leadfield matrix) for two MEG runs using overlapping-spheres method — each run folder gets its own headmodel_*.mat (green = default). Visually verify sphere fitting via Check Spheres: cycle through sensors, confirm centers inside head with consistent radii. Inspect headmodel_*.mat fields: Gain [Nsensors x 3*Nvertices], GridLoc [Nvertices x 3], GridOrient [Nvertices x 3], MEGMethod. Column ordering: x/y/z interleaved per vertex (not grouped by orientation). Overlapping spheres is wrong for EEG/sEEG/ECoG — use OpenMEEG BEM instead.",
+  "source_tutorial": 20,
+  "tutorial_slug": "headmodel",
+  "source_file": "docs/labs/exercises/tutorial-20-headmodel-lab.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/HeadModel",
+  "citation": "Brainstorm Tutorial 20 — Head Modeling (https://neuroimage.usc.edu/brainstorm/Tutorials/HeadModel)",
+  "difficulty": "advanced",
+  "tags": ["brainstorm", "head-model", "source-localization", "meg", "math"],
+  "chunk_type": "procedure",
+  "cross_references": ["tutorial-21-noisecovariance"],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

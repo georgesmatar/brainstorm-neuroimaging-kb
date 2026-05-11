@@ -1,0 +1,16 @@
+{
+  "chunk_id": "pipelineeditor-concepts-chunk-002",
+  "title": "Pipeline Editor > Saving Pipelines and Script Generation",
+  "content": "Save pipeline to .mat file for reproducibility: Pipeline toolbar > Save. Export as Matlab .m script via Generate .m script. Scripts are one-way exports — they cannot be reloaded into the Pipeline editor. Save pipeline BEFORE generating a script. Report viewer (File > Report viewer) shows HTML execution report with warnings, errors, file lists, and duration. Review reports for silent errors. Pipelines enable inter-site reproducibility in multi-center studies.",
+  "source_tutorial": 9,
+  "tutorial_slug": "pipelineeditor",
+  "source_file": "docs/processed/tutorial-pipelineeditor-concepts.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/PipelineEditor",
+  "citation": "Brainstorm Tutorial 9 — Pipeline Editor (https://neuroimage.usc.edu/brainstorm/Tutorials/PipelineEditor)",
+  "difficulty": "beginner",
+  "tags": ["brainstorm", "pipeline", "scripting", "matlab"],
+  "chunk_type": "procedure",
+  "cross_references": ["tutorial-28-scripting"],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

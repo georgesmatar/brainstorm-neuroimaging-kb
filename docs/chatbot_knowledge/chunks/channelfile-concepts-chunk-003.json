@@ -1,0 +1,16 @@
+{
+  "chunk_id": "channelfile-concepts-chunk-003",
+  "title": "Channel File > Multi-Run Head Positions",
+  "content": "Subject movement between MEG runs means sensor positions differ relative to brain, violating combined analysis assumptions. Strategy options: Method 1 (Separate processing + source-level averaging) — always valid, most accurate. Method 2 (Ignore movements) — acceptable if displacement < 1 cm. Method 3 (Co-register MEG runs) — for displacement < 2 cm but not fully validated. SEEG channel groups (one per depth electrode) are configured in the channel file.",
+  "source_tutorial": 4,
+  "tutorial_slug": "channelfile",
+  "source_file": "docs/processed/tutorial-channelfile-concepts.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/ChannelFile",
+  "citation": "Brainstorm Tutorial 4 — Channel File (https://neuroimage.usc.edu/brainstorm/Tutorials/ChannelFile)",
+  "difficulty": "beginner",
+  "tags": ["brainstorm", "meg", "seeg", "pipeline"],
+  "chunk_type": "concept",
+  "cross_references": [],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

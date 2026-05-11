@@ -1,0 +1,16 @@
+{
+  "chunk_id": "tutorial-channelfile-companion-002",
+  "title": "Channel File Companion > SSP Projectors and Epilepsy Risk",
+  "content": "SSP projectors stored in channel file remove artifact topographies by projecting data orthogonal to the artifact principal component. Critical risk for epilepsy: frontal interictal spike topographies can overlap with ocular artifact topographies. SSP computed from spike-contaminated data may inadvertently suppress epileptiform activity. Always compute SSP from seizure-free, spike-sparse segments. Research and education only. Not medical advice.",
+  "source_tutorial": 4,
+  "tutorial_slug": "channelfile",
+  "source_file": "docs/summaries/tutorial-04-channelfile-companion.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/ChannelFile",
+  "citation": "Brainstorm Tutorial 4 — Channel File (https://neuroimage.usc.edu/brainstorm/Tutorials/ChannelFile)",
+  "difficulty": "beginner",
+  "tags": ["brainstorm", "artifact", "eeg", "epilepsy", "preprocessing"],
+  "chunk_type": "warning",
+  "cross_references": ["tutorial-13-artifactsssp"],
+  "medical_disclaimer": "Research and education only. Not medical advice.",
+  "created_at": "2026-05-09T00:00:00Z"
+}

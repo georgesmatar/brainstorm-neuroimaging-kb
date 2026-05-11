@@ -1,0 +1,16 @@
+{
+  "chunk_id": "channelfile-concepts-chunk-001",
+  "title": "Channel File > MEG-MRI Coregistration with Fiducials",
+  "content": "Align MEG sensors to MRI using three fiducial points (NAS, LPA, RPA): minimize ||R*f_MEG + T - f_MRI||^2 over rotation R and translation T. MEG sensors record in helmet coordinates; brain sources must be in MRI coordinates for source modeling. Tracking imprecision or MRI fiducial errors introduce >1 cm error propagating through source analysis. Accurate coregistration is required for reliable epileptic source localization.",
+  "source_tutorial": 4,
+  "tutorial_slug": "channelfile",
+  "source_file": "docs/processed/tutorial-channelfile-concepts.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/ChannelFile",
+  "citation": "Brainstorm Tutorial 4 — Channel File (https://neuroimage.usc.edu/brainstorm/Tutorials/ChannelFile)",
+  "difficulty": "beginner",
+  "tags": ["brainstorm", "meg", "coregistration", "math", "source-localization"],
+  "chunk_type": "concept",
+  "cross_references": ["tutorial-20-headmodel"],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

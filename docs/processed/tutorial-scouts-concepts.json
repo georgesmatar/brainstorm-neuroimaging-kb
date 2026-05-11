@@ -1,0 +1,295 @@
+{
+  "tutorial_number": 23,
+  "slug": "scouts",
+  "title": "Tutorial 23: Scouts",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/Scouts",
+  "medical_disclaimer": "This content is for research and education only. No output constitutes medical advice.",
+  "extraction_quality": "partial",
+  "prerequisites": [
+    "Tutorial 22: Source estimation",
+    "Tutorial 3: Explore anatomy (cortical surface familiarity)",
+    "Tutorial 2: Import anatomy (FreeSurfer parcellations)"
+  ],
+  "steps": [
+    {
+      "step_number": 1,
+      "step_title": "Create a scout on the cortical surface",
+      "ten_dimensions": {
+        "what": "Places an initial seed vertex on the 3D cortical surface and grows it into a region of interest by adding neighboring vertices.",
+        "why": "Scouts reduce the dimensionality of source space from ~15,000 vertices to a handful of meaningful ROIs, enabling tractable time series extraction and statistical comparison.",
+        "input_requirements": "An open source map on the cortical surface; the source file must be loaded in the 3D viewer with Scout tab active.",
+        "output_produced": "A scout structure saved into the cortical surface .mat file, with vertices, seed index, color, label, function, and region fields.",
+        "key_parameters": [
+          {"name": "Initial seed placement", "value": "User click on 3D surface", "notes": "Selects the closest cortex vertex to click location"},
+          {"name": "Target size", "value": "20 vertices", "notes": "Recommended starting size for ROI analysis in this tutorial"},
+          {"name": "Growth mode", "value": "Non-constrained or Constrained (above threshold)", "notes": "Constrained growth only adds vertices above amplitude threshold"}
+        ],
+        "common_mistakes": "Placing the seed at a noise peak rather than an anatomically meaningful region; growing scouts too large blurs the regional specificity of extracted time series.",
+        "clinical_relevance": "Scouts define regions of interest for epileptic network analysis — e.g., primary auditory cortex, inferior frontal gyrus, motor cortex correspond to nodes in auditory-motor networks disrupted in some epilepsies.",
+        "mathematical_basis": "N/A — UI configuration step; scout growth iteratively adds the vertex with minimum geodesic distance to existing scout members.",
+        "limitations": "Scout boundaries are user-defined and subjective; automated parcellations (atlases) provide more reproducible ROIs for group studies.",
+        "related_concepts": ["atlas", "region of interest", "cortical surface", "geodesic distance", "parcellation"]
+      }
+    },
+    {
+      "step_number": 2,
+      "step_title": "Select and apply scout function",
+      "ten_dimensions": {
+        "what": "Applies one of eight aggregation functions (Mean, PCA, Fast PCA, Mean(norm), Max, Power, RMS, All) to combine multi-vertex source signals into a single representative time series.",
+        "why": "Multiple vertices within a scout have correlated but not identical time series; aggregation reduces dimensionality while preserving the dominant signal pattern.",
+        "input_requirements": "A defined scout with at least one vertex and a loaded source file.",
+        "output_produced": "One (or three for unconstrained relative) time series per scout representing the region's aggregate activity.",
+        "key_parameters": [
+          {"name": "Function", "value": "Mean", "range": "Mean | PCA | FastPCA | Mean(norm) | Max | Power | RMS | All", "notes": "PCA recommended when sign consistency is important; function is overridden when running batch processes"},
+          {"name": "Absolute/Relative mode", "value": "Absolute", "range": "Absolute | Relative", "notes": "Absolute: abs(ScoutFunc(sources)) for constrained; display option, not saved in scout"}
+        ],
+        "common_mistakes": "Selecting 'All' returns all vertex time series and is unsuitable for scalar connectivity measures; the function set in the Scout tab is ignored when running process pipelines.",
+        "clinical_relevance": "PCA-based scout extraction is used in connectivity analysis to capture the dominant mode of activity in epileptic foci, avoiding cancellation from sign inconsistency.",
+        "mathematical_basis": "Mean: mean(signals); PCA: first eigenvector of signals' covariance matrix; Power: mean(signal^2); RMS: sqrt(mean(signal^2)); Max: signed maximum across vertices.",
+        "limitations": "Mean can cancel out opposing-sign sources in a region (addressed by sign flip); PCA assumes the dominant mode explains most variance which may not hold in heterogeneous ROIs.",
+        "related_concepts": ["PCA", "sign flip", "dimensionality reduction", "time series extraction", "connectivity"]
+      }
+    },
+    {
+      "step_number": 3,
+      "step_title": "Display scout time series and compare conditions",
+      "ten_dimensions": {
+        "what": "Extracts and plots the scout aggregate time series from one or multiple conditions in an overlaid or separate-axes display.",
+        "why": "Visual comparison of scout time series across conditions reveals the temporal dynamics of regional activity and differences between experimental states.",
+        "input_requirements": "Two or more loaded source files (different conditions) and at least one defined scout.",
+        "output_produced": "Time series plot(s) of scout activity across the full epoch window (-100 to 500 ms).",
+        "key_parameters": [
+          {"name": "Overlay mode", "value": "Overlay: Files or Overlay: Scouts", "notes": "Files overlays conditions; Scouts overlays regions"},
+          {"name": "Uniform amplitude scale", "value": "checkbox", "notes": "Forces same Y-axis across all displayed scouts/files"}
+        ],
+        "common_mistakes": "Comparing Z-score values across conditions with different numbers of trials without accounting for the 1/sqrt(N) scaling of averaged dSPM.",
+        "clinical_relevance": "Comparing standard vs. deviant condition scout responses demonstrates the mismatch negativity (MMN) mechanism; analogous approach applied to ictal vs. interictal comparisons in epilepsy.",
+        "mathematical_basis": "N/A — visualization step; Z-score value for standard > deviant because standard average is based on more trials, reducing variance by factor of N.",
+        "limitations": "Qualitative visual comparison is insufficient for statistical inference; formal statistical tests must be applied separately.",
+        "related_concepts": ["mismatch negativity", "MMN", "ERP components", "P50", "N100", "P300"]
+      }
+    },
+    {
+      "step_number": 4,
+      "step_title": "Define multiple anatomical scouts",
+      "ten_dimensions": {
+        "what": "Creates multiple scouts representing distinct anatomical regions (A1L, A1R, IFGL, M1L) by navigating to time peaks and placing seeds in active cortical areas.",
+        "why": "Multiple scouts enable network-level analysis by simultaneously tracking activity across connected brain regions.",
+        "input_requirements": "Source maps with visible activation peaks; anatomical knowledge of target regions; optional: Brodmann area atlas for guidance.",
+        "output_produced": "Multiple scout structures stored in the surface file's Atlas array.",
+        "key_parameters": [
+          {"name": "A1L time point", "value": "90 ms", "notes": "Left primary auditory cortex peak — standard condition"},
+          {"name": "A1R time point", "value": "90 ms", "notes": "Right primary auditory cortex — deviant condition"},
+          {"name": "IFGL time point", "value": "130 ms", "notes": "Left inferior frontal gyrus — deviant condition, amplitude threshold 30%"},
+          {"name": "M1L time point", "value": "440 ms", "notes": "Left motor cortex — deviant condition, amplitude threshold 25%"},
+          {"name": "All scouts target size", "value": "20 vertices", "notes": "Consistent size for comparability"}
+        ],
+        "common_mistakes": "Using different sizes for different scouts makes regional comparisons biased by region size; inconsistent amplitude thresholds during growth introduce systematic bias.",
+        "clinical_relevance": "A1L, IFGL, M1L scouts correspond to the auditory-frontal-motor network; in temporal lobe epilepsy, auditory cortex scouts may show pathological synchrony with frontal regions.",
+        "mathematical_basis": "N/A — UI configuration step",
+        "limitations": "User-defined scout placement is operator-dependent; group studies should use atlas-based parcellations for reproducibility.",
+        "related_concepts": ["Heschl gyrus", "inferior frontal gyrus", "Brodmann area 44", "motor cortex", "auditory processing network"]
+      }
+    },
+    {
+      "step_number": 5,
+      "step_title": "Handle sign flip for scouts spanning sulci",
+      "ten_dimensions": {
+        "what": "Automatically detects and corrects sign inconsistency in scout vertices whose surface normals point in opposite directions before averaging.",
+        "why": "Vertices on opposite sides of a sulcus have antiparallel normals; averaging without sign correction causes cancellation and underestimates regional activity.",
+        "input_requirements": "A scout spanning a sulcus with vertices having opposite normal directions; constrained source model.",
+        "output_produced": "Sign-flipped source values for affected vertices; log message reporting number of flipped sources.",
+        "key_parameters": [
+          {"name": "Flip criterion", "value": "scalar product of orientations < 0", "notes": "Sources whose orientation dotted with dominant orientation is negative get flipped"}
+        ],
+        "common_mistakes": "Disabling sign flip for large scouts spanning sulci leads to signal cancellation; the flip is applied automatically but users should be aware of how many sources were flipped.",
+        "clinical_relevance": "In epilepsy, seizure generators frequently span sulcal walls; sign flip ensures accurate extraction of spike amplitude from scouts covering such regions.",
+        "mathematical_basis": "Dominant orientation = mean(unit normals of all scout vertices); flip if dot(vertex_normal, dominant_orientation) < 0; then multiply source value by -1.",
+        "limitations": "Sign flip assumes a single dominant orientation for the scout; multimodal orientation distributions in large scouts may not be well-handled.",
+        "related_concepts": ["surface normal", "sulcus", "sign ambiguity", "constrained orientation", "dipole cancellation"]
+      }
+    },
+    {
+      "step_number": 6,
+      "step_title": "Manage atlases and scout collections",
+      "ten_dimensions": {
+        "what": "Creates, imports, exports, subdivides, merges, and projects atlases of scouts using the Atlas menu.",
+        "why": "Atlas management enables reuse of scout definitions across subjects, import of standard parcellations (FreeSurfer, BrainSuite), and systematic multi-region analysis.",
+        "input_requirements": "Existing surface file; optional: FreeSurfer or BrainSuite parcellation files.",
+        "output_produced": "Modified surface .mat file with updated Atlas array; exported scout files for sharing.",
+        "key_parameters": [
+          {"name": "Reserved atlas names", "value": "User scouts | Structures | Source model", "notes": "These names have special meaning in Brainstorm"},
+          {"name": "Region encoding", "value": "HLxxx format", "notes": "H=hemisphere (L/R/U), L=lobe (F/PF/C/P/T/O/L/U), xxx=optional sub-region"}
+        ],
+        "common_mistakes": "Using non-unique scout labels within an atlas causes display and extraction errors; forgetting to 'Save modifications' discards scout edits.",
+        "clinical_relevance": "Importing FreeSurfer Desikan-Killiany or Destrieux atlases provides standardized parcellations for epilepsy network analysis across patient cohorts.",
+        "mathematical_basis": "N/A — data management step",
+        "limitations": "Scout projection across subjects assumes cortical surface alignment; inter-subject variability in sulcal patterns limits projection accuracy.",
+        "related_concepts": ["FreeSurfer atlas", "Desikan-Killiany", "Destrieux", "parcellation", "BrainSuite"]
+      }
+    }
+  ],
+  "concepts": [
+    {
+      "term": "Scout",
+      "definition": "In Brainstorm, a region of interest (ROI) defined on the cortical surface as a set of vertices, used to extract aggregate time series from source maps.",
+      "category": "algorithm"
+    },
+    {
+      "term": "Atlas",
+      "definition": "A named collection of scouts in Brainstorm, stored in the cortical surface file; can represent user-defined ROIs or imported standard parcellations.",
+      "category": "algorithm"
+    },
+    {
+      "term": "Scout function",
+      "definition": "The aggregation operation applied to combine signals from all vertices within a scout into a single time series (Mean, PCA, Max, Power, RMS, etc.).",
+      "category": "algorithm"
+    },
+    {
+      "term": "Sign flip",
+      "definition": "Automatic correction that inverts the sign of source values at vertices whose normals are antiparallel to the scout's dominant orientation, preventing cancellation during averaging.",
+      "category": "algorithm"
+    },
+    {
+      "term": "Seed vertex",
+      "definition": "The initial and most representative vertex of a scout, used as the reference point for scout growth and as the coordinate label of the ROI.",
+      "category": "anatomy"
+    },
+    {
+      "term": "Region code",
+      "definition": "Brainstorm's hierarchical anatomical label for a scout in HLxxx format: hemisphere, lobe, and optional sub-region.",
+      "category": "anatomy"
+    },
+    {
+      "term": "A1L/A1R",
+      "definition": "Left and right primary auditory cortex scouts located in Heschl's gyrus, active during auditory evoked responses (P50, N100).",
+      "category": "anatomy"
+    },
+    {
+      "term": "IFGL",
+      "definition": "Left inferior frontal gyrus scout (Brodmann area 44), involved in detecting auditory irregularities and relevant to language networks.",
+      "category": "anatomy"
+    },
+    {
+      "term": "Mismatch negativity (MMN)",
+      "definition": "An ERP component (~150-250 ms) reflecting automatic detection of auditory deviance, observed in IFGL and A1 scouts in the deviant but not standard condition.",
+      "category": "signal"
+    },
+    {
+      "term": "PCA scout function",
+      "definition": "Scout aggregation using the first principal component of the vertex time series matrix, capturing the dominant mode of regional activity.",
+      "category": "algorithm"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "Recommended scout size",
+      "value": "20 vertices",
+      "notes": "Tutorial default for all defined scouts"
+    },
+    {
+      "name": "Cortical surface smoothing for display",
+      "value": "70%",
+      "notes": "Applied before manual scout placement to improve visualization"
+    },
+    {
+      "name": "A1L amplitude threshold",
+      "value": "50%",
+      "notes": "Applied during scout growth for A1L and A1R"
+    },
+    {
+      "name": "IFGL amplitude threshold",
+      "value": "30%",
+      "notes": "Applied during scout growth for IFGL"
+    },
+    {
+      "name": "M1L amplitude threshold",
+      "value": "25%",
+      "notes": "Applied during scout growth for M1L"
+    },
+    {
+      "name": "A1L time point",
+      "value": "90 ms",
+      "notes": "Standard condition, first auditory peak"
+    },
+    {
+      "name": "IFGL time point",
+      "value": "130 ms",
+      "notes": "Deviant condition"
+    },
+    {
+      "name": "M1L time point",
+      "value": "440 ms",
+      "notes": "Deviant condition, motor response"
+    }
+  ],
+  "file_formats": [
+    ".mat (cortex surface file with embedded Atlas/Scouts structures)",
+    ".mat (source results files)"
+  ],
+  "menu_paths": [
+    "Scout tab > First toolbar button (big cross) > Click on 3D surface",
+    "Scout tab > [>] Add closest vertex",
+    "Scout tab > [<] Remove furthest vertex",
+    "Scout tab > [>>] Grow scout in all directions",
+    "Scout tab > [<<] Shrink scout in all directions",
+    "Scout tab > Display scouts time series button",
+    "Scout tab > Atlas menu > New atlas > Empty atlas",
+    "Scout tab > Atlas menu > From subject anatomy",
+    "Scout tab > Atlas menu > Load atlas",
+    "Scout tab > Atlas menu > Subdivide atlas",
+    "Scout tab > Atlas menu > Save modifications",
+    "Scout tab > Scout menu > New: coordinates",
+    "Scout tab > Scout menu > Edit in MRI",
+    "Scout tab > Scout menu > Set function",
+    "Scout tab > Scout menu > Set region",
+    "Scout tab > Scout menu > Rename",
+    "Scout tab > Scout menu > Merge",
+    "Scout tab > Scout menu > Duplicate",
+    "Scout tab > Scout menu > Difference",
+    "Scout tab > Scout menu > Intersect",
+    "Scout tab > Scout menu > Export to Matlab",
+    "Scout tab > Scout menu > Import from Matlab",
+    "Scout tab > Scout menu > Project to: Contralateral hemisphere",
+    "Scout tab > Sources menu > Correlation with sensor",
+    "Scout tab > Sources menu > Expand with correlation",
+    "Scout tab > Sources menu > Maximal value (new scout)",
+    "Scout tab > Sources menu > Simulate recordings",
+    "Right-click selected cortex surface > View file contents",
+    "Right-click source file in database > Scouts time series"
+  ],
+  "clinical_connections": [
+    "Scout-based time series extraction is the primary method for computing connectivity measures between epileptic network nodes",
+    "IFGL scout corresponds to language areas — relevant to lateralization in presurgical evaluation",
+    "Motor cortex scouts guide identification of eloquent cortex boundaries in surgical planning (research context)",
+    "Sign flip mechanism is critical for accurate extraction of spike amplitudes from scouts spanning sulcal walls common in cortical dysplasia"
+  ],
+  "mathematical_concepts": [
+    "PCA: first eigenvector of vertex-by-time covariance matrix within the scout",
+    "Mean scout: sum(signals) / N_vertices",
+    "Power scout: mean(signal^2)",
+    "RMS scout: sqrt(mean(signal^2))",
+    "Max scout: signed maximum = sign(signal[argmax(abs(signal))]) * max(abs(signal))",
+    "Sign flip criterion: dot(vertex_normal, dominant_orientation) < 0",
+    "Absolute constrained: abs(ScoutFunc(sources))",
+    "Absolute unconstrained: sqrt(ScoutFunc(Sx)^2 + ScoutFunc(Sy)^2 + ScoutFunc(Sz)^2)"
+  ],
+  "concept_connections": [
+    {"from": "source estimation", "to": "scouts", "relationship": "prerequisite"},
+    {"from": "scouts", "to": "time-frequency analysis", "relationship": "enables"},
+    {"from": "scouts", "to": "connectivity analysis", "relationship": "enables"},
+    {"from": "atlas", "to": "scouts", "relationship": "is_a_type_of"},
+    {"from": "sign flip", "to": "scout mean function", "relationship": "enables"},
+    {"from": "PCA scout function", "to": "mean scout function", "relationship": "contrasts"},
+    {"from": "FreeSurfer parcellation", "to": "atlas import", "relationship": "enables"}
+  ],
+  "external_tools": [
+    {"name": "FreeSurfer", "purpose": "Provides cortical parcellations (Desikan-Killiany, Destrieux) that can be imported as atlases in Brainstorm"},
+    {"name": "BrainSuite", "purpose": "Alternative source for cortical parcellations importable as Brainstorm atlases"}
+  ],
+  "uncertainty_flags": [
+    "[CONTENT GAP: Some 3D toolbar button images were not extractable from source (labeled UNEXTRACTABLE)]",
+    "[CONTENT GAP: Forum topic URLs for scout coordinates and FreeSurfer atlas import not extracted]"
+  ],
+  "extracted_at": "2026-05-04T00:00:00Z"
+}

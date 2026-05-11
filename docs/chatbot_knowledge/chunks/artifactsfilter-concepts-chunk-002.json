@@ -1,0 +1,16 @@
+{
+  "chunk_id": "artifactsfilter-concepts-chunk-002",
+  "title": "Artifacts Filter > Notch Filter for Power Line Noise",
+  "content": "Apply Pre-process > Notch filter to remove 60, 120, 180 Hz (North America) or 50, 100, 150 Hz (Europe) powerline harmonics. Filter: 2nd order IIR notch, zero-phase via filtfilt, 2 Hz bandwidth. Apply to both subject data AND noise recordings. Powerline peaks can mask or mimic high-frequency oscillations (HFOs) critical for epileptic zone localization. Edge effects of ~500 ms marked as 'transient_notch' events.",
+  "source_tutorial": 10,
+  "tutorial_slug": "artifactsfilter",
+  "source_file": "docs/processed/tutorial-artifactsfilter-concepts.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/ArtifactsFilter",
+  "citation": "Brainstorm Tutorial 10 — Artifacts Filter (https://neuroimage.usc.edu/brainstorm/Tutorials/ArtifactsFilter)",
+  "difficulty": "intermediate",
+  "tags": ["brainstorm", "eeg", "meg", "filter", "artifact", "preprocessing"],
+  "chunk_type": "procedure",
+  "cross_references": [],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

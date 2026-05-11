@@ -1,0 +1,16 @@
+{
+  "chunk_id": "artifactsdetect-concepts-chunk-001",
+  "title": "Artifact Detection > Heartbeat and Blink Detection",
+  "content": "Detect heartbeats: Artifacts > Detect heartbeats using ECG channel. Expected ~464 cardiac events for 360s (77 bpm). Detect eye blinks: Artifacts > Detect eye blinks using VEOG channel. Use VEOG (not HEOG) for blinks. Remove simultaneous events: delete cardiac events within 250 ms of a blink event to prevent composite events from contaminating SSP training. Run on both data files via pipeline. Cardiac artifacts can mimic interictal spike morphology in epilepsy MEG/EEG.",
+  "source_tutorial": 12,
+  "tutorial_slug": "artifactsdetect",
+  "source_file": "docs/processed/tutorial-artifactsdetect-concepts.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/ArtifactsDetect",
+  "citation": "Brainstorm Tutorial 12 — Artifact Detection (https://neuroimage.usc.edu/brainstorm/Tutorials/ArtifactsDetect)",
+  "difficulty": "intermediate",
+  "tags": ["brainstorm", "eeg", "meg", "artifact", "preprocessing", "epilepsy"],
+  "chunk_type": "procedure",
+  "cross_references": ["tutorial-13-artifactsssp"],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

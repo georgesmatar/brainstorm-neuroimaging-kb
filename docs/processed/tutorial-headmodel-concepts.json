@@ -1,0 +1,466 @@
+{
+  "tutorial_number": 20,
+  "slug": "headmodel",
+  "title": "Tutorial 20: Head Modeling",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/HeadModel",
+  "medical_disclaimer": "This content is for research and education only. No output constitutes medical advice.",
+  "extraction_quality": "full",
+  "prerequisites": [
+    "Tutorial 1: CreateProtocol",
+    "Tutorial 2: ImportAnatomy",
+    "Tutorial 3: ExploreAnatomy",
+    "Tutorial 4: ChannelFile",
+    "Tutorials 5-18 (preprocessing pipeline)",
+    "Tutorial 19: ChannelClusters",
+    "Understanding of MEG/EEG sensor types and brain anatomy",
+    "Cortex surface imported into Brainstorm database"
+  ],
+  "steps": [
+    {
+      "step_number": 1,
+      "step_title": "Understand Why Source Estimation is Needed",
+      "ten_dimensions": {
+        "what": "Conceptual step: establishes that sensor-level data is ambiguous and that source estimation localizes brain regions involved in a stimulus response.",
+        "why": "Without source estimation, MEG/EEG sensor patterns cannot be anatomically resolved; head positioning variability in MEG makes direct sensor comparisons unreliable across runs.",
+        "input_requirements": "Conceptual understanding of MEG/EEG sensor physics.",
+        "output_produced": "Informed decision about whether source modeling is needed for the research question.",
+        "key_parameters": [],
+        "common_mistakes": "Proceeding with source estimation when the research question does not require anatomical localization (e.g., measuring global signal latency).",
+        "clinical_relevance": "Epilepsy research requires accurate source localization to identify the epileptogenic zone; head model quality directly affects the reliability of this localization.",
+        "mathematical_basis": "Source estimation achieves sub-centimeter localization accuracy under ideal conditions through spatial deconvolution of sensor data.",
+        "limitations": "Source modeling adds computational cost and anatomical assumptions; not required for all analyses.",
+        "related_concepts": ["source estimation", "spatial resolution", "sensor ambiguity", "anatomical localization"]
+      },
+      "parameters": []
+    },
+    {
+      "step_number": 2,
+      "step_title": "Understand MEG/EEG Signal Origins and Source Models",
+      "ten_dimensions": {
+        "what": "Reviews the biophysical basis of MEG/EEG signals and the distinction between dipole fitting and distributed source models.",
+        "why": "Model choice (dipole fitting vs. distributed) must be matched to the research question; distributed models are preferred in Brainstorm for their generalizability.",
+        "input_requirements": "Conceptual knowledge of neuronal physiology.",
+        "output_produced": "Understanding of dipole models, cortical source space, orientation constraints, and volume source space.",
+        "key_parameters": [
+          {
+            "name": "default_vertex_count",
+            "value": "15000",
+            "range": "Smaller = oversimplified; larger = CPU/memory issues",
+            "notes": "Downsampled cortex surface vertex count used as default source space."
+          },
+          {
+            "name": "unconstrained_dipoles",
+            "value": "45000",
+            "range": "3 x 15000 vertices",
+            "notes": "Three orthogonal dipoles per vertex for unconstrained model."
+          },
+          {
+            "name": "constrained_dipoles",
+            "value": "15000",
+            "range": "1 x 15000 vertices",
+            "notes": "One dipole per vertex perpendicular to cortical surface for constrained model."
+          }
+        ],
+        "common_mistakes": "Using too few vertices (oversimplifies cortical geometry); using too many vertices (increases data volume without improving resolution and causes memory issues).",
+        "clinical_relevance": "Distributed source models enable time-resolved imaging used in epilepsy source localization for surgical planning research.",
+        "mathematical_basis": "Postsynaptic activity of pyramidal neuron ensembles modeled as electric current dipoles along the cortical mantle. ECD = equivalent current dipole. Primary and volume currents create electric potential differences (EEG) and magnetic fields (MEG).",
+        "limitations": "Constrained models (one dipole per vertex normal to surface) may bias results when individual anatomy is unavailable. Dipole fitting is sensitive to initial conditions.",
+        "related_concepts": ["equivalent current dipole", "cortex surface", "orientation constraint", "volume source space", "pyramidal neurons"]
+      },
+      "parameters": [
+        {
+          "name": "default_vertex_count",
+          "value": "15000",
+          "range": "Smaller oversimplifies; larger causes memory issues",
+          "notes": "Default downsampled cortex source space size."
+        },
+        {
+          "name": "source_model",
+          "value": "Cortex surface (distributed)",
+          "range": "Cortex surface | Volume | Mixed",
+          "notes": "Determines where dipoles are placed for forward modeling."
+        },
+        {
+          "name": "orientation_constraint",
+          "value": "Unconstrained (3 per vertex)",
+          "range": "Unconstrained (3 x Nvertices) | Constrained (1 x Nvertices)",
+          "notes": "Constrained = normal to cortex, easier to interpret; unconstrained = arbitrary, 3x more dipoles."
+        }
+      ]
+    },
+    {
+      "step_number": 3,
+      "step_title": "Understand the Forward Model (Leadfield Matrix)",
+      "ten_dimensions": {
+        "what": "Reviews the mathematical definition and structure of the forward model (head model, leadfield matrix, gain matrix) that maps brain source activity to sensor measurements.",
+        "why": "The forward model is the mathematical bridge between assumed source locations and measurable sensor signals; all source estimation methods depend on it.",
+        "input_requirements": "Subject anatomy (cortex surface, head shape); sensor positions and types.",
+        "output_produced": "Conceptual understanding of Gain matrix structure [Nsensors x Nsources].",
+        "key_parameters": [
+          {
+            "name": "gain_matrix_dimensions",
+            "value": "[Nsensors x Nsources]",
+            "range": "Nsources = 3 x Nvertices for unconstrained model",
+            "notes": "Core output of head model computation."
+          }
+        ],
+        "common_mistakes": "Confusing the terms 'head model', 'forward model', 'leadfield matrix', and 'gain matrix' — they all refer to the same mathematical object.",
+        "clinical_relevance": "The accuracy of the head model directly determines the spatial precision of source localization used in epilepsy zone delineation research.",
+        "mathematical_basis": "Forward problem: M = G * J, where M = [Nsensors x Ntimepoints] sensor data, G = [Nsensors x Nsources] gain matrix (leadfield), J = [Nsources x Ntimepoints] source activity. G encodes the physics of volume conduction through head tissues.",
+        "limitations": "Head tissue properties (conductivity of skull, CSF, brain) must be modeled; errors in tissue conductivity assumptions degrade forward model accuracy.",
+        "related_concepts": ["leadfield matrix", "gain matrix", "volume conduction", "inverse problem", "head tissues"]
+      },
+      "parameters": [
+        {
+          "name": "gain_matrix_dimensions",
+          "value": "[Nsensors x 3*Nvertices]",
+          "range": "Depends on modality and source space",
+          "notes": "Columns store leadfields for 3 orthogonal orientations per grid point."
+        }
+      ]
+    },
+    {
+      "step_number": 4,
+      "step_title": "Compute Head Model for Run#01",
+      "ten_dimensions": {
+        "what": "Right-clicks on the channel file or folder in the database tree and selects 'Compute head model' to generate the leadfield matrix for the first acquisition run.",
+        "why": "Each run may have a different head-sensor geometry (MEG head positioning varies); a separate head model per run ensures accurate source projection.",
+        "input_requirements": "Channel file with sensor positions; cortex surface imported in the database; MRI co-registration completed.",
+        "output_produced": "A new headmodel_*.mat file in the database folder containing the Gain matrix and associated metadata.",
+        "key_parameters": [
+          {
+            "name": "source_space",
+            "value": "Cortex",
+            "range": "Cortex | Volume | Mixed",
+            "notes": "Default source space; cortex surface from anatomy."
+          },
+          {
+            "name": "forward_model_method",
+            "value": "Overlapping spheres",
+            "range": "Single sphere | Overlapping spheres | OpenMEEG BEM | DUNEuro FEM",
+            "notes": "Default for MEG; BEM recommended for EEG."
+          }
+        ],
+        "common_mistakes": "Using overlapping spheres for EEG (insufficiently accurate for scalp potentials); not computing separate models for each run with different head positions.",
+        "clinical_relevance": "The head model is required before any source-level epilepsy localization can be performed; incorrect model choice degrades localization accuracy in research.",
+        "mathematical_basis": "Overlapping spheres: fits one local sphere under each sensor to approximate the inner skull curvature locally. BEM: solves boundary integral equations across tissue surfaces. FEM: solves partial differential equations on a volumetric mesh.",
+        "limitations": "Overlapping spheres ignores tissue conductivity heterogeneity (acceptable for MEG, not for EEG). BEM/FEM require segmented anatomical surfaces and are more computationally expensive.",
+        "related_concepts": ["overlapping spheres", "OpenMEEG BEM", "DUNEuro FEM", "single sphere", "channel file", "MRI co-registration"]
+      },
+      "parameters": [
+        {
+          "name": "source_space",
+          "value": "Cortex",
+          "range": "Cortex | Volume | Mixed",
+          "notes": "Determines where dipoles are placed."
+        },
+        {
+          "name": "forward_model_method",
+          "value": "Overlapping spheres (MEG default)",
+          "range": "Single sphere | Overlapping spheres | OpenMEEG BEM | DUNEuro FEM",
+          "notes": "MEG: Overlapping spheres. EEG/sEEG/ECoG: OpenMEEG BEM."
+        }
+      ]
+    },
+    {
+      "step_number": 5,
+      "step_title": "Verify Head Model — Check Spheres",
+      "ten_dimensions": {
+        "what": "Right-clicks on the head model file and selects 'Check spheres' to visually inspect the estimated local spheres used in the overlapping-spheres forward model.",
+        "why": "Visual verification ensures the sphere fitting is reasonable; poor fits indicate a problem with the inner skull surface or sensor positions.",
+        "input_requirements": "Computed head model file in the database.",
+        "output_produced": "A figure showing estimated spheres with the current sensor marker in red; user can cycle through sensors using arrow keys.",
+        "key_parameters": [],
+        "common_mistakes": "Skipping verification; sphere fitting errors are not always obvious without visual inspection.",
+        "clinical_relevance": "Indirect — ensures forward model validity before source estimation used in research epilepsy localization.",
+        "mathematical_basis": "Each sensor has a locally fitted sphere whose center and radius approximate the inner skull curvature below that sensor.",
+        "limitations": "If no inner skull surface is available, Brainstorm estimates a pseudo-inner skull from a dilated cortex envelope — this approximation may reduce accuracy.",
+        "related_concepts": ["overlapping spheres", "inner skull surface", "sensor positions", "sphere fitting"]
+      },
+      "parameters": []
+    },
+    {
+      "step_number": 6,
+      "step_title": "Compute Head Model for Run#02",
+      "ten_dimensions": {
+        "what": "Computes a second head model for Run#02, which has a different relative head-sensor position than Run#01.",
+        "why": "MEG sensors are fixed in space; head position changes between runs, so each run requires its own head model to correctly relate brain sources to the sensors at that acquisition.",
+        "input_requirements": "Channel file for Run#02 with its own sensor positions; same anatomy as Run#01.",
+        "output_produced": "A second headmodel_*.mat file specific to Run#02's sensor geometry.",
+        "key_parameters": [],
+        "common_mistakes": "Using a single head model for multiple runs with different head positions — this introduces systematic localization errors in MEG.",
+        "clinical_relevance": "Critical for multi-run epilepsy MEG studies where head motion between runs is unavoidable.",
+        "mathematical_basis": "The gain matrix G depends on both source positions (fixed in brain coordinates) and sensor positions (fixed in device coordinates); different head-to-device transforms require recomputation of G.",
+        "limitations": "Requires that each run's channel file accurately reflects the actual head position during that acquisition.",
+        "related_concepts": ["head model", "head position", "MEG runs", "channel file", "gain matrix"]
+      },
+      "parameters": []
+    },
+    {
+      "step_number": 7,
+      "step_title": "Manage Head Models in Database Explorer",
+      "ten_dimensions": {
+        "what": "Sets one head model as the default (shown in green) for subsequent computations; others displayed in black.",
+        "why": "Brainstorm uses the default head model for all downstream source estimation steps; explicitly setting the default prevents using the wrong model.",
+        "input_requirements": "Multiple head model files in the database.",
+        "output_produced": "One head model marked as default; subsequent source estimation steps use this model.",
+        "key_parameters": [],
+        "common_mistakes": "Leaving the wrong model as default; not computing separate models for each run.",
+        "clinical_relevance": "Indirect — ensures correct forward model is used in source localization pipeline.",
+        "mathematical_basis": "N/A — database management step.",
+        "limitations": "Batch computation available but applies the same forward model type to all folders recursively.",
+        "related_concepts": ["database explorer", "default head model", "source estimation", "batch computation"]
+      },
+      "parameters": []
+    },
+    {
+      "step_number": 8,
+      "step_title": "Inspect Head Model File on Hard Drive",
+      "ten_dimensions": {
+        "what": "Right-clicks on the head model entry and selects File > View file contents to examine the internal .mat structure of the headmodel file.",
+        "why": "Understanding the file structure allows scripting, debugging, and programmatic access to the gain matrix and source grid.",
+        "input_requirements": "Head model file in Brainstorm database.",
+        "output_produced": "MATLAB variable viewer showing Gain, GridLoc, GridOrient, SurfaceFile, MEGMethod, EEGMethod, and other fields.",
+        "key_parameters": [
+          {
+            "name": "Gain",
+            "value": "[Nsensors x 3*Nvertices]",
+            "range": "Dimensions depend on modality and source space",
+            "notes": "The leadfield matrix — most important field in the structure."
+          },
+          {
+            "name": "GridLoc",
+            "value": "[Nvertices x 3]",
+            "range": "N/A",
+            "notes": "(x,y,z) positions of all source grid points."
+          },
+          {
+            "name": "GridOrient",
+            "value": "[Nvertices x 3]",
+            "range": "N/A",
+            "notes": "Normal surface directions for each vertex; empty for volume head models."
+          },
+          {
+            "name": "MEGMethod",
+            "value": "os_meg",
+            "range": "os_meg | meg_sphere | openmeeg | empty",
+            "notes": "Type of forward model method used for MEG sensors."
+          },
+          {
+            "name": "EEGMethod",
+            "value": "openmeeg",
+            "range": "eeg_3sphereberg | openmeeg | empty",
+            "notes": "Type of forward model method used for EEG sensors."
+          },
+          {
+            "name": "SEEGMethod",
+            "value": "openmeeg",
+            "range": "openmeeg | empty",
+            "notes": "Only OpenMEEG BEM is available for sEEG."
+          },
+          {
+            "name": "HeadModelType",
+            "value": "surface",
+            "range": "surface | volume | mixed",
+            "notes": "Defines what source space type was used."
+          }
+        ],
+        "common_mistakes": "Editing the Gain matrix directly without using Brainstorm APIs; misinterpreting column ordering (gains stored as [p1_x, p1_y, p1_z, p2_x, ...]).",
+        "clinical_relevance": "Programmatic access to the gain matrix enables custom source estimation algorithms for research epilepsy localization.",
+        "mathematical_basis": "Column ordering: [p1_x, p1_y, p1_z, p2_x, p2_y, p2_z, ...]. Tutorial dataset: 15,002 sources = 45,006 gain matrix columns [APPROX — tutorial dataset; not a universal default].",
+        "limitations": "Direct file manipulation outside Brainstorm APIs risks corrupting database integrity.",
+        "related_concepts": ["gain matrix", "MATLAB .mat file", "in_bst_headmodel", "bst_gain_orient"]
+      },
+      "parameters": [
+        {
+          "name": "Gain",
+          "value": "[Nsensors x 3*Nvertices]",
+          "range": "Tutorial: [N_sensors x 45006] [APPROX — tutorial dataset]",
+          "notes": "Leadfield matrix — most important structure field. Column count depends on subject-specific vertex count."
+        },
+        {
+          "name": "MEGMethod",
+          "value": "os_meg (overlapping spheres)",
+          "range": "os_meg | meg_sphere | openmeeg | empty",
+          "notes": "Identifies which forward model was used for MEG."
+        },
+        {
+          "name": "EEGMethod",
+          "value": "openmeeg",
+          "range": "eeg_3sphereberg | openmeeg | empty",
+          "notes": "Identifies which forward model was used for EEG."
+        },
+        {
+          "name": "SEEGMethod",
+          "value": "openmeeg",
+          "range": "openmeeg",
+          "notes": "Only option for sEEG."
+        },
+        {
+          "name": "ECOGMethod",
+          "value": "openmeeg",
+          "range": "openmeeg",
+          "notes": "Only option for ECoG."
+        }
+      ]
+    }
+  ],
+  "concepts": [
+    {
+      "term": "Forward model",
+      "definition": "The mathematical process of computing how MEG/EEG signals at sensors arise from current dipole sources inside the brain; also called head model, leadfield matrix, or gain matrix.",
+      "category": "algorithm"
+    },
+    {
+      "term": "Leadfield matrix (Gain matrix)",
+      "definition": "A matrix G of dimensions [Nsensors x Nsources] encoding the contribution of each source dipole to each sensor measurement; the core output of head model computation.",
+      "category": "algorithm"
+    },
+    {
+      "term": "Overlapping spheres",
+      "definition": "A MEG forward modeling method that fits one local sphere beneath each sensor to approximate the inner skull curvature, providing reasonable accuracy with low computational cost.",
+      "category": "algorithm"
+    },
+    {
+      "term": "OpenMEEG BEM",
+      "definition": "A Boundary Element Method forward model from the open-source OpenMEEG software that accounts for tissue conductivity boundaries; recommended for EEG, sEEG, and ECoG.",
+      "category": "software"
+    },
+    {
+      "term": "DUNEuro FEM",
+      "definition": "A Finite Element Method forward model from the open-source DUNEuro software that models volumetric tissue properties; more accurate but computationally expensive.",
+      "category": "software"
+    },
+    {
+      "term": "Equivalent current dipole (ECD)",
+      "definition": "A mathematical model representing the aggregate postsynaptic activity of a neuronal ensemble as a single current vector at a point in space.",
+      "category": "signal"
+    },
+    {
+      "term": "Distributed source model",
+      "definition": "A source model that assigns dipoles to a large fixed grid (cortex surface or volume) and estimates the amplitude at each location, rather than fitting a small number of free dipoles.",
+      "category": "algorithm"
+    },
+    {
+      "term": "Constrained orientation",
+      "definition": "A source model constraint that fixes each cortical dipole perpendicular to the cortical surface, reducing the number of unknowns from 3 per vertex to 1.",
+      "category": "algorithm"
+    },
+    {
+      "term": "Unconstrained orientation",
+      "definition": "A source model that allows each cortical vertex to have three orthogonal dipoles (x, y, z), totaling 3 x Nvertices unknowns.",
+      "category": "algorithm"
+    },
+    {
+      "term": "Volume source space",
+      "definition": "A source model that uses the entire brain volume as the source space, placing dipoles throughout rather than only on the cortical surface.",
+      "category": "algorithm"
+    },
+    {
+      "term": "GridLoc",
+      "definition": "A field in the Brainstorm headmodel file containing [Nvertices x 3] (x,y,z) coordinates of all source grid points.",
+      "category": "format"
+    },
+    {
+      "term": "GridOrient",
+      "definition": "A field in the Brainstorm headmodel file containing [Nvertices x 3] normal surface directions for each vertex; empty for volume models.",
+      "category": "format"
+    },
+    {
+      "term": "bst_gain_orient",
+      "definition": "A Brainstorm MATLAB function that applies orientation constraints to the gain matrix, reducing it from [Nsensors x 3*Nvertices] to [Nsensors x Nvertices].",
+      "category": "software"
+    },
+    {
+      "term": "in_bst_headmodel",
+      "definition": "A Brainstorm MATLAB function for reading head model file contents programmatically.",
+      "category": "software"
+    },
+    {
+      "term": "Volume conduction",
+      "definition": "The process by which electric currents from brain sources spread through head tissues (brain, CSF, skull, scalp) to reach surface electrodes.",
+      "category": "signal"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "source_space",
+      "value": "Cortex",
+      "range": "Cortex | Volume | Mixed",
+      "notes": "Default source space for forward model computation."
+    },
+    {
+      "name": "forward_model_method",
+      "value": "Overlapping spheres (MEG default)",
+      "range": "Single sphere | Overlapping spheres | OpenMEEG BEM | DUNEuro FEM",
+      "notes": "MEG: Overlapping spheres. EEG/sEEG/ECoG: OpenMEEG BEM."
+    },
+    {
+      "name": "default_vertex_count",
+      "value": "15000",
+      "range": "Fewer oversimplifies; more causes CPU/memory issues",
+      "notes": "Downsampled cortex surface used as default source grid."
+    },
+    {
+      "name": "unconstrained_dipoles",
+      "value": "45000",
+      "range": "= 3 x Nvertices",
+      "notes": "Three orthogonal dipoles per vertex in unconstrained model."
+    },
+    {
+      "name": "Gain matrix column ordering",
+      "value": "[p1_x, p1_y, p1_z, p2_x, p2_y, p2_z, ...]",
+      "range": "N/A",
+      "notes": "Each source point contributes 3 consecutive columns."
+    }
+  ],
+  "file_formats": [
+    ".mat (headmodel_*.mat — Brainstorm head model file)",
+    ".mat (channel file — sensor positions)",
+    ".mat (cortex surface file — vertices, normals)"
+  ],
+  "menu_paths": [
+    "Right-click on channel file > Compute head model",
+    "Right-click on folder in database explorer > Compute head model",
+    "Right-click on head model file > Check spheres",
+    "Right-click on head model file > File > View file contents",
+    "Right-click on head model file > File > Export to Matlab",
+    "Double-click on head model file (or right-click > Set as default head model)"
+  ],
+  "external_tools": [
+    {"name": "OpenMEEG", "purpose": "Open-source software implementing the symmetric Boundary Element Method for EEG/sEEG/ECoG forward modeling"},
+    {"name": "DUNEuro", "purpose": "Open-source software implementing Finite Element Method forward modeling for realistic head tissue models"}
+  ],
+  "clinical_connections": [
+    "Head model accuracy directly affects epileptic source localization precision in MEG/EEG research",
+    "sEEG/ECoG requires OpenMEEG BEM — relevant for intracranial epilepsy monitoring analysis",
+    "Distributed source models enable time-resolved cortical mapping used in pre-surgical epilepsy evaluation research",
+    "Separate head models per run required for multi-session MEG epilepsy studies"
+  ],
+  "mathematical_concepts": [
+    "Forward problem: M = G * J, where M = sensor data [Nsensors x Ntimepoints], G = gain matrix [Nsensors x Nsources], J = source activity [Nsources x Ntimepoints]",
+    "Overlapping spheres: locally fitted sphere per sensor approximates inner skull curvature",
+    "BEM: boundary integral equations solved across tissue surfaces (brain, skull, scalp)",
+    "FEM: partial differential equations solved on volumetric mesh of head tissues",
+    "Orientation-constrained gain: Gain_constrained = bst_gain_orient(Gain, GridOrient), reducing [Nsensors x 3*Nvertices] to [Nsensors x Nvertices]",
+    "Gain matrix column ordering: [p1_x, p1_y, p1_z, p2_x, p2_y, p2_z, ...] for Nvertices source points"
+  ],
+  "concept_connections": [
+    {"from": "Forward model", "to": "Source estimation", "relationship": "prerequisite"},
+    {"from": "Overlapping spheres", "to": "MEG forward modeling", "relationship": "is_a_type_of"},
+    {"from": "OpenMEEG BEM", "to": "EEG forward modeling", "relationship": "is_a_type_of"},
+    {"from": "OpenMEEG BEM", "to": "sEEG forward modeling", "relationship": "is_a_type_of"},
+    {"from": "DUNEuro FEM", "to": "OpenMEEG BEM", "relationship": "contrasts"},
+    {"from": "Constrained orientation", "to": "Unconstrained orientation", "relationship": "contrasts"},
+    {"from": "Gain matrix", "to": "Leadfield matrix", "relationship": "is_a_type_of"},
+    {"from": "Head model computation", "to": "Noise covariance (Tutorial 21)", "relationship": "enables"},
+    {"from": "Cortex surface", "to": "Source space", "relationship": "enables"},
+    {"from": "bst_gain_orient", "to": "Constrained orientation", "relationship": "enables"}
+  ],
+  "uncertainty_flags": [],
+  "content_gaps": [
+    "[CONTENT GAP: Exact steps for OpenMEEG BEM computation not in this tutorial; covered in separate TutBem tutorial]",
+    "[CONTENT GAP: DUNEuro FEM computation details in separate Duneuro tutorial]",
+    "[CONTENT GAP: Mixed head model configuration not detailed in this tutorial]"
+  ]
+}

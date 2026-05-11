@@ -1,0 +1,16 @@
+{
+  "chunk_id": "exploreanatomy-concepts-chunk-001",
+  "title": "Explore Anatomy > MRI Viewer Navigation",
+  "content": "Open T1 MRI in 2D slice viewer: right-click MRI > Display > MRI Viewer. Navigate axial, coronal, sagittal orientations. Cursor position shown simultaneously in SCS and MNI coordinates. Keyboard shortcuts: [x] sagittal slice, [y] coronal, [z] axial, [+/-] zoom, 0-9 predefined views. Neurological vs. radiological orientation convention set in preferences. Wrong orientation causes left-right confusion.",
+  "source_tutorial": 3,
+  "tutorial_slug": "exploreanatomy",
+  "source_file": "docs/processed/tutorial-exploreanatomy-concepts.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/ExploreAnatomy",
+  "citation": "Brainstorm Tutorial 3 — Explore Anatomy (https://neuroimage.usc.edu/brainstorm/Tutorials/ExploreAnatomy)",
+  "difficulty": "beginner",
+  "tags": ["brainstorm", "mri", "anatomy", "visualization"],
+  "chunk_type": "procedure",
+  "cross_references": [],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

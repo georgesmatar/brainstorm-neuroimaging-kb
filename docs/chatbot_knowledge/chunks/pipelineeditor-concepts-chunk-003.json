@@ -1,0 +1,16 @@
+{
+  "chunk_id": "pipelineeditor-concepts-chunk-003",
+  "title": "Pipeline Editor > Key Concepts: Operator Non-Commutativity",
+  "content": "Most EEG/SEEG preprocessing operators are non-commutative: f_2(f_1(x)) != f_1(f_2(x)). Consequential pairs: bad channel marking relative to average reference (CAR), ICA relative to re-referencing, filtering relative to epoching. Commutativity holds only for pairs of linear time-invariant filters on infinite signals. The application order is a scientific decision equal in importance to individual parameter values. Brainstorm does not automatically validate pipeline ordering.",
+  "source_tutorial": 9,
+  "tutorial_slug": "pipelineeditor",
+  "source_file": "docs/processed/tutorial-pipelineeditor-concepts.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/PipelineEditor",
+  "citation": "Brainstorm Tutorial 9 — Pipeline Editor (https://neuroimage.usc.edu/brainstorm/Tutorials/PipelineEditor)",
+  "difficulty": "beginner",
+  "tags": ["brainstorm", "pipeline", "eeg", "seeg", "math"],
+  "chunk_type": "warning",
+  "cross_references": [],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

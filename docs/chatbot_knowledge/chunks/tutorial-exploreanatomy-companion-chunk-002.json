@@ -1,0 +1,16 @@
+{
+  "chunk_id": "tutorial-exploreanatomy-companion-002",
+  "title": "Explore Anatomy Companion > Atlas Parcellation and Scout Seeds",
+  "content": "Brainstorm imports FreeSurfer parcellations (Desikan-Killiany 68 regions, Destrieux 148 regions) as vertex-label arrays. Each parcel becomes a scout seed for connectivity analysis. Atlas choice determines node definition of the functional brain graph — a different parcellation produces a different connectivity matrix. Desikan-Killiany: coarse, widely used. Destrieux: finer sulcal-based. Neither captures individual variability near lesions.",
+  "source_tutorial": 3,
+  "tutorial_slug": "exploreanatomy",
+  "source_file": "docs/summaries/tutorial-03-exploreanatomy-companion.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/ExploreAnatomy",
+  "citation": "Brainstorm Tutorial 3 — Display the Anatomy (https://neuroimage.usc.edu/brainstorm/Tutorials/ExploreAnatomy)",
+  "difficulty": "beginner",
+  "tags": ["brainstorm", "anatomy", "connectivity", "source-localization", "epilepsy"],
+  "chunk_type": "concept",
+  "cross_references": ["tutorial-23-scouts", "tutorial-24-timefrequency"],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

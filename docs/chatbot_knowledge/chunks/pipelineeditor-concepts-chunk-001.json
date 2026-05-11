@@ -1,0 +1,16 @@
+{
+  "chunk_id": "pipelineeditor-concepts-chunk-001",
+  "title": "Pipeline Editor > File Selection and Process Assembly",
+  "content": "Drag files from database explorer into Process1 tab to assemble batch processing list. Click Run to open Pipeline editor and add ordered processes. Processes must be applied in correct order as output of one step feeds the next. Grey menu items indicate incompatibility with current data type. Channel files cannot be added to Process1. Filter search box selects/excludes files by name, path, or parent name patterns.",
+  "source_tutorial": 9,
+  "tutorial_slug": "pipelineeditor",
+  "source_file": "docs/processed/tutorial-pipelineeditor-concepts.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/PipelineEditor",
+  "citation": "Brainstorm Tutorial 9 — Pipeline Editor (https://neuroimage.usc.edu/brainstorm/Tutorials/PipelineEditor)",
+  "difficulty": "beginner",
+  "tags": ["brainstorm", "pipeline", "scripting"],
+  "chunk_type": "procedure",
+  "cross_references": [],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

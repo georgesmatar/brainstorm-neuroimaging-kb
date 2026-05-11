@@ -1,0 +1,16 @@
+{
+  "chunk_id": "difference-concepts-chunk-001",
+  "title": "Difference > Signal Sign Rules for Condition Contrasts",
+  "content": "CRITICAL: NEVER use absolute value on sensor data — sign of MEG/EEG is physically meaningful. At sensor level always compute A-B, never |A|-|B|. For constrained sources: A-B (correct amplitude, ambiguous sign) or |A|-|B| (meaningful sign). For unconstrained: Norm(X-Y) = sqrt((Ax-Bx)^2+(Ay-By)^2+(Az-Bz)^2) sensitive to amplitude AND orientation; Norm(X)-Norm(Y) misses pure rotation effects. TF power differences: always positive, no sign ambiguity.",
+  "source_tutorial": 25,
+  "tutorial_slug": "difference",
+  "source_file": "docs/processed/tutorial-difference-concepts.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/Difference",
+  "citation": "Brainstorm Tutorial 25 — Difference (https://neuroimage.usc.edu/brainstorm/Tutorials/Difference)",
+  "difficulty": "advanced",
+  "tags": ["brainstorm", "eeg", "meg", "source-localization", "math", "statistics"],
+  "chunk_type": "warning",
+  "cross_references": ["tutorial-26-statistics"],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

@@ -1,0 +1,16 @@
+{
+  "chunk_id": "tutorial-pipelineeditor-companion-002",
+  "title": "Pipeline Editor Companion > Reproducibility and Batch Execution",
+  "content": "Saved pipelines encode operator order, parameters, and file selection as a serializable structure that can be reloaded and re-executed identically. HTML reports log every process call, parameter value, and file processed. For epilepsy cohort studies: the pipeline is the formal analytical method specification — not documentation separate from the code. bst_process() is the MATLAB API entry point for scripted pipeline execution.",
+  "source_tutorial": 9,
+  "tutorial_slug": "pipelineeditor",
+  "source_file": "docs/summaries/tutorial-09-pipelineeditor-companion.md",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/PipelineEditor",
+  "citation": "Brainstorm Tutorial 9 — Pipeline Editor (https://neuroimage.usc.edu/brainstorm/Tutorials/PipelineEditor)",
+  "difficulty": "beginner",
+  "tags": ["brainstorm", "pipeline", "scripting", "matlab"],
+  "chunk_type": "procedure",
+  "cross_references": ["tutorial-28-scripting"],
+  "medical_disclaimer": "",
+  "created_at": "2026-05-09T00:00:00Z"
+}

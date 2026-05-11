@@ -1,0 +1,586 @@
+{
+  "tutorial_number": 12,
+  "slug": "artifactsdetect",
+  "title": "Artifact detection",
+  "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/ArtifactsDetect",
+  "medical_disclaimer": "This content is for research and education only. No output constitutes medical advice.",
+  "extraction_quality": "full",
+  "prerequisites": [
+    "Tutorial 9: PipelineEditor",
+    "Tutorial 10: ArtifactsFilter",
+    "Tutorial 11: BadChannels",
+    "Tutorial 7: EventMarkers (manual event marking as fallback)"
+  ],
+  "steps": [
+    {
+      "step_number": 1,
+      "step_title": "Observation — visual identification of artifacts in recordings",
+      "ten_dimensions": {
+        "what": "Open run #01 in the MEG viewer, configure display to show 3-second pages in column layout, and visually identify blinks (EOG channels), heartbeats (ECG channel), and their propagation to MEG sensors.",
+        "why": "Visual inspection establishes ground truth for subsequent automated detection; confirms which physiological signals (ECG, EOG) are of sufficient quality to serve as reference channels for detection algorithms.",
+        "input_requirements": "Raw MEG recording (run #01) with ECG and EOG channels. Continuous recordings not yet epoched.",
+        "output_produced": "Visual confirmation of artifact morphology: blinks visible in VEOG at ~20.8s, heartbeat peaks in ECG at ~19.8s and their propagation into MEG sensors.",
+        "key_parameters": [
+          {
+            "name": "Page length",
+            "value": "3 seconds",
+            "range": "User-configurable",
+            "notes": "Short pages help visualize individual artifact events"
+          },
+          {
+            "name": "Display layout",
+            "value": "Columns",
+            "range": "Columns | Butterfly | Other",
+            "notes": "Column view shows each sensor individually"
+          },
+          {
+            "name": "Sensor group",
+            "value": "CTF LT",
+            "range": "Any sensor group",
+            "notes": "Left temporal sensors often show strongest blink and cardiac artifacts"
+          }
+        ],
+        "common_mistakes": "Not examining EOG and ECG channels separately from MEG channels before running detection; missing that ECG quality affects heartbeat detection accuracy.",
+        "clinical_relevance": "In epilepsy SEEG/EEG, cardiac and ocular artifacts must be distinguished from epileptic spikes; heartbeat artifacts are particularly confusable with sharp spike-wave complexes in some electrode montages.",
+        "mathematical_basis": "N/A — visual inspection step",
+        "limitations": "Visual inspection is subjective and cannot reliably identify all artifact occurrences in long recordings; automated detection is required for completeness.",
+        "related_concepts": ["EOG", "ECG", "Artifact morphology", "Event markers", "CTF sensor groups"]
+      },
+      "parameters": []
+    },
+    {
+      "step_number": 2,
+      "step_title": "Detect heartbeats",
+      "ten_dimensions": {
+        "what": "Run Artifacts > Detect heartbeats using the ECG channel as reference to automatically mark cardiac events across the entire recording.",
+        "why": "Cardiac artifacts produce large-amplitude field distributions in MEG/EEG; automatic detection of all heartbeat occurrences is required for subsequent SSP/ICA-based cleaning.",
+        "input_requirements": "Raw continuous MEG recording with a functioning ECG channel; run #01 selected.",
+        "output_produced": "A set of event markers named 'cardiac' added to the recording; 464 events detected for 360s (average 77 bpm).",
+        "key_parameters": [
+          {
+            "name": "Channel name",
+            "value": "ECG",
+            "range": "Any channel name with cardiac signal",
+            "notes": "Must be a clean ECG channel showing QRS complex"
+          },
+          {
+            "name": "Time window",
+            "value": "All file",
+            "range": "Any time range",
+            "notes": "Use full file for comprehensive detection"
+          },
+          {
+            "name": "Event name",
+            "value": "cardiac",
+            "range": "User-defined string",
+            "notes": "Name given to detected heartbeat events; used in subsequent SSP cleaning"
+          }
+        ],
+        "common_mistakes": "Using a noisy or saturated ECG channel leading to missed or false detections; not verifying detected count against expected heart rate (~60–80 bpm for 360s = 360–480 events).",
+        "clinical_relevance": "Cardiac artifact removal is critical in all MEG/EEG epilepsy studies; heartbeat artifacts can mimic spike morphology or mask genuine interictal discharges.",
+        "mathematical_basis": "QRS peak detection algorithm applied to the ECG channel signal; specific algorithm not documented in source [UNCERTAIN: peak detection method — likely R-peak detection using amplitude thresholding or template matching].",
+        "limitations": "Requires clean ECG channel; fails if ECG is saturated, noisy, or the electrode has poor contact. 'Remove simultaneous' step needed to avoid counting events that overlap with blinks.",
+        "related_concepts": ["ECG", "QRS complex", "SSP cleaning", "Cardiac artifact", "Event markers"]
+      },
+      "parameters": [
+        {
+          "name": "Channel name",
+          "value": "ECG",
+          "range": "Channel name string",
+          "notes": "Reference channel for heartbeat detection"
+        },
+        {
+          "name": "Time window",
+          "value": "All file",
+          "range": "[t_start, t_end]",
+          "notes": "Portion of recording to search"
+        },
+        {
+          "name": "Event name",
+          "value": "cardiac",
+          "range": "User string",
+          "notes": "Output event category name"
+        }
+      ]
+    },
+    {
+      "step_number": 3,
+      "step_title": "Detect eye blinks",
+      "ten_dimensions": {
+        "what": "Run Artifacts > Detect eye blinks using the VEOG channel as reference to automatically mark blink events across the entire recording.",
+        "why": "Eye blink artifacts generate large frontal field distributions in MEG/EEG; systematic detection is required for SSP/ICA-based ocular artifact removal.",
+        "input_requirements": "Raw continuous MEG recording with a functioning VEOG channel; run #01 selected.",
+        "output_produced": "Event markers named 'blink' added; 15 blink events detected in run #01.",
+        "key_parameters": [
+          {
+            "name": "Channel name",
+            "value": "VEOG",
+            "range": "Any vertical EOG channel name",
+            "notes": "Vertical EOG captures blink-related eye movement most reliably"
+          },
+          {
+            "name": "Time window",
+            "value": "All file",
+            "range": "Any time range",
+            "notes": "Use full file for comprehensive detection"
+          },
+          {
+            "name": "Event name",
+            "value": "blink",
+            "range": "User-defined string",
+            "notes": "Name for detected blink events"
+          }
+        ],
+        "common_mistakes": "Using HEOG instead of VEOG for blink detection (HEOG captures lateral saccades, not blinks). Not checking that VEOG signal quality is sufficient for detection.",
+        "clinical_relevance": "Ocular artifact removal is critical in scalp EEG epilepsy studies; unremoved blink artifacts can obscure frontal spike activity or produce false frontal 'spikes'.",
+        "mathematical_basis": "Threshold-based detection in frequency band 1.5–15 Hz (from custom event detection documentation); specific blink detection algorithm not separately documented [UNCERTAIN].",
+        "limitations": "Detection depends on VEOG quality; patients with frequent blinking may have detection failures if events are too close together.",
+        "related_concepts": ["EOG", "Blink artifact", "VEOG", "HEOG", "SSP cleaning"]
+      },
+      "parameters": [
+        {
+          "name": "Channel name",
+          "value": "VEOG",
+          "range": "Channel name string",
+          "notes": "Vertical electrooculogram channel"
+        },
+        {
+          "name": "Time window",
+          "value": "All file",
+          "range": "[t_start, t_end]",
+          "notes": "Portion of recording to search"
+        },
+        {
+          "name": "Event name",
+          "value": "blink",
+          "range": "User string",
+          "notes": "Output event category name"
+        }
+      ]
+    },
+    {
+      "step_number": 4,
+      "step_title": "Remove simultaneous blink and heartbeat events",
+      "ten_dimensions": {
+        "what": "Run Artifacts > Remove simultaneous to delete cardiac events that occur within 250 ms of a blink event.",
+        "why": "Cardiac and blink artifacts occurring simultaneously create ambiguous composite waveforms; including them in SSP computation contaminates the cardiac or blink spatial component estimates.",
+        "input_requirements": "Detected 'cardiac' and 'blink' event markers in the recording.",
+        "output_produced": "Reduced cardiac event count (465 to 456 in run #01); clean separation between cardiac-only and blink-only events.",
+        "key_parameters": [
+          {
+            "name": "Remove events named",
+            "value": "cardiac",
+            "range": "Any event category name",
+            "notes": "Events to be removed when too close to the reference event"
+          },
+          {
+            "name": "When too close to events",
+            "value": "blink",
+            "range": "Any event category name",
+            "notes": "Reference event type defining the exclusion zone"
+          },
+          {
+            "name": "Minimum delay",
+            "value": "250 ms",
+            "range": "Positive duration in ms",
+            "notes": "Cardiac events within 250ms of any blink are removed"
+          }
+        ],
+        "common_mistakes": "Skipping this step, leading to contaminated SSP spatial filters. Using too short a minimum delay, leaving composite events in the set.",
+        "clinical_relevance": "Indirect — clean separation of artifact types is prerequisite for accurate SSP component computation used in epilepsy MEG source analysis.",
+        "mathematical_basis": "N/A — event timestamp comparison step; removes events where |t_cardiac - t_blink| < 250ms.",
+        "limitations": "If blink and cardiac rates are both high, excessive removal may leave too few cardiac events for reliable SSP computation.",
+        "related_concepts": ["SSP cleaning", "Event markers", "Artifact separation", "Temporal proximity"]
+      },
+      "parameters": [
+        {
+          "name": "Remove events named",
+          "value": "cardiac",
+          "range": "Event category name",
+          "notes": "Target events to remove when overlapping"
+        },
+        {
+          "name": "When too close to",
+          "value": "blink",
+          "range": "Event category name",
+          "notes": "Reference proximity event"
+        },
+        {
+          "name": "Minimum delay",
+          "value": "250 ms",
+          "range": "Positive ms value",
+          "notes": "Exclusion window around each blink event"
+        }
+      ]
+    },
+    {
+      "step_number": 5,
+      "step_title": "Run #02: automated batch processing via pipeline script",
+      "ten_dimensions": {
+        "what": "Run the same three-step detection sequence (heartbeats, blinks, remove simultaneous) on run #02 by executing the process sequence from the pipeline editor.",
+        "why": "Applying identical detection parameters across all recording runs ensures methodological consistency; manual re-execution on each run without scripting introduces parameter drift.",
+        "input_requirements": "Run #02 raw recording selected in Process1; saved pipeline or manually re-configured processes.",
+        "output_produced": "Cardiac (472 events) and blink (19 events) markers added to run #02.",
+        "key_parameters": [],
+        "common_mistakes": "Not verifying event counts in run #02 against run #01 as a sanity check on detection consistency.",
+        "clinical_relevance": "Indirect — batch consistency across recording sessions is essential for multi-session epilepsy studies.",
+        "mathematical_basis": "N/A — pipeline execution step",
+        "limitations": "Event counts may differ legitimately between runs due to subject state changes (different heart rate, blink frequency).",
+        "related_concepts": ["Pipeline editor", "Batch processing", "Event markers"]
+      },
+      "parameters": []
+    },
+    {
+      "step_number": 6,
+      "step_title": "Artifacts classification by shape correlation",
+      "ten_dimensions": {
+        "what": "Run Events > Classify by shape to group detected events into subcategories based on waveform shape correlation above a threshold of 0.8.",
+        "why": "Not all detected events of the same type have identical morphology; classification separates genuine artifact events from atypical waveforms, improving SSP/ICA cleaning accuracy.",
+        "input_requirements": "Detected event markers (e.g., 'blink') in a recording.",
+        "output_produced": "Multiple event sub-categories (blink, blink2, blink3, etc.); categories with fewer than 5 events are automatically deleted.",
+        "key_parameters": [
+          {
+            "name": "Shape correlation threshold",
+            "value": "0.8",
+            "range": "0–1",
+            "notes": "Events with inter-event correlation > 0.8 grouped together"
+          },
+          {
+            "name": "Minimum events per category",
+            "value": "5",
+            "range": "Positive integer",
+            "notes": "Categories with fewer than 5 events are deleted"
+          }
+        ],
+        "common_mistakes": "Leaving too many small categories that get deleted, reducing the effective event count for SSP. Enabling classification when a single clean event type is expected.",
+        "clinical_relevance": "Indirect — morphological classification of artifact events improves the purity of SSP training data, which is critical when artifact morphology varies (e.g., in epilepsy patients with asymmetric eye movements).",
+        "mathematical_basis": "Pearson correlation or similar waveform similarity metric applied pairwise across detected event epochs; events clustered when similarity > 0.8 [UNCERTAIN: exact correlation metric not specified].",
+        "limitations": "May create excessive subcategories if artifact morphology is highly variable; disabling classification may be preferable in some cases.",
+        "related_concepts": ["Event classification", "Shape correlation", "SSP cleaning", "Waveform similarity"]
+      },
+      "parameters": [
+        {
+          "name": "Shape correlation threshold",
+          "value": "0.8",
+          "range": "0–1",
+          "notes": "Events grouped when pairwise correlation exceeds this value"
+        },
+        {
+          "name": "Minimum events per category",
+          "value": "5",
+          "range": "Positive integer",
+          "notes": "Small categories below this count are automatically deleted"
+        }
+      ]
+    },
+    {
+      "step_number": 7,
+      "step_title": "Custom event detection (generic threshold-based)",
+      "ten_dimensions": {
+        "what": "Use the generic threshold-based detection process to detect custom artifact events using user-defined frequency bands and amplitude thresholds.",
+        "why": "Not all artifacts (e.g., muscle bursts, electrode pops) have dedicated detection processes; the generic method enables detection of any transient event exceeding a defined threshold.",
+        "input_requirements": "Raw continuous recordings; knowledge of the artifact's expected frequency content and typical amplitude.",
+        "output_produced": "Custom event markers at detected artifact occurrences.",
+        "key_parameters": [
+          {
+            "name": "Frequency band (EOG-type)",
+            "value": "1.5–15 Hz",
+            "range": "User-defined Hz range",
+            "notes": "Band-pass filter applied before thresholding for EOG-like slow artifacts"
+          },
+          {
+            "name": "Frequency band (ECG-type)",
+            "value": "10–40 Hz",
+            "range": "User-defined Hz range",
+            "notes": "Band-pass filter applied before thresholding for cardiac-like faster artifacts"
+          },
+          {
+            "name": "Threshold (EOG)",
+            "value": "2 x standard deviation",
+            "range": "N x std or manual",
+            "notes": "Events detected when filtered signal exceeds 2 std above mean"
+          },
+          {
+            "name": "Threshold (ECG)",
+            "value": "4 x standard deviation",
+            "range": "N x std or manual",
+            "notes": "Higher threshold for less-frequent cardiac QRS peaks"
+          },
+          {
+            "name": "Minimum duration between events",
+            "value": "500 ms (ECG)",
+            "range": "Positive ms value",
+            "notes": "Prevents double-detection within one artifact event"
+          }
+        ],
+        "common_mistakes": "Using too low a threshold leading to excessive false detections; using too high a threshold missing real artifacts.",
+        "clinical_relevance": "Custom detection can be adapted for detecting epileptic spikes using appropriate frequency bands (0.5–70 Hz) and thresholds, though purpose-built spike detection tools are preferred.",
+        "mathematical_basis": "Band-pass filter the signal in the specified frequency range, then apply z-score thresholding: detect events where |x_filtered(t)| > threshold * std(x_filtered). Optional minimum inter-event interval enforced post-detection.",
+        "limitations": "Generic thresholding is sensitive to choice of frequency band and threshold; poor choices lead to high false positive or false negative rates. Does not distinguish artifact subtypes.",
+        "related_concepts": ["Threshold detection", "Band-pass filtering", "Standard deviation", "Artifact events"]
+      },
+      "parameters": [
+        {
+          "name": "Frequency band (EOG)",
+          "value": "1.5–15 Hz",
+          "range": "Hz range",
+          "notes": "For slow, large-amplitude artifacts"
+        },
+        {
+          "name": "Frequency band (ECG)",
+          "value": "10–40 Hz",
+          "range": "Hz range",
+          "notes": "For faster cardiac-type artifacts"
+        },
+        {
+          "name": "Threshold (EOG)",
+          "value": "2 x std",
+          "range": "N x std or manual",
+          "notes": "Lower threshold for more frequent events"
+        },
+        {
+          "name": "Threshold (ECG)",
+          "value": "4 x std",
+          "range": "N x std or manual",
+          "notes": "Higher threshold for less frequent events"
+        },
+        {
+          "name": "Minimum inter-event duration (ECG)",
+          "value": "500 ms",
+          "range": "Positive ms",
+          "notes": "Prevents double-detection"
+        }
+      ]
+    },
+    {
+      "step_number": 8,
+      "step_title": "Troubleshooting failed detection",
+      "ten_dimensions": {
+        "what": "Adjust detection parameters when automated detection produces zero detections or an excessive number of events.",
+        "why": "Detection failures prevent subsequent SSP/ICA cleaning from working; parameter adjustment restores the detection pipeline.",
+        "input_requirements": "Failed detection output (0 events or excessive events) for a given run.",
+        "output_produced": "Revised detection run with acceptable event count.",
+        "key_parameters": [],
+        "common_mistakes": "Not adjusting threshold or frequency band before re-running; not considering manual marking as fallback.",
+        "clinical_relevance": "Indirect — robust artifact detection is prerequisite for artifact cleaning in epilepsy pipelines.",
+        "mathematical_basis": "N/A — parameter adjustment step",
+        "limitations": "Some recordings may have insufficient ECG/EOG signal quality to support automated detection; manual marking is the only alternative.",
+        "related_concepts": ["Threshold adjustment", "Manual event marking", "EventMarkers tutorial"]
+      },
+      "parameters": []
+    },
+    {
+      "step_number": 9,
+      "step_title": "Other detection processes",
+      "ten_dimensions": {
+        "what": "Use specialized detection processes for analog triggers, peak-based custom events, threshold-crossing extended events, bad channel detection, and movement detection.",
+        "why": "Different artifact types require different detection strategies; a comprehensive toolkit handles the full range of recording artifacts.",
+        "input_requirements": "Raw continuous recordings; appropriate reference channels depending on artifact type.",
+        "output_produced": "Event markers or bad channel/segment flags depending on process.",
+        "key_parameters": [
+          {
+            "name": "Peak-to-peak threshold (bad channel detection)",
+            "value": "Auto: N x median absolute deviation",
+            "range": "Auto or manual",
+            "notes": "Not always a reliable quality marker per source; use with caution"
+          }
+        ],
+        "common_mistakes": "Over-relying on peak-to-peak bad channel detection without cross-checking with PSD-based quality assessment.",
+        "clinical_relevance": "Amplitude and gradient threshold detection is applicable for detecting epileptic spikes in SEEG; however the source cautions about false positives from high-amplitude artifacts.",
+        "mathematical_basis": "Peak-to-peak: max(x) - min(x) within a window. Gradient: max|dx/dt|. Threshold as N * MAD (median absolute deviation) for robust noise estimation.",
+        "limitations": "Amplitude thresholding is non-specific; high-amplitude brain signals (e.g., epileptic spikes) can trigger artifact flags if thresholds are not carefully calibrated.",
+        "related_concepts": ["Analog trigger detection", "Peak detection", "Threshold events", "Bad segments", "Movement detection"]
+      },
+      "parameters": []
+    }
+  ],
+  "concepts": [
+    {
+      "term": "Electrooculogram (EOG)",
+      "definition": "Electrical signal recording eye movement and blink activity, captured by electrodes placed near the eyes; VEOG records vertical movements (blinks), HEOG records horizontal movements (saccades).",
+      "category": "signal"
+    },
+    {
+      "term": "Electrocardiogram (ECG)",
+      "definition": "Electrical signal recording cardiac muscle activity showing P, QRS, and T wave complexes; used as reference channel for heartbeat artifact detection.",
+      "category": "signal"
+    },
+    {
+      "term": "QRS complex",
+      "definition": "The prominent peak in the ECG waveform corresponding to ventricular depolarization; used as the timing marker for heartbeat events.",
+      "category": "signal"
+    },
+    {
+      "term": "Cardiac artifact",
+      "definition": "Contamination of MEG/EEG recordings by the electromagnetic field generated by cardiac muscle contractions, appearing as a regular pulsatile waveform in all sensors.",
+      "category": "signal"
+    },
+    {
+      "term": "Blink artifact",
+      "definition": "Large-amplitude deflection in frontal MEG/EEG sensors caused by the electrical potential change associated with eyelid closure and corneoretinal potential movement.",
+      "category": "signal"
+    },
+    {
+      "term": "Artifact event marker",
+      "definition": "A timestamp annotation in a Brainstorm recording labeling the occurrence of a specific artifact type; used as training data for SSP/ICA cleaning.",
+      "category": "software"
+    },
+    {
+      "term": "Shape correlation classification",
+      "definition": "Grouping detected artifact events into subcategories based on waveform similarity (correlation > 0.8); removes atypical events from SSP training sets.",
+      "category": "algorithm"
+    },
+    {
+      "term": "Threshold-based detection",
+      "definition": "Artifact detection algorithm that flags time points where the band-pass filtered signal amplitude exceeds N standard deviations above the baseline.",
+      "category": "algorithm"
+    },
+    {
+      "term": "Remove simultaneous events",
+      "definition": "A process that deletes artifact event markers of one type when they occur within a specified time window of another event type, preventing composite artifact contamination of SSP training data.",
+      "category": "algorithm"
+    },
+    {
+      "term": "Median absolute deviation (MAD)",
+      "definition": "A robust statistical measure of signal variability used as threshold basis for bad channel and artifact detection; more resistant to outliers than standard deviation.",
+      "category": "statistics"
+    },
+    {
+      "term": "Peak-to-peak amplitude",
+      "definition": "The difference between the maximum and minimum signal value within a time window; used as a simple artifact detection metric.",
+      "category": "signal"
+    },
+    {
+      "term": "Gradient threshold",
+      "definition": "Maximum rate of signal change (|dx/dt|) used to detect abrupt signal transitions such as electrode pops or muscle artifacts.",
+      "category": "signal"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "Heartbeat detection channel",
+      "value": "ECG",
+      "range": "Channel name",
+      "notes": "Run #01: 464 events detected (77 bpm average)"
+    },
+    {
+      "name": "Blink detection channel",
+      "value": "VEOG",
+      "range": "Channel name",
+      "notes": "Run #01: 15 events detected"
+    },
+    {
+      "name": "Simultaneous event minimum delay",
+      "value": "250 ms",
+      "range": "Positive ms",
+      "notes": "Cardiac events within 250ms of blinks are removed"
+    },
+    {
+      "name": "Shape correlation threshold",
+      "value": "0.8",
+      "range": "0–1",
+      "notes": "Events grouped when pairwise correlation > 0.8"
+    },
+    {
+      "name": "Minimum events per category",
+      "value": "5",
+      "range": "Positive integer",
+      "notes": "Categories below this count are auto-deleted"
+    },
+    {
+      "name": "EOG detection frequency band",
+      "value": "1.5–15 Hz",
+      "range": "Hz range",
+      "notes": "Custom detection for slow blink-like artifacts"
+    },
+    {
+      "name": "ECG detection frequency band",
+      "value": "10–40 Hz",
+      "range": "Hz range",
+      "notes": "Custom detection for cardiac-like artifacts"
+    },
+    {
+      "name": "EOG threshold",
+      "value": "2 x std",
+      "range": "N x std or manual",
+      "notes": ""
+    },
+    {
+      "name": "ECG threshold",
+      "value": "4 x std",
+      "range": "N x std or manual",
+      "notes": ""
+    },
+    {
+      "name": "Minimum inter-event duration (ECG custom)",
+      "value": "500 ms",
+      "range": "Positive ms",
+      "notes": "Prevents double-detection"
+    }
+  ],
+  "file_formats": [".bst", ".mat"],
+  "menu_paths": [
+    "Artifacts > Detect heartbeats",
+    "Artifacts > Detect eye blinks",
+    "Artifacts > Remove simultaneous",
+    "Artifacts > Detect bad channels: Peak-to-peak",
+    "Artifacts > Detect bad: amplitude and gradient thresholds",
+    "Events > Classify by shape",
+    "Events > Detect analog trigger",
+    "Events > Detect custom events",
+    "Events > Detect events above threshold",
+    "Events > Convert to simple event",
+    "Events > Detect other artifacts",
+    "Events > Detect movement",
+    "Synchronize > Transfer events"
+  ],
+  "clinical_connections": [
+    "Cardiac artifact removal is critical in MEG/EEG epilepsy studies; heartbeat artifacts can mimic interictal spike morphology.",
+    "Blink artifact removal is essential in scalp EEG epilepsy studies to avoid false frontal 'spike' detections.",
+    "Custom threshold-based detection can be adapted for automated interictal spike detection with appropriate frequency bands (0.5–70 Hz), though purpose-built tools are preferred.",
+    "Peak-to-peak and gradient thresholding must be carefully calibrated in epilepsy recordings to avoid flagging genuine epileptic spikes as artifacts."
+  ],
+  "mathematical_concepts": [
+    {
+      "concept": "Threshold detection (z-score based)",
+      "formula": "detect if |x_filtered(t)| > threshold * std(x_filtered)",
+      "description": "Band-pass filtered signal compared to N standard deviations threshold; events marked where threshold is exceeded"
+    },
+    {
+      "concept": "Peak-to-peak amplitude",
+      "formula": "PtP(t) = max(x[t:t+w]) - min(x[t:t+w])",
+      "description": "Difference between max and min signal value within a sliding window w"
+    },
+    {
+      "concept": "Gradient (signal rate of change)",
+      "formula": "G(t) = |x(t+1) - x(t)| / dt",
+      "description": "Instantaneous rate of signal change; large values indicate abrupt transitions"
+    },
+    {
+      "concept": "Median absolute deviation (MAD)",
+      "formula": "MAD = median(|x_i - median(x)|)",
+      "description": "Robust scale estimator used as basis for auto-threshold computation"
+    }
+  ],
+  "concept_connections": [
+    {"from": "Artifact detection", "to": "SSP cleaning", "relationship": "prerequisite"},
+    {"from": "Heartbeat detection", "to": "ECG channel", "relationship": "prerequisite"},
+    {"from": "Blink detection", "to": "VEOG channel", "relationship": "prerequisite"},
+    {"from": "Remove simultaneous", "to": "Heartbeat detection", "relationship": "enables"},
+    {"from": "Shape classification", "to": "SSP training data purity", "relationship": "enables"},
+    {"from": "Custom threshold detection", "to": "Band-pass filter", "relationship": "prerequisite"},
+    {"from": "Peak-to-peak detection", "to": "Bad channel detection", "relationship": "is_a_type_of"},
+    {"from": "Artifact events", "to": "Bad segments", "relationship": "enables"}
+  ],
+  "uncertainty_flags": [
+    "[UNCERTAIN: exact QRS peak detection algorithm used by Detect heartbeats process not specified in source]",
+    "[UNCERTAIN: exact waveform similarity metric (correlation type) used in Classify by shape not specified]",
+    "[UNCERTAIN: whether blink detection uses same generic threshold algorithm as custom events or a dedicated algorithm]"
+  ],
+  "content_gaps": [
+    "Detect subject movements tutorial content not covered here (separate tutorial).",
+    "Eye tracker synchronization tutorial content not covered here (separate tutorial).",
+    "Exact R-peak detection algorithm not documented in source."
+  ],
+  "extracted_at": "2026-05-04T00:00:00Z"
+}
