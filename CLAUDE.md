@@ -1,4 +1,4 @@
-# Brainstorm Neuroimaging Expert Agent Workspace
+﻿# Brainstorm Neuroimaging Expert Agent Workspace
 
 ## Mission
 
@@ -82,9 +82,9 @@ tutorial-crawler ──► concept-extractor ──► eeg-seeg-expert ──┐
 | 3b | mri-dti-expert | docs/processed/ | docs/processed/*-mri-enriched.md |
 | 3c | connectivity-expert | docs/processed/ | docs/processed/*-connectivity-enriched.md |
 | 3d | epilepsy-clinician | docs/processed/ | docs/processed/*-clinical-enriched.md |
-| 4a | tutorial-writer | docs/processed/ (all) | docs/labs/reduced-tutorial/ |
+| 4a | tutorial-writer | docs/processed/ (all) | docs/labs/learning-companion/ |
 | 4b | companion-writer | docs/processed/ (all) | docs/summaries/ + docs/glossary/ |
-| 5 | lab-designer | docs/labs/reduced-tutorial/ | docs/labs/exercises/ |
+| 5 | lab-designer | docs/labs/learning-companion/ | docs/labs/exercises/ |
 | 6 | knowledge-base-builder | docs/processed/ + docs/summaries/ + docs/labs/ | docs/chatbot_knowledge/ |
 | 7 | discord-bot-architect | docs/chatbot_knowledge/index.md | docs/discord_bot/ |
 | QC | quality-controller | any output file | quality report (console) |
@@ -107,7 +107,7 @@ Run with `/project:command-name`:
 |---|---|
 | `ingest-tutorial` | Fetch all 28 tutorials → docs/raw/ + docs/processed/ |
 | `crawl-links` | Deep-fetch all linked pages from a tutorial |
-| `generate-reduced-tutorial` | Create simplified beginner-friendly guides |
+| `generate-learning-companion` | Create simplified beginner-friendly guides |
 | `generate-technical-companion` | Create deep technical companion guide + glossary |
 | `generate-lab-notebook` | Create practical lab exercises |
 | `build-chatbot-kb` | Build Discord chatbot knowledge base chunks |

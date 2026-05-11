@@ -1,4 +1,4 @@
-# Lab Notebook: Tutorial 20 — Head Modeling (Forward Model / Leadfield Matrix)
+﻿# Lab Notebook: Tutorial 20 — Head Modeling (Forward Model / Leadfield Matrix)
 
 > **Estimated time:** 75–100 minutes
 > **Difficulty:** Intermediate
@@ -168,7 +168,7 @@ _Your answer:_
 
 **Expected observation:** The volume head model's `GridLoc` matrix has more rows than the cortex surface model (because dipoles fill the entire brain volume, not just the cortex surface). The `HeadModelType` field reads `volume` for the new file and `surface` for the original. The `Gain` matrix second dimension is correspondingly larger for the volume model (3 × number of volume grid points). The `GridOrient` field is empty for the volume model — volume dipoles have no surface normal to constrain their orientation.
 
-**Explanation hint:** If the relationship between source space type and GridLoc size was unclear, re-read the "Understand Signal Origins and Source Model Choices" section in `docs/labs/reduced-tutorial/tutorial-20-headmodel-guide.md` and the definition of `volume source space` in the key terms table.
+**Explanation hint:** If the relationship between source space type and GridLoc size was unclear, re-read the "Understand Signal Origins and Source Model Choices" section in `docs/labs/learning-companion/tutorial-20-headmodel-guide.md` and the definition of `volume source space` in the key terms table.
 
 ---
 
@@ -229,7 +229,7 @@ Rate your confidence (1 = not at all confident, 5 = completely confident):
 - [ ] I know what to look for in the Check Spheres figure and what a problematic result looks like: ___/5
 
 **If any rating is below 3, review:**
-- The simplified guide: `docs/labs/reduced-tutorial/tutorial-20-headmodel-guide.md`
+- The learning companion guide: `docs/labs/learning-companion/tutorial-20-headmodel-guide.md`
 - The technical companion: `docs/summaries/tutorial-20-headmodel-companion.md` [CONTENT GAP: companion file may not yet exist — if absent, re-read the Key Terms table and Step-by-Step sections of the guide]
 - Specifically the sections: "Why This Matters" (for the gain matrix rationale), "Step 4: Compute the Head Model for Run#01" (for method choice), and "Step 5: Verify the Head Model — Check Spheres" (for quality verification)
 

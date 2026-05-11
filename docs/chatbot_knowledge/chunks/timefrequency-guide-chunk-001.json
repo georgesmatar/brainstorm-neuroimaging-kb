@@ -1,10 +1,10 @@
-{
+﻿{
   "chunk_id": "timefrequency-guide-chunk-001",
   "title": "Time-Frequency Guide > Morlet Wavelets and Hilbert Transform",
   "content": "Tutorial 24 guide: Process > Time-frequency > Morlet wavelets. Set frequency spacing: logarithmic for broadband, linear for narrow band. Set FWHM_tc (larger = better frequency resolution, worse time resolution). Store Power for standard analysis; store None (complex) for downstream PLV/coherence. Edge effect zone: FWHM_tc * fc / f / 2 seconds from each epoch boundary — plan analysis window inside valid zone. Hilbert transform: bandpass filter first, then Process > Time-frequency > Hilbert. Hilbert preferred for HFO analysis (80-250Hz ripples, 250-500Hz fast ripples) — requires >= 500Hz sampling.",
   "source_tutorial": 24,
   "tutorial_slug": "timefrequency",
-  "source_file": "docs/labs/reduced-tutorial/tutorial-24-timefrequency-guide.md",
+  "source_file": "docs/labs/learning-companion/tutorial-24-timefrequency-guide.md",
   "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/TimeFrequency",
   "citation": "Brainstorm Tutorial 24 — Time-Frequency (https://neuroimage.usc.edu/brainstorm/Tutorials/TimeFrequency)",
   "difficulty": "advanced",

@@ -1,10 +1,10 @@
-{
+﻿{
   "chunk_id": "timefrequency-guide-chunk-002",
   "title": "Time-Frequency Guide > Single-Trial TF and Normalization",
   "content": "To preserve induced (non-phase-locked) activity: compute TF per trial, then average power maps — NOT TF on the trial-average. Correct: mean_trials(|TF_trial|^2). Wrong: |mean_trials(TF_trial)|^2. Ictal gamma and HFOs are largely non-phase-locked. Normalization: ERS/ERD = (P_active - P_baseline)/P_baseline * 100 (positive=ERS, negative=ERD). Z-score: (P - mean_baseline)/std_baseline for group statistics. Spectrum normalization flattens 1/f but loses temporal reference. Baseline must fall entirely inside edge-free zone. Research and education only. Not medical advice.",
   "source_tutorial": 24,
   "tutorial_slug": "timefrequency",
-  "source_file": "docs/labs/reduced-tutorial/tutorial-24-timefrequency-guide.md",
+  "source_file": "docs/labs/learning-companion/tutorial-24-timefrequency-guide.md",
   "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/TimeFrequency",
   "citation": "Brainstorm Tutorial 24 — Time-Frequency (https://neuroimage.usc.edu/brainstorm/Tutorials/TimeFrequency)",
   "difficulty": "advanced",

@@ -1,4 +1,4 @@
-# Lab Notebook: Tutorial 21 — Noise and Data Covariance Matrices
+﻿# Lab Notebook: Tutorial 21 — Noise and Data Covariance Matrices
 
 > **Estimated time:** 45-60 minutes
 > **Difficulty:** Intermediate
@@ -111,7 +111,7 @@ _Your answer:_
 
 **Expected observation:** For a single continuous quiet baseline window (as in the MEG sample dataset), the two correction modes produce nearly identical results because there is only one segment mean to subtract. A visible difference between the two matrices indicates that the noise segment contained multiple discontinuous pieces with different DC offsets — which is the normal situation for epilepsy recordings where baseline segments are extracted by excluding IED-contaminated intervals. The `Block by block` matrix will generally show lower diagonal values for channels with slow drift (because the within-block mean is more local and better captures the actual baseline).
 
-**Explanation hint:** If the effect was not what you expected, re-read the "Step 2: Compute the Noise Covariance from Recordings" section in `docs/labs/reduced-tutorial/tutorial-21-noisecovariance-guide.md`, specifically the explanation of how DC offset interacts with the covariance estimator F * F' / Nsamples.
+**Explanation hint:** If the effect was not what you expected, re-read the "Step 2: Compute the Noise Covariance from Recordings" section in `docs/labs/learning-companion/tutorial-21-noisecovariance-guide.md`, specifically the explanation of how DC offset interacts with the covariance estimator F * F' / Nsamples.
 
 **Troubleshooting:**
 | Problem | Likely cause | Solution |
@@ -172,7 +172,7 @@ Rate your confidence (1 = not at all, 5 = completely confident):
 - [ ] I know what can go wrong and how to detect it: ___/5
 
 **If any rating is below 3, review:**
-- The simplified guide: `docs/labs/reduced-tutorial/tutorial-21-noisecovariance-guide.md`
+- The learning companion guide: `docs/labs/learning-companion/tutorial-21-noisecovariance-guide.md`
 - The technical companion: `docs/summaries/tutorial-21-noisecovariance-companion.md`
 - Specifically the section: "Why This Matters" (for ratings below 3 on conceptual understanding) or "Epilepsy-Specific Pitfall Summary" (for ratings below 3 on detecting failures)
 

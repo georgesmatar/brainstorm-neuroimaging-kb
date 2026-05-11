@@ -1,4 +1,4 @@
-# Lab Notebook: Tutorial 15 — Import Epochs
+﻿# Lab Notebook: Tutorial 15 — Import Epochs
 
 > **Estimated time:** 60–80 minutes
 > **Difficulty:** Beginner / Intermediate
@@ -235,7 +235,7 @@ _Your answer:_
 
 **Explanation hint:** If the calculations produced unexpected results, re-read the "Epoch
 Length Considerations" section in
-`docs/labs/reduced-tutorial/tutorial-15-epoching-guide.md` and the Morlet wavelet edge
+`docs/labs/learning-companion/tutorial-15-epoching-guide.md` and the Morlet wavelet edge
 effect table.
 
 **Troubleshooting:**
@@ -400,7 +400,7 @@ Rate your confidence (1 = not at all confident, 5 = completely confident):
 - [ ] I know what can go wrong during import and how to detect it from file history: ___/5
 
 **If any rating is below 3, review:**
-- The simplified guide: `docs/labs/reduced-tutorial/tutorial-15-epoching-guide.md`
+- The learning companion guide: `docs/labs/learning-companion/tutorial-15-epoching-guide.md`
 - Specifically the sections: "Step 1 — Import Epochs" (for SSP and DC offset), "Step 4 —
   Epoch Length Considerations" (for frequency constraints), and "Step 5 — File Structure
   on Hard Drive" (for the bad trial architecture).

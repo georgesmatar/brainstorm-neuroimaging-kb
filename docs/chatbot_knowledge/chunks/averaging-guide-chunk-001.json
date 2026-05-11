@@ -1,10 +1,10 @@
-{
+﻿{
   "chunk_id": "averaging-guide-chunk-001",
   "title": "Averaging Guide > Computing ERP Averages",
   "content": "Tutorial 16 guide: Process1 > Average > Average files, grouping: By trial group (folder). Apply 40 Hz low-pass filter (Filter tab) for visual inspection. Toggle GFP: Extra > Show GFP. Display standard and deviant averages simultaneously with matched amplitude scale ([=]). Identify components: N100 ~95 ms, MMN ~230 ms (deviant only), P300 ~300 ms (deviant only). For cross-session averaging: use weighted average (Leff-weighted). For group studies: balance trial counts first with Files > Select uniform number of trials.",
   "source_tutorial": 16,
   "tutorial_slug": "averaging",
-  "source_file": "docs/labs/reduced-tutorial/tutorial-16-averaging-guide.md",
+  "source_file": "docs/labs/learning-companion/tutorial-16-averaging-guide.md",
   "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/Averaging",
   "citation": "Brainstorm Tutorial 16 — Averaging (https://neuroimage.usc.edu/brainstorm/Tutorials/Averaging)",
   "difficulty": "intermediate",

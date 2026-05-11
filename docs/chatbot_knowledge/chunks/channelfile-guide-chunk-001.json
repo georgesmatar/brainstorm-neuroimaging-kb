@@ -1,10 +1,10 @@
-{
+﻿{
   "chunk_id": "channelfile-guide-chunk-001",
   "title": "Channel File Guide > MEG-MRI Coregistration Workflow",
   "content": "Tutorial 4 guide: Link raw files (right-click subject > Review raw file, select CTF format, say YES to refine registration). Verify sensor positions (right-click channel file > Display > CTF Helmet) — helmet must not intersect head surface. Refine registration with ICP (right-click channel file > MRI Registration > Refine using head points). Color head points by distance (Ctrl+H). Edit channel types for SEEG electrode groups via right-click > Edit channel file.",
   "source_tutorial": 4,
   "tutorial_slug": "channelfile",
-  "source_file": "docs/labs/reduced-tutorial/tutorial-04-channelfile-guide.md",
+  "source_file": "docs/labs/learning-companion/tutorial-04-channelfile-guide.md",
   "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/ChannelFile",
   "citation": "Brainstorm Tutorial 4 — Channel File (https://neuroimage.usc.edu/brainstorm/Tutorials/ChannelFile)",
   "difficulty": "beginner",

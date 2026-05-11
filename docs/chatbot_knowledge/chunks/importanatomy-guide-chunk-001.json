@@ -1,10 +1,10 @@
-{
+﻿{
   "chunk_id": "importanatomy-guide-chunk-001",
   "title": "Import Anatomy Guide > FreeSurfer Import and Fiducials",
   "content": "Tutorial 2 guide: Import FreeSurfer folder (right-click subject > Import anatomy folder, set 15000 vertices). Then mark NAS/LPA/RPA fiducials in MRI Viewer to define Subject Coordinate System. Finally compute MNI normalization (right-click MRI > MNI normalization, method: maff8). Fiducial errors of 5mm cause ~1cm source localization error. MNI coordinates enable comparison with published epilepsy literature.",
   "source_tutorial": 2,
   "tutorial_slug": "importanatomy",
-  "source_file": "docs/labs/reduced-tutorial/tutorial-02-importanatomy-guide.md",
+  "source_file": "docs/labs/learning-companion/tutorial-02-importanatomy-guide.md",
   "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/ImportAnatomy",
   "citation": "Brainstorm Tutorial 2 — Import Anatomy (https://neuroimage.usc.edu/brainstorm/Tutorials/ImportAnatomy)",
   "difficulty": "beginner",

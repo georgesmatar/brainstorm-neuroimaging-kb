@@ -1,10 +1,10 @@
-{
+﻿{
   "chunk_id": "scouts-guide-chunk-002",
   "title": "Scouts Guide > Scouts for Epilepsy Network Analysis",
   "content": "Scouts are the operational definition of epileptic network nodes. For mesial temporal epilepsy, place scouts at hippocampus, parahippocampal cortex, insula, orbitofrontal cortex. Sign-flip is critical for bottom-of-sulcus dysplasia: cortical dysplasia involves sulcal fundus cortex where opposing walls cancel signals without correction. Use Desikan-Killiany/Destrieux atlases for reproducible group studies. PCA scout function preferred for connectivity (phase-based measures: Mean after sign flip or PCA; never Power/RMS for PLV/coherence). Do NOT define scouts by inspecting uncorrected statistical maps (circular inference). Research and education only. Not medical advice.",
   "source_tutorial": 23,
   "tutorial_slug": "scouts",
-  "source_file": "docs/labs/reduced-tutorial/tutorial-23-scouts-guide.md",
+  "source_file": "docs/labs/learning-companion/tutorial-23-scouts-guide.md",
   "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/Scouts",
   "citation": "Brainstorm Tutorial 23 — Scouts (https://neuroimage.usc.edu/brainstorm/Tutorials/Scouts)",
   "difficulty": "advanced",

@@ -1,4 +1,4 @@
-# Lab Notebook: Tutorial 24 — Time-Frequency Analysis
+﻿# Lab Notebook: Tutorial 24 — Time-Frequency Analysis
 
 > **Estimated time:** 90–120 minutes
 > **Difficulty:** Intermediate
@@ -267,7 +267,7 @@ Rate your confidence (1 = not at all confident, 5 = completely confident):
 - [ ] I know what can go wrong and how to detect it: ___/5
 
 **If any rating is below 3, review:**
-- The simplified guide: `docs/labs/reduced-tutorial/tutorial-24-timefrequency-guide.md`
+- The learning companion guide: `docs/labs/learning-companion/tutorial-24-timefrequency-guide.md`
 - The technical companion: `docs/summaries/tutorial-24-timefrequency-companion.md`
 - Specifically the sections: "Why This Matters" (for motivation), "Step 2: Understand and Manage Edge Effects" (for the edge zone calculation), and "Step 5: Process Single Trials to Preserve Induced Activity" (for the induced vs. evoked distinction)
 

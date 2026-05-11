@@ -1,4 +1,4 @@
-# Lab Notebook: Tutorial 8 — Stimulation Delays
+﻿# Lab Notebook: Tutorial 8 — Stimulation Delays
 
 > **Estimated time:** 60-75 minutes
 > **Difficulty:** Intermediate
@@ -186,7 +186,7 @@ _Your answer:_
 - `test_thresh1` will have **more than 200** events. With a threshold of only 1 standard deviation, small noise peaks within the silent intervals — and potentially additional threshold crossings within each tone waveform — are detected as separate trigger events.
 - `test_thresh10` will have **fewer than 200** events, possibly substantially fewer. With a threshold of 10 standard deviations, only the largest amplitude oscillation peaks in the highest-amplitude trials cross the threshold; lower-amplitude trials (where the tone was slightly quieter or more distant) are missed entirely.
 
-**Explanation hint:** If the effect was not what you expected, re-read Steps 3 and 4 in `docs/labs/reduced-tutorial/tutorial-08-stimdelays-guide.md`, specifically the sections on amplitude threshold and why per-trial variability in audio level matters.
+**Explanation hint:** If the effect was not what you expected, re-read Steps 3 and 4 in `docs/labs/learning-companion/tutorial-08-stimdelays-guide.md`, specifically the sections on amplitude threshold and why per-trial variability in audio level matters.
 
 ---
 
@@ -233,7 +233,7 @@ Rate your confidence (1 = not at all, 5 = completely confident):
 - [ ] I know what can go wrong and how to detect it: ___/5
 
 **If any rating is below 3, review:**
-- The simplified guide: `docs/labs/reduced-tutorial/tutorial-08-stimdelays-guide.md`
+- The learning companion guide: `docs/labs/learning-companion/tutorial-08-stimdelays-guide.md`
 - The technical companion: `docs/summaries/tutorial-08-stimdelays-companion.md`
 - Specifically the section: **"Why This Matters"** (for ratings below 3 on items 1, 2, or 4) or **Step 3: Detect Analog Triggers** (for ratings below 3 on items 3 or 5)
 

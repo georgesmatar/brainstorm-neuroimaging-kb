@@ -1,10 +1,10 @@
-{
+﻿{
   "chunk_id": "statistics-guide-chunk-001",
   "title": "Statistics Guide > Choosing and Running Statistical Tests",
   "content": "Tutorial 26 guide: Check normality first — Shapiro-Wilk test on individual trial values (not condition average). Power values and rectified source maps are chi-squared distributed — use permutation test, NOT parametric t-test. Parametric t-test: Process > Statistics > Independent two-sample t-test, two-tailed, alpha=0.05 on individual trial files. Apply FDR correction (recommended over Bonferroni for correlated EEG data): FDR rejects p(i) <= (i/m)*alpha. Permutation test: Monte Carlo sampling, minimum 1000 permutations, build null distribution from shuffled labels. Cluster-based (FieldTrip): groups neighboring significant points into spatiotemporal clusters.",
   "source_tutorial": 26,
   "tutorial_slug": "statistics",
-  "source_file": "docs/labs/reduced-tutorial/tutorial-26-statistics-guide.md",
+  "source_file": "docs/labs/learning-companion/tutorial-26-statistics-guide.md",
   "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/Statistics",
   "citation": "Brainstorm Tutorial 26 — Statistics (https://neuroimage.usc.edu/brainstorm/Tutorials/Statistics)",
   "difficulty": "advanced",

@@ -1,10 +1,10 @@
-{
+﻿{
   "chunk_id": "epoching-guide-chunk-001",
   "title": "Epoching Guide > Importing and Reviewing Epochs",
   "content": "Tutorial 15 guide: Right-click Run > Import in database. Set time [-100, +500] ms, check Apply SSP and Remove DC Offset with baseline [-100, -1.7] ms. Bad-segment trials appear as red dots. Review individual trials: display in butterfly mode, use F3 to navigate, Ctrl+B to reject. Display all trials as raster plot: right-click group > Display as image > MEG. Bad trial status stored in brainstormstudy.mat at folder level, not in individual files.",
   "source_tutorial": 15,
   "tutorial_slug": "epoching",
-  "source_file": "docs/labs/reduced-tutorial/tutorial-15-epoching-guide.md",
+  "source_file": "docs/labs/learning-companion/tutorial-15-epoching-guide.md",
   "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/Epoching",
   "citation": "Brainstorm Tutorial 15 — Epoching (https://neuroimage.usc.edu/brainstorm/Tutorials/Epoching)",
   "difficulty": "intermediate",

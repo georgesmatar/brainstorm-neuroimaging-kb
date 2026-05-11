@@ -1,4 +1,4 @@
-# Lab Notebook: Tutorial 26 — Statistics
+﻿# Lab Notebook: Tutorial 26 — Statistics
 
 > **Estimated time:** 120–150 minutes
 > **Difficulty:** Intermediate
@@ -187,7 +187,7 @@ _Your answer:_
 
 **Expected observation:** With no correction, the significance map is dense and largely uninterpretable — too many significant points to identify a meaningful effect. FDR correction reduces this to a focused set of regions that align with the known auditory response. Bonferroni correction eliminates most or all of these regions, demonstrating that Bonferroni's assumption of independent tests (which is false for correlated EEG channels and consecutive time points) causes severe overcorrection. For permutation count: at 100 permutations, different runs of the same test may produce visibly different significance maps due to Monte Carlo sampling variability. At 1,000 permutations, results stabilize. The cost is linear computation time.
 
-**Explanation hint:** If the Bonferroni vs. FDR distinction is not clear after this exercise, re-read the "Multiple Comparisons Correction" section in `docs/labs/reduced-tutorial/tutorial-26-statistics-guide.md`, specifically the formula for the Benjamini-Hochberg procedure and the explanation of why neighboring EEG channels are correlated.
+**Explanation hint:** If the Bonferroni vs. FDR distinction is not clear after this exercise, re-read the "Multiple Comparisons Correction" section in `docs/labs/learning-companion/tutorial-26-statistics-guide.md`, specifically the formula for the Benjamini-Hochberg procedure and the explanation of why neighboring EEG channels are correlated.
 
 ---
 
@@ -255,7 +255,7 @@ Rate your confidence (1 = not at all confident, 5 = completely confident):
 
 **If any rating is below 3, review:**
 
-- The simplified guide: `docs/labs/reduced-tutorial/tutorial-26-statistics-guide.md`
+- The learning companion guide: `docs/labs/learning-companion/tutorial-26-statistics-guide.md`
 - The technical companion: `docs/summaries/tutorial-26-statistics-companion.md` [CONTENT GAP: companion may not yet exist — check docs/summaries/]
 - Specifically the sections: "Assess Data Distribution" (for normality and test selection), "Multiple Comparisons Correction" (for Bonferroni vs. FDR), and "Source-Level Statistics" (for the rectified vs. non-rectified decision rule)
 

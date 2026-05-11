@@ -1,4 +1,4 @@
-# Lab Notebook: Tutorial 16 — Average Response
+﻿# Lab Notebook: Tutorial 16 — Average Response
 
 > **Estimated time:** 75–100 minutes
 > **Difficulty:** Intermediate
@@ -153,7 +153,7 @@ _Your answer:_
 
 **Expected observation:** With `By folder (subject average)` selected, you should see two output files instead of four — one for all standard trials combined across both runs, and one for all deviant trials combined across both runs. The per-run separation is lost. The GFP curve of the cross-run average may look similar to the within-run average if the participant's head position was stable, or may show amplitude reduction and blurred topography if head position differed between Run#01 and Run#02 — because sensor-space averaging across different head positions mixes the projection of each brain source onto the sensor array.
 
-**Explanation hint:** If this result was not what you expected, re-read Step 2 in `docs/labs/reduced-tutorial/tutorial-16-averaging-guide.md` which explains why each grouping level exists and when head-position stability matters.
+**Explanation hint:** If this result was not what you expected, re-read Step 2 in `docs/labs/learning-companion/tutorial-16-averaging-guide.md` which explains why each grouping level exists and when head-position stability matters.
 
 ---
 
@@ -285,7 +285,7 @@ Rate your confidence (1 = not at all confident, 5 = completely confident):
 - [ ] I know what can go wrong at each major step and how to detect the failure (wrong file count, flat GFP, collapsed conditions): ___/5
 
 **If any rating is below 3, review:**
-- The simplified guide: `docs/labs/reduced-tutorial/tutorial-16-averaging-guide.md`
+- The learning companion guide: `docs/labs/learning-companion/tutorial-16-averaging-guide.md`
 - The technical companion: `docs/summaries/tutorial-16-averaging-companion.md`
 - Specifically review these sections for the most common gaps:
   - **Grouping options** (Step 2 in the guide) — the most common source of silent errors

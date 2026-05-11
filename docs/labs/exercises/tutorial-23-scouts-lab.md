@@ -1,4 +1,4 @@
-# Lab Notebook: Tutorial 23 — Scouts
+﻿# Lab Notebook: Tutorial 23 — Scouts
 
 > **Estimated time:** 75–105 minutes
 > **Difficulty:** Intermediate
@@ -133,7 +133,7 @@ _Your answer:_
   different from Mean and PCA. Phase information is destroyed.
 
 **Explanation hint:** If the Power waveform surprised you, re-read the "Scout function"
-section in `docs/labs/reduced-tutorial/tutorial-23-scouts-guide.md` and the mathematical
+section in `docs/labs/learning-companion/tutorial-23-scouts-guide.md` and the mathematical
 definition in `docs/processed/tutorial-scouts-concepts.json` (key: `mathematical_concepts`).
 
 ---
@@ -384,7 +384,7 @@ Rate your confidence (1 = not at all confident, 5 = completely confident):
       cancellation) and how to detect each failure: ___/5
 
 **If any rating is below 3, review:**
-- The simplified guide: `docs/labs/reduced-tutorial/tutorial-23-scouts-guide.md`
+- The learning companion guide: `docs/labs/learning-companion/tutorial-23-scouts-guide.md`
   - Specifically the section: **Step 3 (Scout aggregation function)** for function choice,
     **Step 6 (Sign flip)** for orientation geometry, **Step 7 (Atlas management)** for
     saving and importing atlases.

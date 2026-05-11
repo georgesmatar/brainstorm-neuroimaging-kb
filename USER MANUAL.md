@@ -31,9 +31,9 @@ tutorials and produced study materials at multiple levels of depth.
 Follow this order. Each stage builds on the previous one.
 
 ### Stage 1 — Start here (beginner)
-Read the simplified guide for each tutorial in order.
+Read the learning companion guide for each tutorial in order.
 
-**Folder:** `docs/labs/reduced-tutorial/`
+**Folder:** `docs/labs/learning-companion/`
 **Files:** `tutorial-01-createprotocol-guide.md` -> `tutorial-28-scripting-guide.md`
 
 Each guide contains:
@@ -61,7 +61,7 @@ Each lab notebook contains:
 - Epilepsy context exercises with model answers
 - Self-assessment checklist
 
-**Tip:** Do the lab for a tutorial immediately after reading its simplified guide.
+**Tip:** Do the lab for a tutorial immediately after reading its learning companion guide.
 
 ---
 
@@ -147,7 +147,7 @@ No internet is required except for Discord itself. No API keys, no cost per quer
     |   +-- raw/                   <- Original tutorial content (28 files)
     |   +-- processed/             <- Structured concepts JSON + enriched MD
     |   +-- labs/
-    |   |   +-- reduced-tutorial/  <- Simplified beginner guides (28 files)
+    |   |   +-- learning-companion/  <- Simplified beginner guides (28 files)
     |   |   +-- exercises/         <- Lab notebook exercises (28 files)
     |   |   +-- lab-index.md       <- Lab progress tracker
     |   +-- summaries/             <- Deep technical companions (28 files)

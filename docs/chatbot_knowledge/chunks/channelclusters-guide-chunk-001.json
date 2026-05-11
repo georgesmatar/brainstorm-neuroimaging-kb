@@ -1,10 +1,10 @@
-{
+﻿{
   "chunk_id": "channelclusters-guide-chunk-001",
   "title": "Channel Clusters Guide > Creating and Displaying Sensor Clusters",
   "content": "Tutorial 19 guide: Add Cluster tab via [+] button next to Scout tab. Create clusters: [NEW SEL] to draw region on 2D topography, [NEW IND] to enter channel names. Rename labels (left_temporal, frontal_max). Default function: Mean = (1/N)*sum of channels. Display: Overlay:Cluster (multiple regions same graph) or Overlay:Files (multiple conditions per region). Save to channel file when prompted. Extract via Process1 > Extract > Clusters time series for statistical analysis. Import to multiple subjects: Process1 > Import > Channel file > Import clusters.",
   "source_tutorial": 19,
   "tutorial_slug": "channelclusters",
-  "source_file": "docs/labs/reduced-tutorial/tutorial-19-channelclusters-guide.md",
+  "source_file": "docs/labs/learning-companion/tutorial-19-channelclusters-guide.md",
   "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/ChannelClusters",
   "citation": "Brainstorm Tutorial 19 — Channel Clusters (https://neuroimage.usc.edu/brainstorm/Tutorials/ChannelClusters)",
   "difficulty": "advanced",

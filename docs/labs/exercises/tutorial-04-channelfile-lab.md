@@ -1,4 +1,4 @@
-# Lab Notebook: Tutorial 4 — Channel File / MEG-MRI Coregistration
+﻿# Lab Notebook: Tutorial 4 — Channel File / MEG-MRI Coregistration
 
 > **Estimated time:** 75–100 minutes
 > **Difficulty:** Beginner
@@ -309,7 +309,7 @@ Rate your confidence (1 = not at all confident, 5 = completely confident):
 - [ ] I understand how this tutorial connects to SEEG analysis in epilepsy research: ___/5
 
 **If any rating is below 3, review:**
-- The simplified guide: `docs/labs/reduced-tutorial/tutorial-04-channelfile-guide.md`
+- The learning companion guide: `docs/labs/learning-companion/tutorial-04-channelfile-guide.md`
   - Specifically the sections: **Step 3 (Fiducial Registration)** and **Step 4 (ICP)**
     for coregistration concepts; **Step 8 (Edit Channel File)** for channel type logic
 - The Brainstorm tutorial page:

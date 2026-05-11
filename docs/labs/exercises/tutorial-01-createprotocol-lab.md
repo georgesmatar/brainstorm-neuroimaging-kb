@@ -1,4 +1,4 @@
-# Lab Notebook: Tutorial 1 — Create a New Protocol
+﻿# Lab Notebook: Tutorial 1 — Create a New Protocol
 
 > **Estimated time:** 45–60 minutes
 > **Difficulty:** Beginner
@@ -219,7 +219,7 @@ Rate your confidence (1 = not at all confident, 5 = completely confident):
 - [ ] I know what can go wrong and how to detect it: ___/5
 
 **If any rating is below 3, review:**
-- The simplified guide: `docs/labs/reduced-tutorial/tutorial-01-createprotocol-guide.md`
+- The learning companion guide: `docs/labs/learning-companion/tutorial-01-createprotocol-guide.md`
 - The technical companion: `docs/summaries/tutorial-01-createprotocol-companion.md` (if available)
 - Specifically the sections:
   - "Why This Matters" — for ratings below 3 on conceptual understanding

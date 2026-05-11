@@ -1,4 +1,4 @@
-# Lab Notebook: Tutorial 22 — Source Estimation
+﻿# Lab Notebook: Tutorial 22 — Source Estimation
 
 > **Estimated time:** 120–150 minutes
 > **Difficulty:** Intermediate
@@ -128,7 +128,7 @@ _Your answer:_
 
 **Expected observation:** The SNR=1 map (stronger regularization, because lower SNR means the algorithm trusts the data less) produces a more spatially smooth and diffuse activation pattern. The SNR=3 map produces a more focal peak. The peak anatomical location should remain in the same general region for both (superior temporal cortex for auditory stimuli), but the SNR=3 map shows a sharper, more concentrated color patch.
 
-**Explanation hint:** A lower SNR setting increases the effective regularization parameter lambda in the Tikhonov term `(L'·C_n^-1·L + lambda·I)^-1`. A larger lambda suppresses components of the noise covariance eigenspectrum more aggressively, constraining the source solution to be smoother. If the spatial difference between your two maps is negligible, re-read the "Configure Advanced Minimum Norm Options" section in the simplified guide and verify that the noise covariance file is correctly assigned to the computation.
+**Explanation hint:** A lower SNR setting increases the effective regularization parameter lambda in the Tikhonov term `(L'·C_n^-1·L + lambda·I)^-1`. A larger lambda suppresses components of the noise covariance eigenspectrum more aggressively, constraining the source solution to be smoother. If the spatial difference between your two maps is negligible, re-read the "Configure Advanced Minimum Norm Options" section in the learning companion guide and verify that the noise covariance file is correctly assigned to the computation.
 
 ---
 
@@ -255,10 +255,10 @@ Rate your confidence (1 = not at all, 5 = completely confident):
 - [ ] I know what can go wrong (poor covariance conditioning, baseline contamination, incorrect orientation) and how to detect it: ___/5
 
 **If any rating is below 3, review:**
-- The simplified guide: `docs/labs/reduced-tutorial/tutorial-22-sourceestimation-guide.md`
+- The learning companion guide: `docs/labs/learning-companion/tutorial-22-sourceestimation-guide.md`
 - The technical companion: `docs/summaries/tutorial-22-sourceestimation-companion.md`
 - Specifically the sections: "Step 7: Configure Advanced Minimum Norm Options" (for regularization) and "Step 6: Evaluate Source Model Quality" (for goodness of fit)
-- For epilepsy context: "How This Connects to Epilepsy Research" in the simplified guide
+- For epilepsy context: "How This Connects to Epilepsy Research" in the learning companion guide
 
 ---
 

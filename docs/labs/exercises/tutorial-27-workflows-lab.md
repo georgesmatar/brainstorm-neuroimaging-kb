@@ -1,4 +1,4 @@
-# Lab Notebook: Tutorial 27 — Workflows
+﻿# Lab Notebook: Tutorial 27 — Workflows
 
 > **Estimated time:** 90–120 minutes
 > **Difficulty:** Advanced
@@ -41,7 +41,7 @@ Before starting:
 
 **Steps:**
 1. Open a text document or your lab notebook page.
-2. For each scenario, answer all six plan elements listed above. Use the terminology from the Key Terms table in `docs/labs/reduced-tutorial/tutorial-27-workflows-guide.md`.
+2. For each scenario, answer all six plan elements listed above. Use the terminology from the Key Terms table in `docs/labs/learning-companion/tutorial-27-workflows-guide.md`.
 3. For Scenario A, identify which step in the Tutorial 27 guide (Step 1 through Step 10) is most directly relevant to your statistical test choice.
 4. For Scenario B, state the degrees of freedom for the F-test if constrained sources are used, and state what they would be if unconstrained sources are used instead.
 5. Write one sentence for each scenario explaining what would go wrong if you chose the wrong statistical hypothesis (for example, used the A=B test instead of the Power test for Scenario A).
@@ -96,7 +96,7 @@ A written analysis plan document (paper or digital) containing two completed pla
 **Task:** Without running new analyses, create a side-by-side comparison table documenting every step where the constrained and unconstrained source pipelines differ. Then answer the targeted question about which pipeline is appropriate for a specific epilepsy research scenario.
 
 **Steps:**
-1. Open the tutorial guide at `docs/labs/reduced-tutorial/tutorial-27-workflows-guide.md` and read Steps 5–8.
+1. Open the tutorial guide at `docs/labs/learning-companion/tutorial-27-workflows-guide.md` and read Steps 5–8.
 2. Create a comparison table with the following columns: Pipeline Step | Constrained choice | Unconstrained choice | Reason for difference. Fill in at least five rows covering: the operator applied before group averaging, the group average weighting, the Chi2 test degrees of freedom, the F-test degrees of freedom, and what information is lost after the collapsing operation.
 3. Scenario: A research group is studying a cohort of 20 pediatric epilepsy patients using a template anatomy (MNI152) because individual MRI was not available for all patients. They computed unconstrained source maps. They now plan a within-subject comparison of ictal vs. interictal epochs (both collected per patient). Answer: (a) Which collapsing operator should they use? (b) What are the correct Chi2 degrees of freedom? (c) Do they need to project to a template anatomy before group averaging — why or why not?
 4. Write your answers in your lab notebook.
@@ -175,7 +175,7 @@ Rate your confidence (1 = not at all, 5 = completely confident):
 - [ ] I know what can go wrong at each pipeline stage and why the error may not be visibly obvious: ___/5
 
 **If any rating is below 3, review:**
-- The simplified guide: `docs/labs/reduced-tutorial/tutorial-27-workflows-guide.md`
+- The learning companion guide: `docs/labs/learning-companion/tutorial-27-workflows-guide.md`
 - The technical companion: `docs/summaries/tutorial-27-workflows-companion.md`
 - Specifically the sections: "Step 6: Constrained Cortical Sources — Group Analysis" (for rectification and weighting rules) and "Step 8: Unconstrained Cortical Sources" (for degrees of freedom adjustments)
 

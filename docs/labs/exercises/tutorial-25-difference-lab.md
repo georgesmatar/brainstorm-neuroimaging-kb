@@ -1,4 +1,4 @@
-# Lab Notebook: Tutorial 25 — Difference
+﻿# Lab Notebook: Tutorial 25 — Difference
 
 > **Estimated time:** 75–105 minutes
 > **Difficulty:** Intermediate
@@ -29,7 +29,7 @@ Before starting:
 - [ ] Tutorial 16 outputs exist: condition averages for deviant and standard in the Brainstorm database
 - [ ] Tutorial 22 outputs exist: constrained source maps for deviant and standard condition averages
 - [ ] Tutorial 24 outputs exist: time-frequency decomposition maps for at least one condition
-- [ ] You have read Step 1 of the simplified guide before opening any pipeline
+- [ ] You have read Step 1 of the learning companion guide before opening any pipeline
 
 ---
 
@@ -46,7 +46,7 @@ Before running any pipeline, complete this table. Do not proceed to Exercise 25.
 | Unconstrained source maps (signed magnitude) | | |
 | Time-frequency power maps | | |
 
-**Model answers** are at the end of this lab. Do not look ahead — complete the table from memory or from the simplified guide.
+**Model answers** are at the end of this lab. Do not look ahead — complete the table from memory or from the learning companion guide.
 
 ---
 
@@ -140,7 +140,7 @@ _Your answer:_
 
 **Expected observation:** Shortening the baseline window from 100 ms to 50 ms reduces the number of time samples used to estimate the baseline mean and standard deviation. With fewer samples, the baseline standard deviation estimate is less stable (higher variance). In most cases this produces slightly higher Z-score peaks because a noisier standard deviation estimate tends to be smaller (underestimated), dividing by a smaller denominator inflates the Z-score. The magnitude of this effect depends on the signal-to-noise ratio of your baseline.
 
-**Explanation hint:** If the direction of the effect was not what you expected, re-read the "Source Normalization Rules" section in `docs/labs/reduced-tutorial/tutorial-25-difference-guide.md` (Step 5) and focus on what happens to the denominator of the Z-score formula when fewer samples are used.
+**Explanation hint:** If the direction of the effect was not what you expected, re-read the "Source Normalization Rules" section in `docs/labs/learning-companion/tutorial-25-difference-guide.md` (Step 5) and focus on what happens to the denominator of the Z-score formula when fewer samples are used.
 
 ---
 
@@ -216,7 +216,7 @@ Answer each in 2-5 sentences. These are for your own understanding — there are
 
 1. At signal zero-crossings, A-B produces a non-zero result while |A|-|B| produces zero. How is this relevant to the MMN auditory oddball example, and why does it matter that this zero occurs precisely when the two conditions are maximally separated in amplitude?
 
-2. A colleague argues that taking absolute values of MEG sensor data before computing the difference is fine because "negative values are just a convention anyway." Construct a specific counter-argument grounded in one of the three distinct failure modes described in Step 1 of the simplified guide (spectral harmonics, destroyed polarity, or zero-crossing cancellation).
+2. A colleague argues that taking absolute values of MEG sensor data before computing the difference is fine because "negative values are just a convention anyway." Construct a specific counter-argument grounded in one of the three distinct failure modes described in Step 1 of the learning companion guide (spectral harmonics, destroyed polarity, or zero-crossing cancellation).
 
 3. In epilepsy source imaging, lateralization of the seizure onset zone is clinically critical. How could incorrectly applying the constrained source sign rule — specifically, interpreting the sign of an A-B source map as indicating which condition is stronger — lead to a lateralization error in a research context? What assumption would be violated?
 
@@ -239,7 +239,7 @@ Rate your confidence (1 = not at all confident, 5 = completely confident):
 - [ ] I know at least two things that can go wrong and how to detect each: ___/5
 
 **If any rating is below 3, review:**
-- The simplified guide: `docs/labs/reduced-tutorial/tutorial-25-difference-guide.md`
+- The learning companion guide: `docs/labs/learning-companion/tutorial-25-difference-guide.md`
 - The technical companion: `docs/summaries/tutorial-25-difference-companion.md`
 - Specifically the sections: "Step 1: Understand the Sign of Signals" (for sign/measure choice) and "Step 5: Source Normalization Rules" (for Z-score ordering)
 

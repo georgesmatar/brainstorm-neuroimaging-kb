@@ -1,10 +1,10 @@
-{
+﻿{
   "chunk_id": "eventmarkers-guide-chunk-001",
   "title": "Event Markers Guide > Marking Events and BAD Segments",
   "content": "Tutorial 7 guide: Add simple event at cursor with key E. Add extended event by selecting time window first then pressing E. Mark bad segment with Ctrl+B — any group name containing 'BAD' is treated as bad. Attach channel event with Ctrl+E after selecting channel. Assign number keys 1-9 to event groups via Events > Edit keyboard shortcuts. Save modifications via File > Save modifications. All changes go to database link file, never to original raw recording.",
   "source_tutorial": 7,
   "tutorial_slug": "eventmarkers",
-  "source_file": "docs/labs/reduced-tutorial/tutorial-07-eventmarkers-guide.md",
+  "source_file": "docs/labs/learning-companion/tutorial-07-eventmarkers-guide.md",
   "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/EventMarkers",
   "citation": "Brainstorm Tutorial 7 — Event Markers (https://neuroimage.usc.edu/brainstorm/Tutorials/EventMarkers)",
   "difficulty": "beginner",

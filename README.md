@@ -23,7 +23,7 @@ tutorial-crawler
 concept-extractor
       |
       +---> eeg-seeg-expert ------+
-      +---> mri-dti-expert -------+---> tutorial-writer  --> docs/labs/reduced-tutorial/
+      +---> mri-dti-expert -------+---> tutorial-writer  --> docs/labs/learning-companion/
       +---> connectivity-expert --+---> companion-writer --> docs/summaries/
       +---> epilepsy-clinician ---+---> lab-designer     --> docs/labs/exercises/
                                   |
@@ -116,7 +116,7 @@ brainstorm_agents/
 |   +-- raw/                        # Fetched tutorial Markdown (28)
 |   +-- processed/                  # Concept JSON + enriched MD (140)
 |   +-- labs/
-|   |   +-- reduced-tutorial/       # Beginner guides (28)
+|   |   +-- learning-companion/       # Beginner guides (28)
 |   |   +-- exercises/              # Lab notebooks (28)
 |   |   +-- lab-index.md
 |   +-- summaries/                  # Technical companions (28)

@@ -1,4 +1,4 @@
-# Lab Notebook: Tutorial 9 — Select Files and Run Processes (Pipeline Editor)
+﻿# Lab Notebook: Tutorial 9 — Select Files and Run Processes (Pipeline Editor)
 
 > **Estimated time:** 60–75 minutes
 > **Difficulty:** Beginner
@@ -254,7 +254,7 @@ Rate your confidence (1 = not at all confident, 5 = completely confident):
 - [ ] I can write a correctly formed advanced search query for a specific file subset: ___/5
 
 **If any rating is below 3, review:**
-- The simplified guide: `docs/labs/reduced-tutorial/tutorial-09-pipelineeditor-guide.md`
+- The learning companion guide: `docs/labs/learning-companion/tutorial-09-pipelineeditor-guide.md`
 - The technical companion: `docs/summaries/tutorial-09-pipelineeditor-companion.md`
 - Specifically the sections: "Step 3: Add and Order Processes" (for ordering questions), "Step 6: Review the Pipeline Report" (for report reading), and "Step 7: Advanced Database Search" (for query syntax)
 

@@ -1,10 +1,10 @@
-{
+﻿{
   "chunk_id": "workflows-guide-chunk-001",
   "title": "Workflows Guide > Analysis Pipeline Decision Framework",
   "content": "Tutorial 27 guide: Define statistical hypothesis first: A=B (signed amplitude, preserves polarity) or Power(A)=Power(B) (unsigned energy). EEG: cross-subject sensor averaging valid (10-20 system standardizes positions). MEG: cross-subject sensor averaging strongly discouraged — sensors map to different brain regions per subject; use source space for group MEG. Constrained source group pipeline: Z-score per subject → rectify (absolute value) → equal-weight group average → Chi2(Nsubj) or F(N1,N2). Unconstrained sources: flatten sqrt(Ax^2+Ay^2+Az^2) → Chi2(3*Nsubj) or F(3*N1,3*N2). Apply FDR correction throughout.",
   "source_tutorial": 27,
   "tutorial_slug": "workflows",
-  "source_file": "docs/labs/reduced-tutorial/tutorial-27-workflows-guide.md",
+  "source_file": "docs/labs/learning-companion/tutorial-27-workflows-guide.md",
   "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/Workflows",
   "citation": "Brainstorm Tutorial 27 — Workflows (https://neuroimage.usc.edu/brainstorm/Tutorials/Workflows)",
   "difficulty": "advanced",

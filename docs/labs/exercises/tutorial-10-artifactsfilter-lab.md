@@ -1,4 +1,4 @@
-# Lab Notebook: Tutorial 10 — Power Spectrum and Frequency Filters
+﻿# Lab Notebook: Tutorial 10 — Power Spectrum and Frequency Filters
 
 > **Estimated time:** 75–100 minutes
 > **Difficulty:** Intermediate
@@ -182,7 +182,7 @@ _Your answer:_
 
 **Expected observation:** With the 10 Hz bandwidth, the PSD shows a suppressed zone that is visibly wider around each notch frequency — the trough at 120 Hz extends from approximately 115 Hz to 125 Hz, compared to a nearly invisible trough with the 2 Hz bandwidth. This means any neural signals in the 115–125 Hz range are attenuated by the filter, even though they are not powerline artifacts. With the 2 Hz bandwidth, the trough is so narrow (approximately 119–121 Hz) that it is barely distinguishable from the surrounding spectrum.
 
-**Explanation hint:** If the effect was not what you expected, re-read the "Notch filter" and "3-dB notch bandwidth" entries in `docs/labs/reduced-tutorial/tutorial-10-artifactsfilter-guide.md`, and the `clinical_connections` field in `docs/processed/tutorial-artifactsfilter-concepts.json`.
+**Explanation hint:** If the effect was not what you expected, re-read the "Notch filter" and "3-dB notch bandwidth" entries in `docs/labs/learning-companion/tutorial-10-artifactsfilter-guide.md`, and the `clinical_connections` field in `docs/processed/tutorial-artifactsfilter-concepts.json`.
 
 ---
 
@@ -237,7 +237,7 @@ Rate your confidence (1 = not at all confident, 5 = completely confident):
 - [ ] I know what can go wrong and how to detect it: ___/5
 
 **If any rating is below 3, review:**
-- The simplified guide: `docs/labs/reduced-tutorial/tutorial-10-artifactsfilter-guide.md`
+- The learning companion guide: `docs/labs/learning-companion/tutorial-10-artifactsfilter-guide.md`
 - The technical companion: `docs/summaries/tutorial-10-artifactsfilter-companion.md`
 - Specifically the section: **Why This Matters** (for ratings below 3 on epilepsy relevance) and **Step 3: Apply the Notch Filter** (for ratings below 3 on reproducibility)
 

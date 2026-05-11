@@ -1,4 +1,4 @@
-# Lab Notebook: Tutorial 3 — Display the Anatomy (ExploreAnatomy)
+﻿# Lab Notebook: Tutorial 3 — Display the Anatomy (ExploreAnatomy)
 
 > **Estimated time:** 60–90 minutes
 > **Difficulty:** Beginner
@@ -273,7 +273,7 @@ _Your answer:_
 
 **Expected observation:** At Smooth = 50 the cortical surface inflates — the sulcal folds flatten out and the surface appears more spherical. The darker sulcal shading is compressed and gyral crowns and sulcal depths appear to be spatially much closer together than they actually are. The surface file on disk does not change — this is a display-only transformation. At Smooth = 0 the true sulcal geometry is visible.
 
-**Explanation hint:** If the spatial distortion of inflation was not obvious, re-read the "Surface Display and Visualization Controls" section in `docs/labs/reduced-tutorial/tutorial-03-exploreanatomy-guide.md` and compare the Smooth = 0 and Smooth = 50 vertex positions for a specific landmark sulcus.
+**Explanation hint:** If the spatial distortion of inflation was not obvious, re-read the "Surface Display and Visualization Controls" section in `docs/labs/learning-companion/tutorial-03-exploreanatomy-guide.md` and compare the Smooth = 0 and Smooth = 50 vertex positions for a specific landmark sulcus.
 
 ---
 
@@ -319,7 +319,7 @@ Rate your confidence (1 = not at all confident, 5 = completely confident):
 - [ ] I know what a registration failure looks like and how to diagnose its likely cause: ___/5
 
 **If any rating is below 3, review:**
-- The simplified guide: `docs/labs/reduced-tutorial/tutorial-03-exploreanatomy-guide.md`
+- The learning companion guide: `docs/labs/learning-companion/tutorial-03-exploreanatomy-guide.md`
 - The technical companion: `docs/summaries/tutorial-03-exploreanatomy-companion.md` [UNVERIFIED: companion file may not yet exist — generate with the `generate-technical-companion` command if absent]
 - Specifically the section: **MRI/Surface Registration Check** for any score below 3 on the registration items; **Step 5: Get Coordinates** for coordinate system confusion; **Step 1: Anatomy Folder and Default Surfaces** for surface resolution questions
 

@@ -1,10 +1,10 @@
-{
+﻿{
   "chunk_id": "artifactsdetect-guide-chunk-001",
   "title": "Artifact Detection Guide > Cardiac and Blink Detection Workflow",
   "content": "Tutorial 12 guide: 1) Open Run#01, confirm ECG and VEOG channels are clean. 2) Artifacts > Detect heartbeats (ECG channel, all file) — expect ~464 events. 3) Artifacts > Detect eye blinks (VEOG, all file) — expect ~15 events. 4) Artifacts > Remove simultaneous (remove cardiac when within 250ms of blink). 5) Repeat for Run#02 via pipeline. 6) Optionally classify by shape (correlation > 0.8). Cardiac artifacts can mimic epileptic spikes in MEG.",
   "source_tutorial": 12,
   "tutorial_slug": "artifactsdetect",
-  "source_file": "docs/labs/reduced-tutorial/tutorial-12-artifactsdetect-guide.md",
+  "source_file": "docs/labs/learning-companion/tutorial-12-artifactsdetect-guide.md",
   "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/ArtifactsDetect",
   "citation": "Brainstorm Tutorial 12 — Artifact Detection (https://neuroimage.usc.edu/brainstorm/Tutorials/ArtifactsDetect)",
   "difficulty": "intermediate",

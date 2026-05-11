@@ -1,4 +1,4 @@
-# Lab Notebook: Tutorial 19 — Clusters of Sensors
+﻿# Lab Notebook: Tutorial 19 — Clusters of Sensors
 
 > **Estimated time:** 60–90 minutes
 > **Difficulty:** Beginner / Intermediate
@@ -90,7 +90,7 @@ _Your answer:_
 
 **Expected observation:** In Overlay: Cluster mode, both cluster lines appear on one graph and you can directly compare the amplitude and polarity of cmax versus cmin at each time point. In Overlay: Files mode, each cluster occupies its own panel and both conditions (standard and deviant) appear as separate colored lines within that panel — the difference between conditions is immediately visible as a separation between the two waveforms, most pronounced around the N1 (approximately 100 ms) and P3 (approximately 300 ms) peaks.
 
-**Explanation hint:** If the effect was not what you expected, re-read the "Display Clusters" section in `docs/labs/reduced-tutorial/tutorial-19-channelclusters-guide.md` and the Overlay parameter definition in `docs/processed/tutorial-channelclusters-concepts.json`.
+**Explanation hint:** If the effect was not what you expected, re-read the "Display Clusters" section in `docs/labs/learning-companion/tutorial-19-channelclusters-guide.md` and the Overlay parameter definition in `docs/processed/tutorial-channelclusters-concepts.json`.
 
 **Troubleshooting:**
 | Problem | Likely cause | Solution |
@@ -217,7 +217,7 @@ Rate your confidence (1 = not at all, 5 = completely confident):
 - [ ] I know what can go wrong and how to detect it: ___/5
 
 **If any rating is below 3, review:**
-- The simplified guide: `docs/labs/reduced-tutorial/tutorial-19-channelclusters-guide.md`
+- The learning companion guide: `docs/labs/learning-companion/tutorial-19-channelclusters-guide.md`
 - The technical companion: `docs/summaries/tutorial-19-channelclusters-companion.md`
 - Specifically the sections: "Why This Matters" (for conceptual grounding) and "Step 5: Extract Cluster Time Series" (for the matrix file format and dimensionality reduction logic)
 

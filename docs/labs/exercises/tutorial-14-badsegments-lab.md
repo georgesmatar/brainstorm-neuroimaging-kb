@@ -1,4 +1,4 @@
-# Lab Notebook: Tutorial 14 — Additional Bad Segments
+﻿# Lab Notebook: Tutorial 14 — Additional Bad Segments
 
 > **Estimated time:** 60-90 minutes
 > **Difficulty:** Beginner / Intermediate
@@ -93,7 +93,7 @@ _Your answer:_
 
 **Expected observation:** At Sensitivity 1, the total number of flagged events across both bands should be noticeably larger than at Sensitivity 3 — often two to five times as many. A meaningful proportion of the additional events flagged at Sensitivity 1 (especially in the 40-240 Hz band) will appear unremarkable on visual inspection: they will show no obvious broadband contamination, suggesting they are false positives created by the lower detection threshold.
 
-**Explanation hint:** If the counts were similar or the relationship was reversed, re-read Step 2 of the guide (`docs/labs/reduced-tutorial/tutorial-14-badsegments-guide.md`) and the Sensitivity parameter entry in the concepts file. The key is that the sensitivity number controls the detection threshold — lower number means lower bar for flagging.
+**Explanation hint:** If the counts were similar or the relationship was reversed, re-read Step 2 of the guide (`docs/labs/learning-companion/tutorial-14-badsegments-guide.md`) and the Sensitivity parameter entry in the concepts file. The key is that the sensitivity number controls the detection threshold — lower number means lower bar for flagging.
 
 **Troubleshooting:**
 
@@ -191,7 +191,7 @@ Rate your confidence (1 = not at all confident, 5 = completely confident):
 - [ ] I know what can go wrong and how to detect it: ___/5
 
 **If any rating is below 3, review:**
-- The simplified guide: `docs/labs/reduced-tutorial/tutorial-14-badsegments-guide.md`
+- The learning companion guide: `docs/labs/learning-companion/tutorial-14-badsegments-guide.md`
 - The technical companion: `docs/summaries/tutorial-14-badsegments-companion.md`
 - Specifically the sections: "Why This Matters" (for ratings below 3 on objectives 2 and 4) and "Step 3: Marking Detected Events as Bad Segments" (for ratings below 3 on objectives 3 and 5)
 

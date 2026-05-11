@@ -1,4 +1,4 @@
-# Lab Notebook: Tutorial 6 — Multiple Windows
+﻿# Lab Notebook: Tutorial 6 — Multiple Windows
 
 > **Estimated time:** 45–60 minutes
 > **Difficulty:** Beginner
@@ -203,7 +203,7 @@ Rate your confidence (1 = not at all confident, 5 = completely confident):
 - [ ] I understand how this tutorial connects to epilepsy research — specifically the bilateral SEEG review workflow: ___/5
 
 **If any rating is below 3, review:**
-- The simplified guide: `docs/labs/reduced-tutorial/tutorial-06-multiplewindows-guide.md`
+- The learning companion guide: `docs/labs/learning-companion/tutorial-06-multiplewindows-guide.md`
 - Specifically review: the "Step 3: Open Multiple Views of the Same Data" section (for window creation), "Step 5: Apply Uniform Amplitude Scales" (for scale validity), and "Step 6: Troubleshoot Graphic Bugs" (for the OpenGL diagnostic procedure).
 
 ---

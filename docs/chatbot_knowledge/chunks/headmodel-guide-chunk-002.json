@@ -1,10 +1,10 @@
-{
+﻿{
   "chunk_id": "headmodel-guide-chunk-002",
   "title": "Head Model Guide > Critical Warning: Overlapping Spheres vs OpenMEEG",
   "content": "Warning: Never use overlapping spheres for EEG data. Overlapping spheres omits skull conductivity — valid for MEG (magnetic fields pass through skull) but wrong for EEG (skull resistance dominates scalp potentials). Using overlapping spheres on EEG systematically mislocalizes sources in temporal and frontal regions. For drug-resistant epilepsy, this can shift apparent source location by centimeters. Gain matrix fields: Gain [Nsensors x 3*Nvertices], GridLoc [Nvertices x 3], GridOrient [Nvertices x 3]. Column ordering: (x,y,z per vertex interleaved). Access: in_bst_headmodel(); apply orientation: bst_gain_orient().",
   "source_tutorial": 20,
   "tutorial_slug": "headmodel",
-  "source_file": "docs/labs/reduced-tutorial/tutorial-20-headmodel-guide.md",
+  "source_file": "docs/labs/learning-companion/tutorial-20-headmodel-guide.md",
   "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/HeadModel",
   "citation": "Brainstorm Tutorial 20 — Head Modeling (https://neuroimage.usc.edu/brainstorm/Tutorials/HeadModel)",
   "difficulty": "advanced",

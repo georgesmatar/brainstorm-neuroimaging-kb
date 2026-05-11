@@ -1,4 +1,4 @@
-# Lab Notebook: Tutorial 17 — Visual Exploration of Brainstorm Recordings
+﻿# Lab Notebook: Tutorial 17 — Visual Exploration of Brainstorm Recordings
 
 > **Estimated time:** 60–75 minutes
 > **Difficulty:** Beginner
@@ -148,7 +148,7 @@ _Your answer:_
 
 **Expected observation:** At 5 contour lines, the iso-amplitude boundaries cleanly outline the field maximum and minimum, making it easy to locate the generator. At 15 contour lines, the map becomes cluttered with closely spaced lines that compete visually with the color gradient, making it harder to identify the primary extrema quickly. At 0 contour lines, the gradient is cleaner but the precise location of the maximum requires careful color judgment. In the 2D disc mode, temporal sensors are pushed toward the outer perimeter of the disc, which compresses the apparent spatial distance between them and distorts the apparent location of any activity maximum in the temporal region.
 
-**Explanation hint:** If the relationship between contour line density and interpretability was not clear, re-read the "Step 1: Display 2D/3D Sensor Topography" section in `docs/labs/reduced-tutorial/tutorial-17-explorerecordings-guide.md`, particularly the common mistake note about the 2D disc.
+**Explanation hint:** If the relationship between contour line density and interpretability was not clear, re-read the "Step 1: Display 2D/3D Sensor Topography" section in `docs/labs/learning-companion/tutorial-17-explorerecordings-guide.md`, particularly the common mistake note about the 2D disc.
 
 ---
 
@@ -194,7 +194,7 @@ Rate your confidence (1 = not at all, 5 = completely confident):
 - [ ] I know what can go wrong and how to detect it: ___/5
 
 **If any rating is below 3, review:**
-- The simplified guide: `docs/labs/reduced-tutorial/tutorial-17-explorerecordings-guide.md`
+- The learning companion guide: `docs/labs/learning-companion/tutorial-17-explorerecordings-guide.md`
 - The technical companion: `docs/summaries/tutorial-17-explorerecordings-companion.md`
 - Specifically the section: "Why This Matters" and "How This Connects to Epilepsy Research" — these sections explain the purpose of each view in the context of pre-surgical evaluation, which is the foundation for understanding why the steps are performed in this order.
 

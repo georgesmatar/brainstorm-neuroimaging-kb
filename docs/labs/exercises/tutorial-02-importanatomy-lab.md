@@ -1,4 +1,4 @@
-# Lab Notebook: Tutorial 2 — Import the Subject Anatomy
+﻿# Lab Notebook: Tutorial 2 — Import the Subject Anatomy
 
 > **Estimated time:** 45–60 minutes (excluding FreeSurfer runtime)
 > **Difficulty:** Beginner
@@ -155,7 +155,7 @@ _Your answer:_
 
 **Expected observation:** The 5,000-vertex surface looks noticeably smoother — sulcal folding is reduced and some fine gyral features are merged or eliminated. Individual sulci that are clearly distinct at 15,000 vertices appear as a single blurred depression at 5,000 vertices. The inter-vertex spacing increases from approximately 3–4 mm to approximately 7–8 mm, meaning two brain sources located 5 mm apart would be assigned to the same vertex and become indistinguishable.
 
-**Explanation hint:** If the relationship between vertex count and spatial resolution was not clear, re-read the "Understanding the vertex count parameter" table in `docs/labs/reduced-tutorial/tutorial-02-importanatomy-guide.md` and the step 2 entry in `docs/processed/tutorial-importanatomy-concepts.json`.
+**Explanation hint:** If the relationship between vertex count and spatial resolution was not clear, re-read the "Understanding the vertex count parameter" table in `docs/labs/learning-companion/tutorial-02-importanatomy-guide.md` and the step 2 entry in `docs/processed/tutorial-importanatomy-concepts.json`.
 
 ---
 
@@ -197,7 +197,7 @@ Rate your confidence (1 = not at all confident, 5 = completely confident):
 - [ ] I know what can go wrong at each step and how to detect it: ___/5
 
 **If any rating is below 3, review:**
-- The simplified guide: `docs/labs/reduced-tutorial/tutorial-02-importanatomy-guide.md`
+- The learning companion guide: `docs/labs/learning-companion/tutorial-02-importanatomy-guide.md`
 - The technical companion: `docs/summaries/tutorial-02-importanatomy-companion.md`
 - Specifically the section: **"What is happening mathematically"** (under Step 3) for coordinate system questions, and **"Understanding the affine vs. non-linear distinction"** (under Step 4) for MNI normalization questions.
 

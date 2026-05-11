@@ -1,4 +1,4 @@
-# Lab Notebook: Tutorial 5 — Review Continuous Recordings
+﻿# Lab Notebook: Tutorial 5 — Review Continuous Recordings
 
 > **Estimated time:** 60–75 minutes
 > **Difficulty:** Beginner
@@ -217,7 +217,7 @@ Rate your confidence (1 = not at all confident, 5 = completely confident):
 - [ ] I know what can go wrong and how to detect it: ___/5
 
 **If any rating is below 3, review:**
-- The simplified guide: `docs/labs/reduced-tutorial/tutorial-05-reviewraw-guide.md`
+- The learning companion guide: `docs/labs/learning-companion/tutorial-05-reviewraw-guide.md`
 - The technical companion: `docs/summaries/tutorial-05-reviewraw-companion.md`
 - Specifically the sections: "Why This Matters" (for the conceptual rationale) and "How This Connects to Epilepsy Research" (for the clinical translation of each step)
 

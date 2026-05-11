@@ -1,10 +1,10 @@
-{
+﻿{
   "chunk_id": "badsegments-guide-chunk-001",
   "title": "Bad Segments Guide > Manual and Automatic Artifact Rejection",
   "content": "Tutorial 14 guide: After SSP cleaning, run Artifacts > Detect other artifacts (sensitivity=3). Review 1-7 Hz (saccade) and 40-240 Hz (muscle) suggestions manually — do NOT auto-reject in epilepsy (HFO overlap). Convert to bad: Events > Mark group as bad. For saccades: rename events to 'saccade', keep only clear HEOG-step events, create SSP projector. For SQUID jumps: identify before MaxFilter/SSS or contamination spreads to all sensors. Manual F3/Shift+F3 navigation for visual review.",
   "source_tutorial": 14,
   "tutorial_slug": "badsegments",
-  "source_file": "docs/labs/reduced-tutorial/tutorial-14-badsegments-guide.md",
+  "source_file": "docs/labs/learning-companion/tutorial-14-badsegments-guide.md",
   "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/BadSegments",
   "citation": "Brainstorm Tutorial 14 — Bad Segments (https://neuroimage.usc.edu/brainstorm/Tutorials/BadSegments)",
   "difficulty": "intermediate",

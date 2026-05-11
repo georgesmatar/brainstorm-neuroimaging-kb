@@ -1,10 +1,10 @@
-{
+﻿{
   "chunk_id": "createprotocol-guide-chunk-001",
   "title": "Create Protocol Guide > Getting Started",
   "content": "By end of Tutorial 1 you will have: three separated directories (brainstorm3, brainstorm_db, .brainstorm), a protocol named TutorialIntroduction, and a backup strategy. Protocol-level choices (individual anatomy vs template; per-run vs per-subject channel files) propagate through ALL downstream operations. Wrong choices require deleting all subjects and re-importing. In epilepsy research these choices determine dataset reproducibility across centers.",
   "source_tutorial": 1,
   "tutorial_slug": "createprotocol",
-  "source_file": "docs/labs/reduced-tutorial/tutorial-01-createprotocol-guide.md",
+  "source_file": "docs/labs/learning-companion/tutorial-01-createprotocol-guide.md",
   "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/CreateProtocol",
   "citation": "Brainstorm Tutorial 1 — Create Protocol (https://neuroimage.usc.edu/brainstorm/Tutorials/CreateProtocol)",
   "difficulty": "beginner",

@@ -1,4 +1,4 @@
-# Lab Notebook: Tutorial 7 — Event Markers
+﻿# Lab Notebook: Tutorial 7 — Event Markers
 
 > **Estimated time:** 60–90 minutes
 > **Difficulty:** Beginner
@@ -232,7 +232,7 @@ Rate your confidence (1 = not at all confident, 5 = completely confident):
 - [ ] I know what can go wrong during annotation (bad naming conventions, unsaved work, inconsistent marker placement) and how to detect each problem: ___/5
 
 **If any rating is below 3, review:**
-- The simplified guide: `docs/labs/reduced-tutorial/tutorial-07-eventmarkers-guide.md`
+- The learning companion guide: `docs/labs/learning-companion/tutorial-07-eventmarkers-guide.md`
 - The technical companion: `docs/summaries/tutorial-07-eventmarkers-companion.md`
 - Specifically the sections: "Why This Matters" (for confidence below 3 on items 2 and 4) and "Step 4: Mark Bad Segments" (for confidence below 3 on item 5)
 

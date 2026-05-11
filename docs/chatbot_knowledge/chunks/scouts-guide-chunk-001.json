@@ -1,10 +1,10 @@
-{
+﻿{
   "chunk_id": "scouts-guide-chunk-001",
   "title": "Scouts Guide > Defining and Using Cortical Regions of Interest",
   "content": "Tutorial 23 guide: Open source map > Display on cortex > Scout tab. Place seed: click big cross (+) button then click cortex surface. Grow scout: [>>] to target 20 vertices. Scout functions: Mean (sign flip applied automatically for sulcal vertices), PCA (robust for connectivity analysis), Power (amplitude envelope), RMS. Display time series: Overlay:Files to compare conditions; Overlay:Scouts to compare regions. Import FreeSurfer atlases: Atlas menu > From subject anatomy (loads Desikan-Killiany 34 parcels/hemisphere, Destrieux 74/hemisphere). Save: Atlas menu > Save modifications.",
   "source_tutorial": 23,
   "tutorial_slug": "scouts",
-  "source_file": "docs/labs/reduced-tutorial/tutorial-23-scouts-guide.md",
+  "source_file": "docs/labs/learning-companion/tutorial-23-scouts-guide.md",
   "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/Scouts",
   "citation": "Brainstorm Tutorial 23 — Scouts (https://neuroimage.usc.edu/brainstorm/Tutorials/Scouts)",
   "difficulty": "advanced",

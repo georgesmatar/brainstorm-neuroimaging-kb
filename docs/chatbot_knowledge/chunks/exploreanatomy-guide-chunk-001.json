@@ -1,10 +1,10 @@
-{
+﻿{
   "chunk_id": "exploreanatomy-guide-chunk-001",
   "title": "Explore Anatomy Guide > MRI and Surface Visualization",
   "content": "Tutorial 3 guide: Open MRI Viewer (right-click MRI > Display > MRI Viewer), navigate with x/y/z keys. Display cortical surface (right-click surface > Display). Verify MRI/surface registration (right-click surface > MRI Registration > Check) — yellow lines must follow gray matter boundaries. Get coordinates for any surface point (right-click > Get coordinates). Hipocampal ASEG parcellation critical for mesial temporal lobe epilepsy.",
   "source_tutorial": 3,
   "tutorial_slug": "exploreanatomy",
-  "source_file": "docs/labs/reduced-tutorial/tutorial-03-exploreanatomy-guide.md",
+  "source_file": "docs/labs/learning-companion/tutorial-03-exploreanatomy-guide.md",
   "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/ExploreAnatomy",
   "citation": "Brainstorm Tutorial 3 — Explore Anatomy (https://neuroimage.usc.edu/brainstorm/Tutorials/ExploreAnatomy)",
   "difficulty": "beginner",

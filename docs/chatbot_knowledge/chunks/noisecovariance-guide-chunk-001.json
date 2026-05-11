@@ -1,10 +1,10 @@
-{
+﻿{
   "chunk_id": "noisecovariance-guide-chunk-001",
   "title": "Noise Covariance Guide > Computing Noise and Data Covariance",
   "content": "Tutorial 21 guide: Right-click subject node > Noise covariance > Compute from recordings. Choose noise source: MEG empty-room recording, or clean EEG baseline free of IEDs. Formula: NoiseCov = F*F'/Nsamples. Minimum samples: N*(N+1)/2 where N = channels (64 channels → 2080 samples minimum; use 10-30s in practice). Baseline correction: Block by block for discontinuous segments; Global for single continuous window. Data covariance for beamformer: Right-click > Data covariance > active signal window (min 500ms evoked, 30s spontaneous). Files created: noisecov_*.mat, ndatacov_*.mat.",
   "source_tutorial": 21,
   "tutorial_slug": "noisecovariance",
-  "source_file": "docs/labs/reduced-tutorial/tutorial-21-noisecovariance-guide.md",
+  "source_file": "docs/labs/learning-companion/tutorial-21-noisecovariance-guide.md",
   "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/NoiseCovariance",
   "citation": "Brainstorm Tutorial 21 — Noise and Data Covariance (https://neuroimage.usc.edu/brainstorm/Tutorials/NoiseCovariance)",
   "difficulty": "advanced",

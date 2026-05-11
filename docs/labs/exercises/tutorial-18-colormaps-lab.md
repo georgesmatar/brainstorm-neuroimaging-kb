@@ -1,4 +1,4 @@
-# Lab Notebook: Tutorial 18 — Colormaps
+﻿# Lab Notebook: Tutorial 18 — Colormaps
 
 > **Estimated time:** 45–60 minutes
 > **Difficulty:** Beginner
@@ -207,7 +207,7 @@ Rate your confidence (1 = not at all confident, 5 = completely confident):
 - [ ] I know what can go wrong with colormap settings (jet artifacts, Local mapping misuse, two-endpoint custom colormaps) and how to detect each: ___/5
 
 **If any rating is below 3, review:**
-- The simplified guide: `docs/labs/reduced-tutorial/tutorial-18-colormaps-guide.md`
+- The learning companion guide: `docs/labs/learning-companion/tutorial-18-colormaps-guide.md`
 - The technical companion: `docs/summaries/tutorial-18-colormaps-companion.md`
 - Specifically the sections: "Color Mapping: Minimum and Maximum Bounds" (for amplitude mapping) and "Perceptually Uniform Colormaps" (for jet vs. viridis comparison)
 

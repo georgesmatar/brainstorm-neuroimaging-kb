@@ -1,4 +1,4 @@
-# Lab Notebook: Tutorial 13 — Artifact Cleaning with SSP
+﻿# Lab Notebook: Tutorial 13 — Artifact Cleaning with SSP
 
 > **Estimated time:** 75–100 minutes
 > **Difficulty:** Intermediate
@@ -173,7 +173,7 @@ _Your answer:_
 
 **Expected observation:** With the band-limited `[1.5, 9] Hz` filter applied before SVD, the alpha oscillation energy (8–12 Hz) is attenuated. Component 3 under the narrowed band should show a less clearly occipital pattern or lower singular value relative to components 1 and 2, reflecting that alpha is no longer competing as strongly for variance in the decomposition. The before-and-after averaged artifact files show that the "after" file has substantially lower amplitude in the frontal sensors targeted by the blink projector.
 
-**Explanation hint:** If the effect was not what you expected, re-read the "Step 5: SSP Generic" section in `docs/labs/reduced-tutorial/tutorial-13-artifactsssp-guide.md`, specifically the note about why the 8–12 Hz alpha band should be excluded when targeting eye blinks.
+**Explanation hint:** If the effect was not what you expected, re-read the "Step 5: SSP Generic" section in `docs/labs/learning-companion/tutorial-13-artifactsssp-guide.md`, specifically the note about why the 8–12 Hz alpha band should be excluded when targeting eye blinks.
 
 ---
 
@@ -220,7 +220,7 @@ Rate your confidence (1 = not at all, 5 = completely confident):
 - [ ] I know what can go wrong (at least 3 failure modes) and how to detect each: ___/5
 
 **If any rating is below 3, review:**
-- The simplified guide: `docs/labs/reduced-tutorial/tutorial-13-artifactsssp-guide.md`
+- The learning companion guide: `docs/labs/learning-companion/tutorial-13-artifactsssp-guide.md`
 - Specifically the sections:
   - For mathematical understanding: "Key Terms" (spatial projector, noise subspace, SVD)
   - For ordering and cross-contamination: Step 3 ("Compute Ocular SSP Projectors") and its common mistake note

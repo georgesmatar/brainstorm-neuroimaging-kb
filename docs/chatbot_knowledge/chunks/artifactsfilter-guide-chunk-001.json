@@ -1,10 +1,10 @@
-{
+﻿{
   "chunk_id": "artifactsfilter-guide-chunk-001",
   "title": "Artifacts Filter Guide > PSD and Notch Filtering Workflow",
   "content": "Tutorial 10 guide: 1) Run Frequency > Power spectrum density (Welch) on all three datasets. 2) Identify peaks at 60/120/180 Hz (North America) or 50/100/150 Hz (Europe) and alpha. 3) Apply Pre-process > Notch filter at identified frequencies with 2 Hz bandwidth. 4) Re-run PSD to verify peaks removed. 5) Delete original unfiltered database folders. Apply same filter to noise recordings. Memory error: reduce time window to [0, 100s].",
   "source_tutorial": 10,
   "tutorial_slug": "artifactsfilter",
-  "source_file": "docs/labs/reduced-tutorial/tutorial-10-artifactsfilter-guide.md",
+  "source_file": "docs/labs/learning-companion/tutorial-10-artifactsfilter-guide.md",
   "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/ArtifactsFilter",
   "citation": "Brainstorm Tutorial 10 — Artifacts Filter (https://neuroimage.usc.edu/brainstorm/Tutorials/ArtifactsFilter)",
   "difficulty": "intermediate",

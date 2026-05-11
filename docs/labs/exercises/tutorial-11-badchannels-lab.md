@@ -1,4 +1,4 @@
-# Lab Notebook: Tutorial 11 — Bad Channels
+﻿# Lab Notebook: Tutorial 11 — Bad Channels
 
 > **Estimated time:** 45–60 minutes
 > **Difficulty:** Beginner
@@ -234,7 +234,7 @@ Rate your confidence (1 = not at all confident, 5 = completely confident):
 
 **If any rating is below 3, review:**
 
-- The simplified guide: `docs/labs/reduced-tutorial/tutorial-11-badchannels-guide.md`
+- The learning companion guide: `docs/labs/learning-companion/tutorial-11-badchannels-guide.md`
 - The technical companion: `docs/summaries/tutorial-11-badchannels-companion.md`
 - Specifically the sections:
   - For identification errors: "Step 1 — Identifying Bad Channels" (common mistake: pathological signal vs. hardware failure)

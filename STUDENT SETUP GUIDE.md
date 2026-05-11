@@ -10,7 +10,7 @@ No programming experience required.
 
 ## What You Will Be Able To Do
 
-- Read simplified guides for all 28 Brainstorm tutorials
+- Read learning companion guides for all 28 Brainstorm tutorials
 - Complete hands-on lab exercises
 - Ask a Discord chatbot questions about neuroimaging in plain language
 - Access deep technical companions with mathematical explanations
@@ -37,7 +37,7 @@ Open the extracted folder and start here:
 | File / Folder | What it contains |
 |---|---|
 | `USER MANUAL.md` | Full guide on how to use everything |
-| `docs/labs/reduced-tutorial/` | Simplified beginner guides (start here) |
+| `docs/labs/learning-companion/` | Simplified beginner guides (start here) |
 | `docs/labs/exercises/` | Hands-on lab exercises |
 | `docs/labs/lab-index.md` | Progress tracker for all 28 labs |
 | `docs/summaries/` | Deep technical companions with math |
@@ -46,7 +46,7 @@ Open the extracted folder and start here:
 
 **Recommended reading order:**
 1. `USER MANUAL.md` — read this first
-2. `docs/labs/reduced-tutorial/tutorial-01-createprotocol-guide.md`
+2. `docs/labs/learning-companion/tutorial-01-createprotocol-guide.md`
 3. Continue tutorial-02, tutorial-03 ... up to tutorial-28
 4. Do the matching lab exercise after each guide
 

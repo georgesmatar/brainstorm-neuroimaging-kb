@@ -1,4 +1,4 @@
-# Lab Notebook: Tutorial 12 — Artifact Detection
+﻿# Lab Notebook: Tutorial 12 — Artifact Detection
 
 > **Estimated time:** 60–75 minutes
 > **Difficulty:** Intermediate
@@ -200,7 +200,7 @@ _Your answer:_
 
 **Expected observation:** At threshold 0.8, you should see one or a small number of blink subcategories, each with at least 5 events surviving. At threshold 0.95, the 15 blink events may fragment into many small groups of 2–3 events each, all of which fall below the minimum-5-event cutoff and are automatically deleted — leaving zero blink events. This demonstrates the interaction between event count, morphological variability, and the minimum category size filter.
 
-**Explanation hint:** If the effect was not what you expected, re-read the "Artifacts classification by shape correlation" section (Step 6) in `docs/labs/reduced-tutorial/tutorial-12-artifactsdetect-guide.md`, paying attention to the relationship between threshold, fragmentation, and the minimum events per category cutoff.
+**Explanation hint:** If the effect was not what you expected, re-read the "Artifacts classification by shape correlation" section (Step 6) in `docs/labs/learning-companion/tutorial-12-artifactsdetect-guide.md`, paying attention to the relationship between threshold, fragmentation, and the minimum events per category cutoff.
 
 ---
 
@@ -255,7 +255,7 @@ Rate your confidence (1 = not at all confident, 5 = completely confident):
 - [ ] I know what can go wrong and how to detect it: ___/5
 
 **If any rating is below 3, review:**
-- The simplified guide: `docs/labs/reduced-tutorial/tutorial-12-artifactsdetect-guide.md`
+- The learning companion guide: `docs/labs/learning-companion/tutorial-12-artifactsdetect-guide.md`
 - The technical companion: `docs/summaries/tutorial-12-artifactsdetect-companion.md`
 - Specifically the sections: "Step 1: Visual Identification" (for visualization skills), "Step 4: Remove Simultaneous" (for understanding training set purity), and "How This Connects to Epilepsy Research" (for clinical context)
 

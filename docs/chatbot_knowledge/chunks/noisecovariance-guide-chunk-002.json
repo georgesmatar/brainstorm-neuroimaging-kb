@@ -1,10 +1,10 @@
-{
+﻿{
   "chunk_id": "noisecovariance-guide-chunk-002",
   "title": "Noise Covariance Guide > Epilepsy-Specific Pitfalls",
   "content": "Warning: IED contamination of noise baseline is the most consequential error in epilepsy source localization. Even one spike in baseline can dominate the covariance estimate for channels near the epileptogenic zone, causing the inverse solver to suppress signal from that exact region. Post-ictal suppression must NOT be used as baseline (abnormal noise structure). Muscle artifact in T7/T8 channels inflates variance against temporal lobe sources. SEEG: reference scheme must match between noise estimation and source estimation (both monopolar or both bipolar). Research and education only. Not medical advice.",
   "source_tutorial": 21,
   "tutorial_slug": "noisecovariance",
-  "source_file": "docs/labs/reduced-tutorial/tutorial-21-noisecovariance-guide.md",
+  "source_file": "docs/labs/learning-companion/tutorial-21-noisecovariance-guide.md",
   "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/NoiseCovariance",
   "citation": "Brainstorm Tutorial 21 — Noise and Data Covariance (https://neuroimage.usc.edu/brainstorm/Tutorials/NoiseCovariance)",
   "difficulty": "advanced",

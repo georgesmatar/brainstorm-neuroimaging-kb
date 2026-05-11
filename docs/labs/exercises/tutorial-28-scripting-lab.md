@@ -1,4 +1,4 @@
-# Lab Notebook: Tutorial 28 — Scripting
+﻿# Lab Notebook: Tutorial 28 — Scripting
 
 > **Estimated time:** 120-150 minutes
 > **Difficulty:** Advanced
@@ -230,7 +230,7 @@ _Your answer:_
 
 **Expected observation:** In GUI mode, any process step that produces a visualization opens a figure window. MATLAB execution pauses at that step because the figure is a blocking call — the script cannot advance to the next `bst_process` call until the window is dismissed. In `nogui` mode, visualization calls are suppressed and execution proceeds without interruption. The difference is measurable: a 10-subject pipeline that takes 20 minutes in `nogui` mode may require hours of manual window-closing in GUI mode.
 
-**Explanation hint:** If you expected GUI mode to simply produce extra windows without blocking, re-read "Step 1: Start Brainstorm in the Appropriate Mode" in `docs/labs/reduced-tutorial/tutorial-28-scripting-guide.md`. The blocking behavior is specific to figure display calls that wait for user interaction.
+**Explanation hint:** If you expected GUI mode to simply produce extra windows without blocking, re-read "Step 1: Start Brainstorm in the Appropriate Mode" in `docs/labs/learning-companion/tutorial-28-scripting-guide.md`. The blocking behavior is specific to figure display calls that wait for user interaction.
 
 ---
 
@@ -287,7 +287,7 @@ Rate your confidence (1 = not at all, 5 = completely confident):
 - [ ] I know what can go wrong and how to detect it: ___/5
 
 **If any rating is below 3, review:**
-- The simplified guide: `docs/labs/reduced-tutorial/tutorial-28-scripting-guide.md`
+- The learning companion guide: `docs/labs/learning-companion/tutorial-28-scripting-guide.md`
 - The technical companion: `docs/summaries/tutorial-28-scripting-companion.md` (if generated)
 - Specifically the section: **Step 3 (Script Structure)** and **Step 7 (Advanced Features)** — these are the sections that explain why the ordering of `bst_report` calls and file tagging are not optional.
 

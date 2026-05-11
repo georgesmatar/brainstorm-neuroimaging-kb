@@ -1,10 +1,10 @@
-{
+﻿{
   "chunk_id": "scripting-guide-chunk-002",
   "title": "Scripting Guide > Batch Cohort Processing and QC",
   "content": "Subject loop pattern: for iSubj = 1:nSubjects wrapped in try-catch per subject. Tag output files via Comment field to distinguish processing stages. QC assertions: check isempty(sFilesFiltered) and trial count >= threshold. Use bst_get('Subject', 'name') not integer index for robustness (indices shift when subjects are added). sFiles structure fields: FileType ('raw','data','results','timefreq','matrix'), Condition, SubjectName, ChannelFile. Naming convention: s=structures, i=indices, n=counts, h=handles. bst_report('Email', ...) for completion notification. Scripting enables cohort-scale epilepsy connectivity studies with full audit trail.",
   "source_tutorial": 28,
   "tutorial_slug": "scripting",
-  "source_file": "docs/labs/reduced-tutorial/tutorial-28-scripting-guide.md",
+  "source_file": "docs/labs/learning-companion/tutorial-28-scripting-guide.md",
   "source_url": "https://neuroimage.usc.edu/brainstorm/Tutorials/Scripting",
   "citation": "Brainstorm Tutorial 28 — Scripting (https://neuroimage.usc.edu/brainstorm/Tutorials/Scripting)",
   "difficulty": "advanced",
