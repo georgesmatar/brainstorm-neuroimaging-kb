@@ -52,6 +52,54 @@ Open the extracted folder and start here:
 
 ---
 
+## How Long Will This Take?
+
+Each guide has its own estimated time at the top. Here is the full picture:
+
+| Pace | Sessions | Total time |
+|---|---|---|
+| Light (1 hr/day) | ~25–35 sessions | 25–35 hours |
+| Moderate (2–3 hrs/session) | ~10–18 sessions | 25–35 hours |
+| Intensive (full day) | ~4–5 days | 25–35 hours |
+
+**Per tutorial, estimated reading + hands-on time:**
+
+| Tutorial | Topic | Time |
+|---|---|---|
+| 1 | Create a Protocol | 30–45 min |
+| 2 | Import Anatomy | 30–45 min |
+| 3 | Explore Anatomy | 45–60 min |
+| 4 | Channel File | 60–90 min |
+| 5 | Review Raw Data | 45–60 min |
+| 6 | Multiple Windows | 30–45 min |
+| 7 | Event Markers | 45–60 min |
+| 8 | Stimulus Delays | 45–60 min |
+| 9 | Pipeline Editor | 45–60 min |
+| 10 | Artifact Filtering | 60–90 min |
+| 11 | Bad Channels | 30–45 min |
+| 12 | Artifact Detection | 45–60 min |
+| 13 | Artifact SSP | 60–90 min |
+| 14 | Bad Segments | 45–90 min |
+| 15 | Epoching | 45–60 min |
+| 16 | Averaging | 60–90 min |
+| 17 | Explore Recordings | 45–60 min |
+| 18 | Colormaps | 30–45 min |
+| 19 | Channel Clusters | 45–60 min |
+| 20 | Head Model | 60–90 min |
+| 21 | Noise Covariance | 30–45 min |
+| 22 | Source Estimation | 90–120 min |
+| 23 | Scouts | 60–90 min |
+| 24 | Time-Frequency | 90–120 min |
+| 25 | Difference Maps | 60–90 min |
+| 26 | Statistics | 90–120 min |
+| 27 | Workflows | 90–120 min |
+| 28 | Scripting | 90–120 min |
+| **Total** | **All 28 tutorials** | **25–35 hours** |
+
+> Tip: tutorials 1–9 are the foundation (setup and navigation). You can complete them in a weekend. Tutorials 22–28 are the advanced analysis modules — plan more time for those.
+
+---
+
 ## Step 3: Set Up the Discord Chatbot (Optional)
 
 The chatbot lets you ask questions in plain language and get smart answers
